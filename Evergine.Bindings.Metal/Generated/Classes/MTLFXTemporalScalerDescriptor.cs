@@ -77,6 +77,12 @@ public readonly unsafe partial struct MTLFXTemporalScalerDescriptor(nint handle)
         set => ((delegate* unmanaged<nint, nint, nuint, void>)ObjC.MsgSend)(Handle, Sel.setInputWidth_, value);
     }
 
+    public bool JitteredMotionVectorsEnabled
+    {
+        get => ((delegate* unmanaged<nint, nint, byte>)ObjC.MsgSend)(Handle, Sel.isJitteredMotionVectorsEnabled) != 0;
+        set => ((delegate* unmanaged<nint, nint, byte, void>)ObjC.MsgSend)(Handle, Sel.setJitteredMotionVectorsEnabled_, (byte)(value ? 1 : 0));
+    }
+
     public MTLPixelFormat MotionTextureFormat
     {
         get => ((delegate* unmanaged<nint, nint, MTLPixelFormat>)ObjC.MsgSend)(Handle, Sel.motionTextureFormat);
@@ -156,6 +162,7 @@ public readonly unsafe partial struct MTLFXTemporalScalerDescriptor(nint handle)
         public static readonly nint inputWidth = ObjC.Selector("inputWidth"u8);
         public static readonly nint isAutoExposureEnabled = ObjC.Selector("isAutoExposureEnabled"u8);
         public static readonly nint isInputContentPropertiesEnabled = ObjC.Selector("isInputContentPropertiesEnabled"u8);
+        public static readonly nint isJitteredMotionVectorsEnabled = ObjC.Selector("isJitteredMotionVectorsEnabled"u8);
         public static readonly nint isOutputResolutionMotionVectorsEnabled = ObjC.Selector("isOutputResolutionMotionVectorsEnabled"u8);
         public static readonly nint isReactiveMaskTextureEnabled = ObjC.Selector("isReactiveMaskTextureEnabled"u8);
         public static readonly nint motionTextureFormat = ObjC.Selector("motionTextureFormat"u8);
@@ -174,6 +181,7 @@ public readonly unsafe partial struct MTLFXTemporalScalerDescriptor(nint handle)
         public static readonly nint setInputContentPropertiesEnabled_ = ObjC.Selector("setInputContentPropertiesEnabled:"u8);
         public static readonly nint setInputHeight_ = ObjC.Selector("setInputHeight:"u8);
         public static readonly nint setInputWidth_ = ObjC.Selector("setInputWidth:"u8);
+        public static readonly nint setJitteredMotionVectorsEnabled_ = ObjC.Selector("setJitteredMotionVectorsEnabled:"u8);
         public static readonly nint setMotionTextureFormat_ = ObjC.Selector("setMotionTextureFormat:"u8);
         public static readonly nint setOutputHeight_ = ObjC.Selector("setOutputHeight:"u8);
         public static readonly nint setOutputResolutionMotionVectorsEnabled_ = ObjC.Selector("setOutputResolutionMotionVectorsEnabled:"u8);

@@ -87,6 +87,12 @@ public readonly unsafe partial struct MTLFXFrameInterpolatorDescriptor(nint hand
 
     public void Release() => ObjC.Release(Handle);
 
+    public bool RequiresPrevColorTexture
+    {
+        get => ((delegate* unmanaged<nint, nint, byte>)ObjC.MsgSend)(Handle, Sel.requiresPrevColorTexture) != 0;
+        set => ((delegate* unmanaged<nint, nint, byte, void>)ObjC.MsgSend)(Handle, Sel.setRequiresPrevColorTexture_, (byte)(value ? 1 : 0));
+    }
+
     public MTLFXFrameInterpolatorDescriptor Retain() => new(ObjC.Retain(Handle));
 
     public MTLFXFrameInterpolatableScaler Scaler
@@ -121,6 +127,7 @@ public readonly unsafe partial struct MTLFXFrameInterpolatorDescriptor(nint hand
         public static readonly nint outputHeight = ObjC.Selector("outputHeight"u8);
         public static readonly nint outputTextureFormat = ObjC.Selector("outputTextureFormat"u8);
         public static readonly nint outputWidth = ObjC.Selector("outputWidth"u8);
+        public static readonly nint requiresPrevColorTexture = ObjC.Selector("requiresPrevColorTexture"u8);
         public static readonly nint scaler = ObjC.Selector("scaler"u8);
         public static readonly nint setColorTextureFormat_ = ObjC.Selector("setColorTextureFormat:"u8);
         public static readonly nint setDepthTextureFormat_ = ObjC.Selector("setDepthTextureFormat:"u8);
@@ -131,6 +138,7 @@ public readonly unsafe partial struct MTLFXFrameInterpolatorDescriptor(nint hand
         public static readonly nint setOutputHeight_ = ObjC.Selector("setOutputHeight:"u8);
         public static readonly nint setOutputTextureFormat_ = ObjC.Selector("setOutputTextureFormat:"u8);
         public static readonly nint setOutputWidth_ = ObjC.Selector("setOutputWidth:"u8);
+        public static readonly nint setRequiresPrevColorTexture_ = ObjC.Selector("setRequiresPrevColorTexture:"u8);
         public static readonly nint setScaler_ = ObjC.Selector("setScaler:"u8);
         public static readonly nint setUITextureFormat_ = ObjC.Selector("setUITextureFormat:"u8);
         public static readonly nint supportsDevice_ = ObjC.Selector("supportsDevice:"u8);

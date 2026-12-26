@@ -85,6 +85,17 @@ public sealed unsafe partial class MetalHeaders
                 }
             }
         }
+
+        foreach (var addition in Additions.Methods)
+        {
+            var i = this.classes.FindIndex(c => c.Name == addition.Owner);
+            if (i < 0 || this.classes[i].Methods.Any(m => m.Selector == addition.Selector))
+            {
+                throw new GenerationException($"The addition {addition.Owner}.{addition.Name} does not make sense any more.");
+            }
+
+            this.classes[i] = this.classes[i] with { Methods = [.. this.classes[i].Methods, addition] };
+        }
     }
 
     /// <summary>

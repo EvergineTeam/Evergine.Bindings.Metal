@@ -17,7 +17,7 @@ public enum Passing
     /// <summary>A handle the method writes, such as an error.</summary>
     Out,
 
-    /// <summary>A simd matrix, which .NET cannot pass by value.</summary>
+    /// <summary>A simd matrix, which has its own calls.</summary>
     Matrix,
 }
 

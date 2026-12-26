@@ -41,6 +41,8 @@ public readonly unsafe partial struct MTLCaptureScope(nint handle) : IEquatable<
         set => ((delegate* unmanaged<nint, nint, nint, void>)ObjC.MsgSend)(Handle, Sel.setLabel_, value.Handle);
     }
 
+    public MTL4CommandQueue Mtl4CommandQueue => new(((delegate* unmanaged<nint, nint, nint>)ObjC.MsgSend)(Handle, Sel.mtl4CommandQueue));
+
     public void Release() => ObjC.Release(Handle);
 
     public MTLCaptureScope Retain() => new(ObjC.Retain(Handle));
@@ -52,6 +54,7 @@ public readonly unsafe partial struct MTLCaptureScope(nint handle) : IEquatable<
         public static readonly nint device = ObjC.Selector("device"u8);
         public static readonly nint endScope = ObjC.Selector("endScope"u8);
         public static readonly nint label = ObjC.Selector("label"u8);
+        public static readonly nint mtl4CommandQueue = ObjC.Selector("mtl4CommandQueue"u8);
         public static readonly nint setLabel_ = ObjC.Selector("setLabel:"u8);
     }
 }

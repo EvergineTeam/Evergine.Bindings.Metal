@@ -8,6 +8,7 @@ namespace MetalGen.Tests;
 public class GenerationTests
 {
     private static readonly string Headers = Path.Combine(AppContext.BaseDirectory, "Headers");
+    private static readonly Lazy<IReadOnlyDictionary<string, string>> Generated = new(() => CsCodeGenerator.Generate(new MetalHeaders(Headers)));
 
     /// <summary>
     /// The files in the repository are the ones the generator writes, on any system.
@@ -25,10 +26,8 @@ public class GenerationTests
         var written = Directory.GetFiles(folder, "*", SearchOption.AllDirectories)
             .ToDictionary(f => Path.GetRelativePath(folder, f).Replace('\\', '/'), File.ReadAllText);
 
-        var generated = CsCodeGenerator.Generate(new MetalHeaders(Headers));
-
-        Assert.Equal(generated.Keys.Order(), written.Keys.Order());
-        Assert.All(generated, f => Assert.Equal(f.Value, written[f.Key]));
+        Assert.Equal(Generated.Value.Keys.Order(), written.Keys.Order());
+        Assert.All(Generated.Value, f => Assert.Equal(f.Value, written[f.Key]));
     }
 
     /// <summary>
@@ -68,6 +67,28 @@ public class GenerationTests
         Assert.Contains("Missing", Assert.Throws<GenerationException>(() => new MetalHeaders(folder)).Message);
 
         Directory.Delete(folder, true);
+    }
+
+    /// <summary>
+    /// One call of each kind: a value, an object, a bool, a block, an error, a struct in registers and
+    /// another in memory, a setter without the transition of the garbage collector, a query that an
+    /// old system may not have and an array.
+    /// </summary>
+    [Theory]
+    [InlineData("MTLBuffer", "nuint Length => ((delegate* unmanaged<nint, nint, nuint>)ObjC.MsgSend)(Handle, Sel.length)")]
+    [InlineData("MTLCommandBuffer", "BlitCommandEncoder(MTLBlitPassDescriptor blitPassDescriptor) => new(((delegate* unmanaged<nint, nint, nint, nint>)ObjC.MsgSend)(Handle, Sel.blitCommandEncoderWithDescriptor_, blitPassDescriptor.Handle))")]
+    [InlineData("MTLTexture", "bool FramebufferOnly => ((delegate* unmanaged<nint, nint, byte>)ObjC.MsgSend)(Handle, Sel.isFramebufferOnly) != 0")]
+    [InlineData("MTLCommandBuffer", "AddCompletedHandler(ObjCBlock block) => ((delegate* unmanaged<nint, nint, nint, void>)ObjC.MsgSend)")]
+    [InlineData("MTLDevice", "fixed (NSError* errorPointer = &error)")]
+    [InlineData("MTLCommandBuffer", "double GPUStartTime => ((delegate* unmanaged<nint, nint, double>)ObjC.MsgSend)")]
+    [InlineData("MTLDevice", "MTLSize MaxThreadsPerThreadgroup => ((delegate* unmanaged<nint, nint, MTLSize>)ObjC.MsgSendStret)")]
+    [InlineData("MTLDevice", "MTLSizeAndAlign HeapBufferSizeAndAlign(nuint length, MTLResourceOptions options) => ((delegate* unmanaged<nint, nint, nuint, MTLResourceOptions, MTLSizeAndAlign>)ObjC.MsgSend)")]
+    [InlineData("MTLRenderCommandEncoder", "SetVertexBuffer(MTLBuffer buffer, nuint offset, nuint index) => ((delegate* unmanaged[SuppressGCTransition]<nint, nint, nint, nuint, nuint, void>)ObjC.MsgSend)")]
+    [InlineData("MTLDevice", "bool SupportsFamily(MTLGPUFamily gpuFamily) => (ObjC.RespondsTo(Handle, Sel.supportsFamily_) ? ")]
+    [InlineData("MTLRenderCommandEncoder", "SetVertexBuffers(ReadOnlySpan<MTLBuffer> buffers, ReadOnlySpan<nuint> offsets, nuint index)")]
+    public void EveryKindOfCallHasItsSignature(string type, string code)
+    {
+        Assert.Contains(code, Generated.Value[$"Classes/{type}.cs"]);
     }
 
     [Theory]

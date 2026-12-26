@@ -24,9 +24,12 @@ internal static class Program
         }
 
         IReadOnlyDictionary<string, string> files;
+        string inventory;
         try
         {
-            files = CsCodeGenerator.Generate(new MetalHeaders(Path.Combine(AppContext.BaseDirectory, "Headers")));
+            var headers = new MetalHeaders(Path.Combine(AppContext.BaseDirectory, "Headers"));
+            files = CsCodeGenerator.Generate(headers);
+            inventory = Inventory.Generate(headers);
         }
         catch (GenerationException e)
         {
@@ -48,6 +51,7 @@ internal static class Program
             File.WriteAllText(path, content);
         }
 
+        File.WriteAllText(Path.Combine(root.CreateSubdirectory("Coverage").FullName, "evergine.json"), inventory);
         Console.WriteLine($"{files.Count} files written to {output}");
         return 0;
     }
