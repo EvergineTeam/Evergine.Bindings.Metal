@@ -12,7 +12,7 @@ ENVIRONMENTS = [
     ("mac-net10.0", "macOS, .NET 10"), ("mac-net11.0", "macOS, .NET 11"),
     ("console-net10.0", "macOS, .NET 10, no bundle"), ("console-net11.0", "macOS, .NET 11, no bundle"),
     ("console-net10.0-aot", "macOS, .NET 10 NativeAOT"), ("console-net11.0-aot", "macOS, .NET 11 NativeAOT"),
-    ("iphone15-net10.0", "iPhone 15, .NET 10"), ("iphone17-net10.0", "iPhone 17, .NET 10"),
+    ("iphone15-net10.0", "iPhone 15, .NET 10"), ("iphone15-ios26-net10.0", "iPhone 15 with iOS 26, .NET 10"), ("iphone17-net10.0", "iPhone 17, .NET 10"),
     ("iphone12-net11.0", "iPhone 12, .NET 11"), ("iphone15-net11.0", "iPhone 15, .NET 11"), ("iphone17-net11.0", "iPhone 17, .NET 11"),
 ]
 FRAME = "Frame5000"

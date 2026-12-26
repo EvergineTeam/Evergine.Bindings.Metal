@@ -242,6 +242,91 @@ Nanoseconds, including what Metal does. Written by `summarize.py`; what each col
 | Objects | `NewLibraryError` | - | - | 3,086 | 2,592 | 2,334-5,754 | 3,153 | 2,619 | - | 1.0 | - | 0 |
 | Objects | `AddCompletedHandler` | - | - | 129 | 127 | 106-163 | 77 | 75 | - | 1.7 | - | 72 |
 
+## iPhone 15, .NET 10
+
+| Area | Call | A, mean | A, median | N, mean | N, median | N, p10-p90 | F, mean | F, median | A / N | N / F | A, bytes | N, bytes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Render | `SetRenderPipelineState` | 259 | 253 | 33 | 32 | 27-49 | 31 | 29 | 8.0 | 1.1 | 0 | 0 |
+| Render | `SetVertexBuffer` | 223 | 220 | 15 | 15 | 13-20 | 13 | 13 | 14.8 | 1.2 | 0 | 0 |
+| Render | `SetVertexBufferOffset` | 222 | 226 | 9 | 8 | 7-14 | 6 | 6 | 26.6 | 1.4 | 0 | 0 |
+| Render | `SetVertexBytes` | 265 | 273 | 21 | 21 | 19-25 | 21 | 21 | 13.0 | 1.0 | 0 | 0 |
+| Render | `SetVertexBuffers` | - | - | 47 | 46 | 44-52 | 32 | 31 | - | 1.5 | - | 0 |
+| Render | `SetFragmentBuffer` | 292 | 294 | 21 | 21 | 17-24 | 17 | 17 | 14.1 | 1.2 | 0 | 0 |
+| Render | `SetFragmentTexture` | 303 | 327 | 23 | 25 | 19-28 | 20 | 21 | 13.2 | 1.2 | 0 | 0 |
+| Render | `SetFragmentSamplerState` | 309 | 327 | 15 | 16 | 12-18 | 12 | 13 | 20.4 | 1.3 | 0 | 0 |
+| Render | `SetViewport` | 383 | 389 | 38 | 38 | 34-47 | 34 | 34 | 10.4 | 1.1 | 0 | 0 |
+| Render | `SetScissorRect` | 364 | 372 | 19 | 19 | 17-21 | 15 | 15 | 19.7 | 1.2 | 0 | 0 |
+| Render | `SetCullMode` | 343 | 345 | 20 | 20 | 18-23 | 17 | 16 | 17.0 | 1.2 | 0 | 0 |
+| Render | `SetBlendColor` | 368 | 373 | 11 | 11 | 10-12 | 7 | 7 | 35.2 | 1.5 | 0 | 0 |
+| Render | `DrawPrimitives` | 541 | 553 | 164 | 161 | 129-226 | 72 | 74 | 3.4 | 2.2 | 0 | 0 |
+| Render | `DrawIndexedPrimitives` | 660 | 669 | 182 | 178 | 159-213 | 79 | 82 | 3.8 | 2.2 | 0 | 0 |
+| Render | `DrawIndexedPrimitivesInstanced` | 612 | 604 | 160 | 156 | 146-191 | 71 | 71 | 3.9 | 2.2 | 0 | 0 |
+| Compute | `SetComputePipelineState` | 276 | 266 | 17 | 16 | 14-23 | 13 | 13 | 16.2 | 1.3 | 0 | 0 |
+| Compute | `SetBuffer` | 194 | 194 | 13 | 13 | 11-14 | 11 | 11 | 15.5 | 1.2 | 0 | 0 |
+| Compute | `SetBytes` | 160 | 160 | 10 | 10 | 9-11 | 8 | 8 | 15.7 | 1.2 | 0 | 0 |
+| Compute | `SetTexture` | 146 | 146 | 11 | 11 | 10-11 | 9 | 9 | 13.3 | 1.2 | 0 | 0 |
+| Compute | `DispatchThreadgroups` | 1,209 | 1,366 | 576 | 693 | 146-973 | 368 | 376 | 2.0 | 1.8 | 0 | 0 |
+| Blit | `CopyFromBuffer` | 772 | 710 | 340 | 325 | 229-563 | 267 | 258 | 2.2 | 1.3 | 0 | 0 |
+| Blit | `FillBuffer` | 614 | 623 | 242 | 244 | 197-283 | 183 | 181 | 2.6 | 1.3 | 0 | 0 |
+| Getters | `Length` | 207 | 209 | 57 | 56 | 48-76 | 4 | 4 | 3.7 | 15.7 | 0 | 0 |
+| Getters | `Contents` | 154 | 154 | 41 | 40 | 36-46 | 6 | 6 | 3.8 | 7.0 | 0 | 0 |
+| Getters | `Width` | 151 | 151 | 32 | 32 | 30-35 | 2 | 2 | 4.7 | 16.0 | 0 | 0 |
+| Getters | `MaxThreadsPerThreadgroup` | 136 | 136 | 30 | 30 | 30-31 | 2 | 2 | 4.5 | 15.9 | 0 | 0 |
+| Strings | `SetLabel` | 267 | 266 | 99 | 99 | 97-102 | 50 | 50 | 2.7 | 2.0 | 0 | 0 |
+| Strings | `GetLabel` | 367 | 254 | 259 | 129 | 125-1,250 | 70 | 69 | 2.0 | 1.9 | 40 | 40 |
+| Objects | `CommandBuffer` | 8,061 | 6,724 | 653 | 653 | 640-672 | 604 | 604 | 10.3 | 1.1 | 468 | 0 |
+| Objects | `RenderCommandEncoder` | 48,352 | 49,688 | 11,703 | 11,880 | 4,005-21,031 | 13,192 | 13,485 | 4.2 | 0.9 | 328 | 0 |
+| Objects | `RenderPassDescriptor` | 15,760 | 13,622 | 474 | 392 | 371-916 | 238 | 196 | 34.7 | 2.0 | 558 | 0 |
+| Objects | `NewBuffer` | 5,116 | 4,080 | 1,705 | 1,696 | 1,677-1,764 | 1,630 | 1,629 | 2.4 | 1.0 | 296 | 0 |
+| Objects | `NewTexture` | 11,845 | 11,054 | 6,318 | 6,262 | 6,111-6,701 | 6,191 | 6,136 | 1.8 | 1.0 | 304 | 0 |
+| Objects | `NewLibraryError` | 9,012 | 8,099 | 4,450 | 4,407 | 4,359-4,589 | 4,351 | 4,315 | 1.8 | 1.0 | 233 | 0 |
+| Objects | `AddCompletedHandler` | 6,320 | 4,000 | 689 | 240 | 236-3,503 | 42 | 40 | 16.7 | 6.1 | 864 | 152 |
+
+## iPhone 15 with iOS 26, .NET 10
+
+| Area | Call | A, mean | A, median | N, mean | N, median | N, p10-p90 | F, mean | F, median | A / N | N / F | A, bytes | N, bytes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Render | `SetRenderPipelineState` | 273 | 261 | 35 | 34 | 29-52 | 33 | 31 | 7.7 | 1.1 | 0 | 0 |
+| Render | `SetVertexBuffer` | 216 | 216 | 15 | 14 | 13-19 | 12 | 12 | 15.6 | 1.2 | 0 | 0 |
+| Render | `SetVertexBufferOffset` | 210 | 209 | 8 | 7 | 7-10 | 5 | 5 | 28.5 | 1.4 | 0 | 0 |
+| Render | `SetVertexBytes` | 261 | 260 | 21 | 20 | 19-23 | 19 | 19 | 12.9 | 1.1 | 0 | 0 |
+| Render | `SetVertexBuffers` | - | - | 41 | 40 | 38-44 | 27 | 27 | - | 1.5 | - | 0 |
+| Render | `SetFragmentBuffer` | 291 | 290 | 18 | 18 | 16-19 | 15 | 15 | 16.5 | 1.2 | 0 | 0 |
+| Render | `SetFragmentTexture` | 321 | 324 | 26 | 26 | 24-29 | 23 | 23 | 12.5 | 1.1 | 0 | 0 |
+| Render | `SetFragmentSamplerState` | 304 | 305 | 14 | 14 | 13-16 | 12 | 11 | 22.3 | 1.2 | 0 | 0 |
+| Render | `SetViewport` | 399 | 420 | 43 | 44 | 38-48 | 37 | 38 | 9.6 | 1.1 | 0 | 0 |
+| Render | `SetScissorRect` | 369 | 376 | 15 | 15 | 15-17 | 12 | 12 | 24.3 | 1.3 | 0 | 0 |
+| Render | `SetCullMode` | 352 | 350 | 18 | 18 | 16-21 | 15 | 14 | 19.2 | 1.3 | 0 | 0 |
+| Render | `SetBlendColor` | 382 | 384 | 12 | 12 | 11-14 | 9 | 9 | 32.9 | 1.3 | 0 | 0 |
+| Render | `DrawPrimitives` | 519 | 529 | 145 | 143 | 113-183 | 65 | 67 | 3.7 | 2.1 | 0 | 0 |
+| Render | `DrawIndexedPrimitives` | 627 | 655 | 168 | 167 | 148-197 | 71 | 74 | 3.9 | 2.3 | 0 | 0 |
+| Render | `DrawIndexedPrimitivesInstanced` | 603 | 598 | 151 | 148 | 147-164 | 67 | 65 | 4.0 | 2.3 | 0 | 0 |
+| Compute | `SetComputePipelineState` | 290 | 285 | 14 | 13 | 11-17 | 10 | 9 | 21.1 | 1.4 | 0 | 0 |
+| Compute | `SetBuffer` | 208 | 207 | 13 | 12 | 11-15 | 10 | 10 | 16.8 | 1.2 | 0 | 0 |
+| Compute | `SetBytes` | 173 | 170 | 18 | 17 | 17-19 | 16 | 16 | 9.8 | 1.1 | 0 | 0 |
+| Compute | `SetTexture` | 158 | 158 | 14 | 14 | 14-15 | 12 | 12 | 11.1 | 1.2 | 0 | 0 |
+| Compute | `DispatchThreadgroups` | 1,204 | 1,422 | 597 | 626 | 145-1,018 | 408 | 489 | 2.3 | 1.3 | 0 | 0 |
+| Blit | `CopyFromBuffer` | 791 | 729 | 406 | 381 | 324-683 | 343 | 321 | 1.9 | 1.2 | 0 | 0 |
+| Blit | `FillBuffer` | 627 | 636 | 299 | 295 | 277-339 | 248 | 244 | 2.2 | 1.2 | 0 | 0 |
+| Getters | `Length` | 193 | 190 | 52 | 52 | 44-66 | 3 | 3 | 3.7 | 16.4 | 0 | 0 |
+| Getters | `Contents` | 149 | 149 | 38 | 38 | 34-43 | 5 | 5 | 3.9 | 7.5 | 0 | 0 |
+| Getters | `Width` | 150 | 150 | 31 | 31 | 29-33 | 2 | 2 | 4.9 | 15.9 | 0 | 0 |
+| Getters | `MaxThreadsPerThreadgroup` | 141 | 141 | 30 | 30 | 30-31 | 2 | 2 | 4.7 | 14.8 | 0 | 0 |
+| Strings | `SetLabel` | 268 | 267 | 94 | 93 | 91-99 | 43 | 42 | 2.9 | 2.2 | 0 | 0 |
+| Strings | `GetLabel` | 388 | 252 | 242 | 126 | 124-834 | 69 | 68 | 2.0 | 1.9 | 40 | 40 |
+| Objects | `CommandBuffer` | 9,144 | 7,598 | 639 | 637 | 624-665 | 583 | 580 | 11.9 | 1.1 | 468 | 0 |
+| Objects | `RenderCommandEncoder` | 47,609 | 53,239 | 12,914 | 14,651 | 5,065-21,250 | 13,495 | 15,189 | 3.6 | 1.0 | 328 | 0 |
+| Objects | `RenderPassDescriptor` | 19,954 | 17,906 | 451 | 384 | 374-798 | 228 | 198 | 46.6 | 1.9 | 571 | 0 |
+| Objects | `NewBuffer` | 4,936 | 4,063 | 1,579 | 1,565 | 1,550-1,650 | 1,517 | 1,511 | 2.6 | 1.0 | 296 | 0 |
+| Objects | `NewTexture` | 12,501 | 11,571 | 6,769 | 6,630 | 6,500-7,452 | 6,563 | 6,476 | 1.7 | 1.0 | 304 | 0 |
+| Objects | `NewLibraryError` | 14,006 | 13,348 | 8,629 | 8,593 | 8,542-8,805 | 8,531 | 8,502 | 1.6 | 1.0 | 168 | 0 |
+| Objects | `AddCompletedHandler` | 6,095 | 3,994 | 835 | 250 | 246-4,727 | 68 | 68 | 16.0 | 3.6 | 864 | 152 |
+| Metal 4 | `SetAddress` | 133 | 132 | 4 | 4 | 4-4 | 2 | 2 | 33.7 | 1.8 | 0 | 0 |
+| Metal 4 | `SetArgumentTexture` | 162 | 161 | 17 | 17 | 17-18 | 19 | 19 | 9.6 | 0.9 | 0 | 0 |
+| Metal 4 | `SetRenderPipelineState4` | 146 | 145 | 19 | 19 | 19-20 | 18 | 18 | 7.6 | 1.1 | 0 | 0 |
+| Metal 4 | `SetViewport4` | 165 | 164 | 19 | 19 | 19-21 | 18 | 18 | 8.6 | 1.1 | 0 | 0 |
+| Metal 4 | `DrawPrimitives4` | 149 | 149 | 46 | 45 | 45-47 | 21 | 21 | 3.3 | 2.2 | 0 | 0 |
+
 ## iPhone 17, .NET 10
 
 | Area | Call | A, mean | A, median | N, mean | N, median | N, p10-p90 | F, mean | F, median | A / N | N / F | A, bytes | N, bytes |
