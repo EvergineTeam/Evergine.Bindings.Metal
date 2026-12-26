@@ -9,6 +9,7 @@ on:
       - 'MetalGen/**'
       - 'Evergine.Bindings.Metal/**'
       - 'Coverage/*.json'
+      - 'Coverage/*.py'
       - 'Tests/**'
   pull_request:
     branches: [ "main" ]
@@ -52,7 +53,13 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '10.0.x'
-      - run: dotnet test Tests/Metal.Tests --logger "console;verbosity=detailed"
+      - run: dotnet test Tests/Metal.Tests --logger "console;verbosity=detailed" --collect "XPlat Code Coverage" --results-directory TestResults
+      - name: List what has been executed
+        run: python3 Coverage/executed.py TestResults/*/coverage.cobertura.xml executed-macos.json "macOS $(sw_vers -productVersion), $(uname -m)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: executed
+          path: executed-macos.json
       - name: Repeat with the validation of Metal, which ends the process if something is misused
         run: dotnet test Tests/Metal.Tests --no-build --logger "console;verbosity=detailed"
         env:
