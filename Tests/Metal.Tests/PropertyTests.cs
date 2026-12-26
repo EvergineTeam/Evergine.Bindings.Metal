@@ -34,8 +34,15 @@ public class PropertyTests(ITestOutputHelper output)
         {
             using var process = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(Environment.ProcessPath!, ["exec", typeof(PropertyTests).Assembly.Location, "sweep", .. excluded]) { RedirectStandardError = true, RedirectStandardOutput = true })!;
             var error = process.StandardError.ReadToEndAsync();
-            var lines = process.StandardOutput.ReadToEnd().Split('\n', StringSplitOptions.RemoveEmptyEntries);
+            var text = process.StandardOutput.ReadToEndAsync();
+            if (!process.WaitForExit(10000))
+            {
+                output.WriteLine("HANG");
+                process.Kill(true);
+            }
+
             process.WaitForExit();
+            var lines = text.Result.Split('\n', StringSplitOptions.RemoveEmptyEntries);
             if (process.ExitCode == 0)
             {
                 output.WriteLine($"DONE {i}: {lines[^1]}");
