@@ -8,11 +8,14 @@ using Evergine.Bindings.Metal;
 /// </summary>
 public static unsafe class Memory
 {
-    private const string Library = "/usr/lib/libSystem.dylib";
+    private const int Batches = 5;
 
     /// <summary>
-    /// The first case keeps an object each time, to prove that the check sees it. The frame does what a program does:
-    /// it draws in a layer, encodes with labels, creates and releases resources, and waits for a handler.
+    /// A leak grows in every batch, while a cache of Metal grows until it is full. The first case keeps an object each
+    /// time, to prove that the check sees it. The frame does what a program does: it draws in a layer, encodes with
+    /// labels, creates and releases resources, and waits for a handler. The memory of the GPU is only shown, because the
+    /// Mac of a virtual machine keeps 4 KB of each pipeline, in C++ too. An object that is not released always leaves
+    /// blocks.
     /// </summary>
     /// <param name="write">Receives a line per case.</param>
     /// <returns>Whether only the first case grows.</returns>
@@ -21,23 +24,19 @@ public static unsafe class Memory
         ObjC.ReportExceptions();
         using var pool = AutoreleasePool.Push();
         var device = MTL.CreateSystemDefaultDevice();
+        var metal4 = device.SupportsFamily(MTLGPUFamily.Metal4);
         var queue = device.NewCommandQueue();
         var layer = CAMetalLayer.Layer();
-        if (OperatingSystem.IsMacOS())
-        {
-            layer.DisplaySyncEnabled = false;
-        }
-
         var triangle = new LayerTriangle(layer.Handle, 64, 64);
         var numbers = new float[64];
         var kept = new List<MTLTextureDescriptor>();
         using var completed = new SemaphoreSlim(0);
 
         var right = true;
-        foreach (var (name, count, grows, action) in new (string, int, bool, Action)[]
+        foreach (var (name, count, action) in new (string, int, Action?)[]
         {
-            ("Object kept on purpose", 1_000, true, () => kept.Add(MTLTextureDescriptor.New())),
-            ("Frame", 10_000, false, () =>
+            ("Object kept on purpose", 500, () => kept.Add(MTLTextureDescriptor.New())),
+            ("Frame", 2_000, () =>
             {
                 triangle.Draw();
                 var buffer = device.NewBuffer(256, MTLResourceOptions.StorageModeShared);
@@ -54,17 +53,39 @@ public static unsafe class Memory
                 buffer.Release();
                 completed.Wait();
             }),
-            ("Triangle", 500, false, () => Triangle.Render(device, 16)),
-            ("Triangle4", device.SupportsFamily(MTLGPUFamily.Metal4) ? 500 : 0, false, () => Triangle4.Render(device, 16)),
-            ("Compute", 500, false, () => Compute.Square(device, numbers)),
+            ("Triangle", 500, () => Triangle.Render(device, 16)),
+            ("Triangle4", 500, metal4 ? () => Triangle4.Render(device, 16) : null),
+            ("Compute", 500, () => Compute.Square(device, numbers)),
         })
         {
-            Repeat(action, count / 5);
-            var (blocks, footprint, gpu) = Measure(device);
-            Repeat(action, count);
-            var after = Measure(device);
-            right &= after.Blocks - blocks > count / 10 == grows && after.Gpu <= gpu;
-            write($"{name}: {count} times, {after.Blocks - blocks:+0;-0;0} blocks of memory, {(after.Footprint - footprint) / 1024:+0;-0;0} KB, {after.Gpu - gpu:+0;-0;0} bytes of the GPU");
+            if (action == null)
+            {
+                write($"{name}: this device does not have Metal 4");
+                continue;
+            }
+
+            var blocks = new long[Batches + 1];
+            var gpu = new long[Batches + 1];
+            for (var batch = 0; batch <= Batches; batch++)
+            {
+                for (var i = 0; i < count; i++)
+                {
+                    using var each = AutoreleasePool.Push();
+                    action();
+                }
+
+                GC.Collect();
+                GC.WaitForPendingFinalizers();
+                GC.Collect();
+                malloc_zone_statistics(0, out var statistics);
+                blocks[batch] = statistics.Blocks;
+                gpu[batch] = (long)device.CurrentAllocatedSize;
+            }
+
+            var growth = blocks.Skip(1).Zip(blocks, (after, before) => after - before).ToArray();
+            var leaks = growth.Min() > count / 10;
+            right &= leaks == (name == "Object kept on purpose");
+            write($"{name}: {Batches} x {count} times, {(leaks ? "grows" : "does not grow")}, blocks {string.Join(" ", growth.Select(g => $"{g:+0;-0;0}"))}, GPU {(gpu[Batches] - gpu[0]) / 1024:+0;-0;0} KB");
         }
 
         kept.ForEach(d => d.Release());
@@ -74,35 +95,8 @@ public static unsafe class Memory
         return right;
     }
 
-    internal static void Repeat(Action action, int count)
-    {
-        for (var i = 0; i < count; i++)
-        {
-            using var pool = AutoreleasePool.Push();
-            action();
-        }
-    }
-
-    internal static (long Blocks, long Footprint, long Gpu) Measure(MTLDevice device)
-    {
-        GC.Collect();
-        GC.WaitForPendingFinalizers();
-        GC.Collect();
-        malloc_zone_statistics(0, out var statistics);
-        var usage = stackalloc long[12];
-        _ = proc_pid_rusage(Environment.ProcessId, 0, usage);
-
-        return (statistics.Blocks, usage[9], (long)device.CurrentAllocatedSize);
-    }
-
-    [DllImport(Library)]
+    [DllImport("/usr/lib/libSystem.dylib")]
     private static extern void malloc_zone_statistics(nint zone, out Statistics statistics);
-
-    /// <summary>
-    /// The version 0 of the usage is an identifier of 16 bytes and ten numbers. The eighth is the footprint.
-    /// </summary>
-    [DllImport(Library)]
-    private static extern int proc_pid_rusage(int process, int version, long* usage);
 
     private struct Statistics
     {

@@ -35,6 +35,8 @@ jobs:
         run: dotnet run --project Examples/Console --no-build
         env:
           MTL_DEBUG_LAYER: 1
+      - name: Memory
+        run: dotnet run --project Examples/Console --no-build -- --memory
       - uses: actions/upload-artifact@v6
         with:
           name: images
@@ -57,16 +59,15 @@ jobs:
           otool -L native/MetalExamples.Console
       - name: Run
         run: native/MetalExamples.Console
-      - name: Growth in C++
+      - name: The leaks tool sees a leak
         run: |
-          xcrun clang++ -std=c++17 -O2 -fno-objc-arc -IMetalGen/Headers/metal-cpp Examples/Temporary/growth.cpp -o growth -framework Foundation -framework Metal -framework QuartzCore
-          ./growth
-          native/MetalExamples.Console --growth
-      - name: Leaks
-        if: false
-        run: leaks --atExit -- native/MetalExamples.Console --memory
-        env:
-          MallocStackLogging: 1
+          leaks --atExit -- native/MetalExamples.Console --leak > seen.txt && exit 1
+          grep -E "leaks for|MTLTextureDescriptor" seen.txt | head -5
+      - name: Memory, and the leaks tool of Apple at the same time
+        run: |
+          native/MetalExamples.Console --memory &
+          MallocStackLogging=1 leaks --atExit -- native/MetalExamples.Console --memory
+          wait $!
 
   ios:
     name: iOS (${{ matrix.dotnet }})
