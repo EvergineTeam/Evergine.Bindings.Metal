@@ -57,6 +57,10 @@ jobs:
           otool -L native/MetalExamples.Console
       - name: Run
         run: native/MetalExamples.Console
+      - name: Growth in C++
+        run: |
+          xcrun clang++ -std=c++17 -O2 -fno-objc-arc -IMetalGen/Headers/metal-cpp Examples/Temporary/growth.cpp -o growth -framework Foundation -framework Metal -framework QuartzCore
+          ./growth
       - name: Memory
         run: native/MetalExamples.Console --memory
       - name: Leaks
