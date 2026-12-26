@@ -32,7 +32,8 @@ public sealed unsafe partial class MetalHeaders
     /// <summary>
     /// Parses against the stub system headers and a fixed Apple target, so no SDK is needed and
     /// the result does not depend on the machine. Any error of clang is fatal. Every header is
-    /// included, because Metal.hpp leaves some out: MTL4AccelerationStructure.hpp, for one.
+    /// included, because Metal.hpp leaves some out: MTL4AccelerationStructure.hpp, for one. The
+    /// symbols of the frameworks are declared one by one inside extern "C".
     /// </summary>
     public MetalHeaders(string headersPath)
     {
@@ -78,7 +79,6 @@ public sealed unsafe partial class MetalHeaders
 
             foreach (var space in Children(unit.Cursor).Where(c => c.Kind == CXCursorKind.CXCursor_Namespace && Namespaces.Contains(c.Spelling.ToString())))
             {
-                // The symbols of the frameworks are declared one by one inside extern "C".
                 foreach (var declaration in Children(space).SelectMany(c => c.Kind == CXCursorKind.CXCursor_LinkageSpec ? Children(c) : [c]))
                 {
                     this.Read(space.Spelling.ToString(), declaration);
@@ -134,12 +134,15 @@ public sealed unsafe partial class MetalHeaders
         return (parent.Kind == CXCursorKind.CXCursor_Namespace ? parent.Spelling.ToString() : string.Empty) + declaration.Spelling;
     }
 
+    /// <summary>
+    /// Reads a declaration of a namespace. _MTL_OPTIONS declares an anonymous enum whose underlying
+    /// type is an alias with its name, and the functions of NS are shortcuts to NSBundle.
+    /// </summary>
     private void Read(string space, CXCursor declaration)
     {
         switch (declaration.Kind)
         {
             case CXCursorKind.CXCursor_EnumDecl:
-                // _MTL_OPTIONS declares an anonymous enum whose underlying type is an alias with its name.
                 var type = declaration.EnumDecl_IntegerType;
                 var isFlags = declaration.IsAnonymous;
                 var name = isFlags ? Name(Desugar(type).Declaration) : Name(declaration);
@@ -172,7 +175,6 @@ public sealed unsafe partial class MetalHeaders
 
                 break;
             case CXCursorKind.CXCursor_FunctionDecl when space != "NS":
-                // Those of NS are shortcuts to NSBundle.
                 var parameters = Enumerable.Range(0, declaration.NumArguments).Select(i => declaration.GetArgument((uint)i)).ToArray();
                 if (!parameters.Any(p => IsFunction(p.Type)))
                 {
@@ -192,6 +194,9 @@ public sealed unsafe partial class MetalHeaders
 
     /// <summary>
     /// Reads a class. Its base is the second argument of the template that adds retain and release.
+    /// The methods with a std::function are left out, because they repeat another one with a block,
+    /// and so are the ones with an NSCoder, which is not in metal-cpp. Of the methods with a second,
+    /// deprecated name, the one that stays is the one that reads as the selector.
     /// </summary>
     private void ReadClass(CXCursor declaration)
     {
@@ -207,7 +212,6 @@ public sealed unsafe partial class MetalHeaders
             var parameters = Enumerable.Range(0, method.NumArguments).Select(i => method.GetArgument((uint)i)).ToArray();
             if (selector == null)
             {
-                // The versions with a std::function repeat another one with a block.
                 if (!parameters.Any(p => IsFunction(p.Type)))
                 {
                     throw new GenerationException($"{name}.{method.Spelling} has no selector.");
@@ -234,8 +238,6 @@ public sealed unsafe partial class MetalHeaders
                 parameters.Select((p, i) => (this.Translate(p.Type), Names.Parameter(p.Spelling.ToString(), i))).ToArray()));
         }
 
-        // Some methods have a second, deprecated name: the one that stays is the one that reads as
-        // the selector. NSCoder is not in metal-cpp.
         this.classes.Add(new MetalClass(
             name,
             ExcludedClasses.Contains(parentName) ? "NSObject" : parentName,
@@ -284,6 +286,10 @@ public sealed unsafe partial class MetalHeaders
         return (selector, receiver, isSafe);
     }
 
+    /// <summary>
+    /// The type of a parameter or a result. A pointer to constant objects is an array of them; to
+    /// objects, somewhere to leave one.
+    /// </summary>
     private Translation Translate(CXType type)
     {
         type = Desugar(type);
@@ -312,7 +318,6 @@ public sealed unsafe partial class MetalHeaders
             case CXTypeKind.CXType_Char_S:
                 return new("byte*", Passing.Plain);
             case CXTypeKind.CXType_Pointer:
-                // A pointer to constant objects is an array of them; to objects, somewhere to leave one.
                 var element = this.Translate(canonical).Type;
                 return canonical.PointeeType.IsConstQualified ? new($"{element}*", Passing.Plain) : new(element, Passing.Out);
             case CXTypeKind.CXType_Record when canonical.Declaration.Spelling.ToString() == "Enumerator":

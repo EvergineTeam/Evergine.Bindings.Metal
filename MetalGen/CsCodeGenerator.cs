@@ -159,7 +159,8 @@ public static class CsCodeGenerator
 
     /// <summary>
     /// A class: a struct that holds the pointer to the object, with one member per message. The
-    /// members of the base classes are repeated, since structs do not inherit. It is not a record,
+    /// members of the base classes are repeated, since structs do not inherit, except the static ones,
+    /// the constructors and what the class declares again. It is not a record,
     /// because the ToString of a record reads every property, and here each one is a message.
     /// </summary>
     private static string Class(MetalClass type, Dictionary<string, MetalClass> classes)
@@ -199,7 +200,6 @@ public static class CsCodeGenerator
             code.Append($"\n    public static implicit operator {name}({type.Name} value) => new(value.Handle);\n");
             code.Append($"\n    public static explicit operator {type.Name}({name} value) => new(value.Handle);\n");
 
-            // Neither the static methods nor the constructors are inherited, nor what the class declares again.
             if (classes.TryGetValue(name, out var parent))
             {
                 foreach (var (key, member) in Members(parent with { Methods = parent.Methods.Where(m => !m.IsStatic && m.Name != "init").ToArray() }))
@@ -235,13 +235,14 @@ public static class CsCodeGenerator
 
     /// <summary>
     /// The members that send the messages of a class, each with a key that identifies it: the name,
-    /// and the types of its parameters when it is a method.
+    /// and the types of its parameters when it is a method. alloc and init go together, except the
+    /// inits with parameters; the arrays of descriptors have an index; and the methods with an array
+    /// and its length, or several with the same one, have another version with spans.
     /// </summary>
     private static IEnumerable<(string Key, string Code)> Members(MetalClass type)
     {
         var methods = type.Methods.ToList();
 
-        // alloc and init go together, except the inits with parameters.
         var alloc = methods.Find(m => m.Name == "alloc");
         var init = methods.Find(m => m.Name == "init" && m.Parameters.Length == 0);
         if (alloc != null && init != null)
@@ -254,7 +255,6 @@ public static class CsCodeGenerator
             }
         }
 
-        // The arrays of descriptors have an index.
         var item = methods.Find(m => m.Selector == "objectAtIndexedSubscript:");
         if (item != null)
         {
@@ -282,7 +282,6 @@ public static class CsCodeGenerator
                 ? $"    public void {name}({string.Join(", ", method.Parameters.Select(Declaration))})\n    {{\n        if (ObjC.RespondsTo(Handle, Sel.{Names.Selector(method.Selector)}))\n        {{\n            {call};\n        }}\n    }}\n"
                 : Method(name, method.IsStatic, method.Parameters, method.Result, Guard(method, call)));
 
-            // An array and its length, or several with the same one, also come as spans.
             var end = Array.FindIndex(method.Parameters, p => p.Type.Type == "NSRange" || (p.Type.Type == "nuint" && p.Name is "count" or "numRegions"));
             var start = end;
             while (start > 0 && method.Parameters[start - 1].Type.Type.EndsWith('*') && method.Parameters[start - 1].Type.Type != "void*")
@@ -392,13 +391,11 @@ public static class CsCodeGenerator
     {
         var types = method.Parameters.Select(p => p.Type.Native).Append(method.Result.Native);
         var arguments = method.Parameters.Select(Argument).Prepend($"Sel.{Names.Selector(method.Selector)}").Prepend(self);
-        var convention = IsHot(method) ? "[SuppressGCTransition]" : string.Empty;
+        var isHot = Hot.Contains(method.Owner)
+            && method.Name.StartsWith("set", StringComparison.Ordinal)
+            && method.Parameters.All(p => p.Type.Type is not ("NSString" or "ObjCBlock"));
+        var convention = isHot ? "[SuppressGCTransition]" : string.Empty;
         var function = method.ResultSize > 16 ? "MsgSendStret" : "MsgSend";
         return $"((delegate* unmanaged{convention}<nint, nint, {string.Join(", ", types)}>)ObjC.{function})({string.Join(", ", arguments)})";
     }
-
-    private static bool IsHot(MetalMethod method) =>
-        Hot.Contains(method.Owner)
-        && method.Name.StartsWith("set", StringComparison.Ordinal)
-        && method.Parameters.All(p => p.Type.Type is not ("NSString" or "ObjCBlock"));
 }

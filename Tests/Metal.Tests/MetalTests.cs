@@ -63,7 +63,8 @@ public unsafe class MetalTests
 
     /// <summary>
     /// Clears a texture to blue and covers its left half in red, with the vertices in a buffer that
-    /// is given as a span and the offset and the colour as bytes.
+    /// is given as a span and the offset and the colour as bytes. The offset moves the triangle to
+    /// where x goes from -2 to 0.
     /// </summary>
     [Fact]
     public void DrawsATriangle()
@@ -87,7 +88,6 @@ public unsafe class MetalTests
         var texture = device.NewTexture(textureDescriptor);
         Assert.Equal(MTLTextureUsage.RenderTarget, texture.Usage);
 
-        // A triangle that covers x from -2 to 0 once it is moved.
         var vertices = device.NewBuffer(256, MTLResourceOptions.StorageModeShared);
         new Span<float>([-1, -4, 1, -4, 1, 8]).CopyTo(new Span<float>((byte*)vertices.Contents() + 64, 6));
 
