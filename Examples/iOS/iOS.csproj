@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The examples on a real device. Choose the framework with -p:DotNet=net11.0. -->
+  <PropertyGroup>
+    <DotNet Condition="'$(DotNet)' == ''">net10.0</DotNet>
+    <TargetFramework>$(DotNet)-ios</TargetFramework>
+    <RuntimeIdentifier>ios-arm64</RuntimeIdentifier>
+    <SupportedOSPlatformVersion>15.0</SupportedOSPlatformVersion>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>MetalExamples.iOS</AssemblyName>
+    <RootNamespace>MetalExamples</RootNamespace>
+    <ApplicationId>com.evergine.metalexamples</ApplicationId>
+    <ApplicationVersion>1</ApplicationVersion>
+    <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="../Shared/*.cs" Link="Shared/%(Filename)%(Extension)" />
+    <ProjectReference Include="../../Evergine.Bindings.Metal/Evergine.Bindings.Metal.csproj" />
+  </ItemGroup>
+
+</Project>

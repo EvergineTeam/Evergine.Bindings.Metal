@@ -1,0 +1,82 @@
+# Runs the examples in a Mac, whose device does not have Metal 4, and packs them for a real iPhone.
+name: Examples
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - Examples/**
+      - Evergine.Bindings.Metal/**
+      - .github/workflows/examples.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: examples-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  console:
+    name: Console
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+      - name: Run
+        run: |
+          mkdir images
+          dotnet run --project Examples/Console -- images
+      - name: Repeat with the validation of Metal, which ends the process if something is misused
+        run: dotnet run --project Examples/Console --no-build
+        env:
+          MTL_DEBUG_LAYER: 1
+      - uses: actions/upload-artifact@v6
+        with:
+          name: images
+          path: images
+
+  ios:
+    name: iOS (${{ matrix.dotnet }})
+    runs-on: macos-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - dotnet: net10.0
+            sdk: 10.0.201
+            workloads: --version 10.0.402
+          - dotnet: net11.0
+            sdk: 11.0.101
+            workloads: ''
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: ${{ matrix.sdk }}
+      - name: Pin the SDK
+        run: |
+          echo '{"sdk":{"version":"${{ matrix.sdk }}","rollForward":"latestPatch"}}' > global.json
+          dotnet --version
+      - name: Install the workload
+        run: dotnet workload install ios ${{ matrix.workloads }}
+      # The workload is newer than the Xcode of the image, so its version is not checked and the registrar is dynamic.
+      - name: Build
+        run: dotnet build Examples/iOS/iOS.csproj -c Release -p:DotNet=${{ matrix.dotnet }} -p:ValidateXcodeVersion=false -p:EnableCodeSigning=false -p:Registrar=dynamic
+      - name: Pack
+        run: |
+          set -euo pipefail
+          app=$(find Examples/iOS/bin/Release -name "*.app" -type d | head -1)
+          mkdir -p package/Payload
+          cp -R "$app" package/Payload/
+          (cd package && zip -qry "MetalExamples-${{ matrix.dotnet }}.ipa" Payload)
+      - uses: actions/upload-artifact@v6
+        with:
+          name: ios-${{ matrix.dotnet }}
+          path: package/*.ipa
+          if-no-files-found: error
