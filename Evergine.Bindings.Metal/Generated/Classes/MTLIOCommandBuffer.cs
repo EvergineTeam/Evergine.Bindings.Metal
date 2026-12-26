@@ -27,6 +27,13 @@ public readonly unsafe partial struct MTLIOCommandBuffer(nint handle) : IEquatab
 
     public void AddBarrier() => ((delegate* unmanaged<nint, nint, void>)ObjC.MsgSend)(Handle, Sel.addBarrier);
 
+    public void AddCompletedHandler(Action<MTLIOCommandBuffer> block)
+    {
+        var blockBlock = ObjCBlock.New(block);
+        AddCompletedHandler(blockBlock);
+        blockBlock.Release();
+    }
+
     public void AddCompletedHandler(ObjCBlock block) => ((delegate* unmanaged<nint, nint, nint, void>)ObjC.MsgSend)(Handle, Sel.addCompletedHandler_, block.Handle);
 
     public MTLIOCommandBuffer Autorelease() => new(ObjC.Autorelease(Handle));

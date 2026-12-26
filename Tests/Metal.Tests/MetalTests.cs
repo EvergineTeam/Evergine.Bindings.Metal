@@ -1,5 +1,4 @@
 using System.Reflection;
-using System.Runtime.InteropServices;
 using Evergine.Bindings.Metal;
 using Xunit;
 
@@ -35,7 +34,7 @@ public unsafe class MetalTests
 
         Assert.NotEmpty(symbols);
         Assert.Empty(symbols.Where(p => ((NSString)p.GetValue(null)!).IsNull).Select(p => $"{p.DeclaringType!.Name}{p.Name}"));
-        Assert.Equal("NSCocoaErrorDomain", Text(NS.CocoaErrorDomain));
+        Assert.Equal("NSCocoaErrorDomain", NS.CocoaErrorDomain.ToString());
         Assert.NotEqual(NS.ProcessPerformanceProfileDefault, NS.ProcessPerformanceProfileSustained);
     }
 
@@ -44,7 +43,7 @@ public unsafe class MetalTests
     {
         var system = NSProcessInfo.ProcessInfo().OperatingSystemVersion;
         var threads = MTL.CreateSystemDefaultDevice().MaxThreadsPerThreadgroup;
-        var range = Text("one two").RangeOfString(Text("two"), NSStringCompareOptions.LiteralSearch);
+        var range = ((NSString)"one two").RangeOfString("two", NSStringCompareOptions.LiteralSearch);
 
         Assert.Equal(Environment.OSVersion.Version.Major, (int)system.MajorVersion);
         Assert.Equal(Environment.OSVersion.Version.Minor, (int)system.MinorVersion);
@@ -55,10 +54,10 @@ public unsafe class MetalTests
     [Fact]
     public void ReportsTheErrorsOfMetal()
     {
-        var library = MTL.CreateSystemDefaultDevice().NewLibrary(Text("this is not a shader"), default, out var error);
+        var library = MTL.CreateSystemDefaultDevice().NewLibrary("this is not a shader", default, out var error);
 
         Assert.True(library.IsNull);
-        Assert.Contains("error:", Text(error.LocalizedDescription));
+        Assert.Contains("error:", error.ToString());
     }
 
     /// <summary>
@@ -71,16 +70,16 @@ public unsafe class MetalTests
     {
         const int Size = 16;
         var device = MTL.CreateSystemDefaultDevice();
-        var library = device.NewLibrary(Text(Shader), default, out var error);
-        Assert.True(error.IsNull, error.IsNull ? null : Text(error.LocalizedDescription));
+        var library = device.NewLibrary(Shader, default, out var error);
+        Assert.True(error.IsNull, error.IsNull ? null : error.ToString());
 
         var pipelineDescriptor = MTLRenderPipelineDescriptor.New();
-        pipelineDescriptor.VertexFunction = library.NewFunction(Text("vs"));
-        pipelineDescriptor.FragmentFunction = library.NewFunction(Text("fs"));
+        pipelineDescriptor.VertexFunction = library.NewFunction("vs");
+        pipelineDescriptor.FragmentFunction = library.NewFunction("fs");
         var pipelineColor = pipelineDescriptor.ColorAttachments[0];
         pipelineColor.PixelFormat = MTLPixelFormat.BGRA8Unorm;
         var pipeline = device.NewRenderPipelineState(pipelineDescriptor, out error);
-        Assert.True(error.IsNull, error.IsNull ? null : Text(error.LocalizedDescription));
+        Assert.True(error.IsNull, error.IsNull ? null : error.ToString());
 
         var textureDescriptor = MTLTextureDescriptor.Texture2DDescriptor(MTLPixelFormat.BGRA8Unorm, Size, Size, false);
         textureDescriptor.Usage = MTLTextureUsage.RenderTarget;
@@ -101,7 +100,7 @@ public unsafe class MetalTests
 
         var commands = device.NewCommandQueue().CommandBuffer();
         var encoder = commands.RenderCommandEncoder(pass);
-        encoder.Label = Text("Triangle");
+        encoder.Label = "Triangle";
         var offset = stackalloc float[] { -1, 0 };
         var red = stackalloc float[] { 1, 0, 0, 1 };
         encoder.SetRenderPipelineState(pipeline);
@@ -114,7 +113,7 @@ public unsafe class MetalTests
         commands.WaitUntilCompleted();
 
         Assert.Equal(MTLCommandBufferStatus.Completed, commands.Status);
-        Assert.Equal("Triangle", Text(encoder.Label));
+        Assert.Equal("Triangle", encoder.Label.ToString());
 
         var pixels = new uint[Size * Size];
         fixed (uint* pointer = pixels)
@@ -125,14 +124,4 @@ public unsafe class MetalTests
         Assert.Equal(0xFFFF0000, pixels[(Size * (Size - 1)) + (Size / 2) - 1]);
         Assert.Equal(0xFF0000FF, pixels[(Size * (Size - 1)) + (Size / 2)]);
     }
-
-    private static NSString Text(string text)
-    {
-        fixed (byte* pointer = System.Text.Encoding.UTF8.GetBytes(text + "\0"))
-        {
-            return NSString.String(pointer, NSStringEncoding.UTF8StringEncoding);
-        }
-    }
-
-    private static string Text(NSString text) => Marshal.PtrToStringUTF8((nint)text.Utf8String)!;
 }

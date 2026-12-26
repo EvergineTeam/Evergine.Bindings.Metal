@@ -19,8 +19,6 @@ public readonly unsafe partial struct NSString(nint handle) : IEquatable<NSStrin
 
     public override int GetHashCode() => Handle.GetHashCode();
 
-    public override string ToString() => $"NSString 0x{Handle:X}";
-
     public static implicit operator NSObject(NSString value) => new(value.Handle);
 
     public static explicit operator NSString(NSObject value) => new(value.Handle);

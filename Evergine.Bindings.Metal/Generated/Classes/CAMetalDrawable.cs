@@ -29,6 +29,13 @@ public readonly unsafe partial struct CAMetalDrawable(nint handle) : IEquatable<
 
     public static explicit operator CAMetalDrawable(NSObject value) => new(value.Handle);
 
+    public void AddPresentedHandler(Action<MTLDrawable> block)
+    {
+        var blockBlock = ObjCBlock.New(block);
+        AddPresentedHandler(blockBlock);
+        blockBlock.Release();
+    }
+
     public void AddPresentedHandler(ObjCBlock block) => ((delegate* unmanaged<nint, nint, nint, void>)ObjC.MsgSend)(Handle, MTLDrawable.Sel.addPresentedHandler_, block.Handle);
 
     public CAMetalDrawable Autorelease() => new(ObjC.Autorelease(Handle));

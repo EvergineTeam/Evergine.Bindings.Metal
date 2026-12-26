@@ -69,7 +69,7 @@ public static class CsCodeGenerator
 
     private static string Functions(IEnumerable<MetalFunction> functions)
     {
-        var code = new StringBuilder(Header).Append("using System.Runtime.InteropServices;\n\nnamespace Evergine.Bindings.Metal;\n");
+        var code = new StringBuilder(Header).Append("using System;\nusing System.Runtime.InteropServices;\n\nnamespace Evergine.Bindings.Metal;\n");
         foreach (var group in functions.GroupBy(f => f.Namespace))
         {
             if (group.Key != "MTL")
@@ -81,6 +81,10 @@ public static class CsCodeGenerator
             foreach (var function in group)
             {
                 code.Append(Method(function.Name, true, function.Parameters, function.Result, $"Native.{group.Key}{function.Name}({string.Join(", ", function.Parameters.Select(Argument))})")).Append('\n');
+                if (function.Parameters.Any(p => p.Type.Callback != null))
+                {
+                    code.Append(Callback(function.Name, true, function.Parameters, function.Result)).Append('\n');
+                }
             }
 
             code.Append("    private static class Native\n    {\n");
@@ -173,7 +177,11 @@ public static class CsCodeGenerator
         code.Append($"\n    public bool Equals({type.Name} other) => Handle == other.Handle;\n");
         code.Append($"\n    public override bool Equals(object obj) => obj is {type.Name} other && Equals(other);\n");
         code.Append("\n    public override int GetHashCode() => Handle.GetHashCode();\n");
-        code.Append($"\n    public override string ToString() => $\"{type.Name} 0x{{Handle:X}}\";\n");
+        if (type.Name is not ("NSError" or "NSString"))
+        {
+            code.Append($"\n    public override string ToString() => $\"{type.Name} 0x{{Handle:X}}\";\n");
+        }
+
 
         var members = new SortedDictionary<string, string>(StringComparer.Ordinal)
         {
@@ -237,7 +245,8 @@ public static class CsCodeGenerator
     /// The members that send the messages of a class, each with a key that identifies it: the name,
     /// and the types of its parameters when it is a method. alloc and init go together, except the
     /// inits with parameters; the arrays of descriptors have an index; and the methods with an array
-    /// and its length, or several with the same one, have another version with spans.
+    /// and its length, or several with the same one, have another version with spans, as those with a
+    /// block have one with a delegate.
     /// </summary>
     private static IEnumerable<(string Key, string Code)> Members(MetalClass type)
     {
@@ -293,6 +302,11 @@ public static class CsCodeGenerator
             {
                 yield return Spans(name, method, start, end);
             }
+
+            if (method.Parameters.Any(p => p.Type.Callback != null))
+            {
+                yield return ($"{name}({string.Join(", ", method.Parameters.Select(p => p.Type.Callback ?? p.Type.Type))})", Callback(name, method.IsStatic, method.Parameters, method.Result));
+            }
         }
     }
 
@@ -339,6 +353,22 @@ public static class CsCodeGenerator
 
         code.Append($"        {{\n            {(method.Result.Type == "void" ? string.Empty : "return ")}{name}({string.Join(", ", arguments)});\n        }}\n    }}\n");
         return ($"{name}({string.Join(", ", declarations.Select(d => d[..d.LastIndexOf(' ')]))})", code.ToString());
+    }
+
+    /// <summary>
+    /// The version of a method that takes a delegate instead of a block. Metal keeps the block for as
+    /// long as it needs it, so it can be released at once.
+    /// </summary>
+    private static string Callback(string name, bool isStatic, (Translation Type, string Name)[] parameters, Translation result)
+    {
+        var block = parameters.First(p => p.Type.Callback != null).Name;
+        var declarations = parameters.Select(p => p.Name == block ? $"{p.Type.Callback} {p.Name}" : Declaration(p));
+        var arguments = parameters.Select(p => p.Name == block ? $"{p.Name}Block" : p.Type.Passing == Passing.Out ? $"out {p.Name}" : p.Name);
+        var call = $"{name}({string.Join(", ", arguments)});\n        {block}Block.Release();\n";
+        return $"    public {(isStatic ? "static " : string.Empty)}{result.Type} {name}({string.Join(", ", declarations)})\n    {{\n"
+            + $"        var {block}Block = ObjCBlock.New({block});\n"
+            + (result.Type == "void" ? $"        {call}" : $"        var result = {call}        return result;\n")
+            + "    }\n";
     }
 
     /// <summary>

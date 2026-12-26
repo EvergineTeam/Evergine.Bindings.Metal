@@ -288,7 +288,8 @@ public sealed unsafe partial class MetalHeaders
 
     /// <summary>
     /// The type of a parameter or a result. A pointer to constant objects is an array of them; to
-    /// objects, somewhere to leave one.
+    /// objects, somewhere to leave one. The delegate of a block has no pointers, which C# does not
+    /// allow there.
     /// </summary>
     private Translation Translate(CXType type)
     {
@@ -300,7 +301,11 @@ public sealed unsafe partial class MetalHeaders
             case CXTypeKind.CXType_Bool:
                 return new("bool", Passing.Bool);
             case CXTypeKind.CXType_BlockPointer:
-                return new("ObjCBlock", Passing.Handle);
+                var function = type.CanonicalType.PointeeType;
+                var callback = string.Join(", ", Enumerable.Range(0, function.NumArgTypes)
+                    .Select(i => this.Translate(function.GetArgType((uint)i)).Type)
+                    .Select(t => t.EndsWith('*') ? "nint" : t));
+                return new("ObjCBlock", Passing.Handle, false, callback.Length == 0 ? "Action" : $"Action<{callback}>");
             case CXTypeKind.CXType_Record when type.Declaration.Spelling.ToString() == "float4x4":
                 return new("System.Numerics.Matrix4x4", Passing.Matrix);
             case CXTypeKind.CXType_Pointer or CXTypeKind.CXType_IncompleteArray:

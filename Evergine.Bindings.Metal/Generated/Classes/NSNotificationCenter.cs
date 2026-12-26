@@ -25,6 +25,14 @@ public readonly unsafe partial struct NSNotificationCenter(nint handle) : IEquat
 
     public static explicit operator NSNotificationCenter(NSObject value) => new(value.Handle);
 
+    public NSObject AddObserver(NSString name, NSObject obj, void* queue, Action<NSNotification> block)
+    {
+        var blockBlock = ObjCBlock.New(block);
+        var result = AddObserver(name, obj, queue, blockBlock);
+        blockBlock.Release();
+        return result;
+    }
+
     public NSObject AddObserver(NSString name, NSObject obj, void* queue, ObjCBlock block) => new(((delegate* unmanaged<nint, nint, nint, nint, void*, nint, nint>)ObjC.MsgSend)(Handle, Sel.addObserverForName_object_queue_usingBlock_, name.Handle, obj.Handle, queue, block.Handle));
 
     public NSNotificationCenter Autorelease() => new(ObjC.Autorelease(Handle));

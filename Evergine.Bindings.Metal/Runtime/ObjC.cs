@@ -136,6 +136,12 @@ public static unsafe class ObjC
     }
 
     [DllImport(Library)]
+    internal static extern nint objc_autoreleasePoolPush();
+
+    [DllImport(Library)]
+    internal static extern void objc_autoreleasePoolPop(nint token);
+
+    [DllImport(Library)]
     private static extern nint sel_registerName(byte* name);
 
     [DllImport(Library)]

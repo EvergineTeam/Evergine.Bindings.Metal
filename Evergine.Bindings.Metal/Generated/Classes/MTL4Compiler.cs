@@ -31,6 +31,14 @@ public readonly unsafe partial struct MTL4Compiler(nint handle) : IEquatable<MTL
 
     public NSString Label => new(((delegate* unmanaged<nint, nint, nint>)ObjC.MsgSend)(Handle, Sel.label));
 
+    public MTL4CompilerTask NewBinaryFunction(MTL4BinaryFunctionDescriptor descriptor, MTL4CompilerTaskOptions compilerTaskOptions, Action<MTL4BinaryFunction, NSError> completionHandler)
+    {
+        var completionHandlerBlock = ObjCBlock.New(completionHandler);
+        var result = NewBinaryFunction(descriptor, compilerTaskOptions, completionHandlerBlock);
+        completionHandlerBlock.Release();
+        return result;
+    }
+
     public MTL4BinaryFunction NewBinaryFunction(MTL4BinaryFunctionDescriptor descriptor, MTL4CompilerTaskOptions compilerTaskOptions, out NSError error)
     {
         error = default;
@@ -41,6 +49,14 @@ public readonly unsafe partial struct MTL4Compiler(nint handle) : IEquatable<MTL
     }
 
     public MTL4CompilerTask NewBinaryFunction(MTL4BinaryFunctionDescriptor descriptor, MTL4CompilerTaskOptions compilerTaskOptions, ObjCBlock completionHandler) => new(((delegate* unmanaged<nint, nint, nint, nint, nint, nint>)ObjC.MsgSend)(Handle, Sel.newBinaryFunctionWithDescriptor_compilerTaskOptions_completionHandler_, descriptor.Handle, compilerTaskOptions.Handle, completionHandler.Handle));
+
+    public MTL4CompilerTask NewComputePipelineState(MTL4ComputePipelineDescriptor descriptor, MTL4CompilerTaskOptions compilerTaskOptions, Action<MTLComputePipelineState, NSError> completionHandler)
+    {
+        var completionHandlerBlock = ObjCBlock.New(completionHandler);
+        var result = NewComputePipelineState(descriptor, compilerTaskOptions, completionHandlerBlock);
+        completionHandlerBlock.Release();
+        return result;
+    }
 
     public MTLComputePipelineState NewComputePipelineState(MTL4ComputePipelineDescriptor descriptor, MTL4CompilerTaskOptions compilerTaskOptions, out NSError error)
     {
@@ -53,6 +69,14 @@ public readonly unsafe partial struct MTL4Compiler(nint handle) : IEquatable<MTL
 
     public MTL4CompilerTask NewComputePipelineState(MTL4ComputePipelineDescriptor descriptor, MTL4CompilerTaskOptions compilerTaskOptions, ObjCBlock completionHandler) => new(((delegate* unmanaged<nint, nint, nint, nint, nint, nint>)ObjC.MsgSend)(Handle, Sel.newComputePipelineStateWithDescriptor_compilerTaskOptions_completionHandler_, descriptor.Handle, compilerTaskOptions.Handle, completionHandler.Handle));
 
+    public MTL4CompilerTask NewComputePipelineState(MTL4ComputePipelineDescriptor descriptor, MTL4PipelineStageDynamicLinkingDescriptor dynamicLinkingDescriptor, MTL4CompilerTaskOptions compilerTaskOptions, Action<MTLComputePipelineState, NSError> completionHandler)
+    {
+        var completionHandlerBlock = ObjCBlock.New(completionHandler);
+        var result = NewComputePipelineState(descriptor, dynamicLinkingDescriptor, compilerTaskOptions, completionHandlerBlock);
+        completionHandlerBlock.Release();
+        return result;
+    }
+
     public MTLComputePipelineState NewComputePipelineState(MTL4ComputePipelineDescriptor descriptor, MTL4PipelineStageDynamicLinkingDescriptor dynamicLinkingDescriptor, MTL4CompilerTaskOptions compilerTaskOptions, out NSError error)
     {
         error = default;
@@ -63,6 +87,14 @@ public readonly unsafe partial struct MTL4Compiler(nint handle) : IEquatable<MTL
     }
 
     public MTL4CompilerTask NewComputePipelineState(MTL4ComputePipelineDescriptor descriptor, MTL4PipelineStageDynamicLinkingDescriptor dynamicLinkingDescriptor, MTL4CompilerTaskOptions compilerTaskOptions, ObjCBlock completionHandler) => new(((delegate* unmanaged<nint, nint, nint, nint, nint, nint, nint>)ObjC.MsgSend)(Handle, Sel.newComputePipelineStateWithDescriptor_dynamicLinkingDescriptor_compilerTaskOptions_completionHandler_, descriptor.Handle, dynamicLinkingDescriptor.Handle, compilerTaskOptions.Handle, completionHandler.Handle));
+
+    public MTL4CompilerTask NewDynamicLibrary(MTLLibrary library, Action<MTLDynamicLibrary, NSError> completionHandler)
+    {
+        var completionHandlerBlock = ObjCBlock.New(completionHandler);
+        var result = NewDynamicLibrary(library, completionHandlerBlock);
+        completionHandlerBlock.Release();
+        return result;
+    }
 
     public MTLDynamicLibrary NewDynamicLibrary(MTLLibrary library, out NSError error)
     {
@@ -75,6 +107,14 @@ public readonly unsafe partial struct MTL4Compiler(nint handle) : IEquatable<MTL
 
     public MTL4CompilerTask NewDynamicLibrary(MTLLibrary library, ObjCBlock completionHandler) => new(((delegate* unmanaged<nint, nint, nint, nint, nint>)ObjC.MsgSend)(Handle, Sel.newDynamicLibrary_completionHandler_, library.Handle, completionHandler.Handle));
 
+    public MTL4CompilerTask NewDynamicLibrary(NSURL url, Action<MTLDynamicLibrary, NSError> completionHandler)
+    {
+        var completionHandlerBlock = ObjCBlock.New(completionHandler);
+        var result = NewDynamicLibrary(url, completionHandlerBlock);
+        completionHandlerBlock.Release();
+        return result;
+    }
+
     public MTLDynamicLibrary NewDynamicLibrary(NSURL url, out NSError error)
     {
         error = default;
@@ -85,6 +125,14 @@ public readonly unsafe partial struct MTL4Compiler(nint handle) : IEquatable<MTL
     }
 
     public MTL4CompilerTask NewDynamicLibrary(NSURL url, ObjCBlock completionHandler) => new(((delegate* unmanaged<nint, nint, nint, nint, nint>)ObjC.MsgSend)(Handle, Sel.newDynamicLibraryWithURL_completionHandler_, url.Handle, completionHandler.Handle));
+
+    public MTL4CompilerTask NewLibrary(MTL4LibraryDescriptor descriptor, Action<MTLLibrary, NSError> completionHandler)
+    {
+        var completionHandlerBlock = ObjCBlock.New(completionHandler);
+        var result = NewLibrary(descriptor, completionHandlerBlock);
+        completionHandlerBlock.Release();
+        return result;
+    }
 
     public MTLLibrary NewLibrary(MTL4LibraryDescriptor descriptor, out NSError error)
     {
@@ -97,6 +145,14 @@ public readonly unsafe partial struct MTL4Compiler(nint handle) : IEquatable<MTL
 
     public MTL4CompilerTask NewLibrary(MTL4LibraryDescriptor descriptor, ObjCBlock completionHandler) => new(((delegate* unmanaged<nint, nint, nint, nint, nint>)ObjC.MsgSend)(Handle, Sel.newLibraryWithDescriptor_completionHandler_, descriptor.Handle, completionHandler.Handle));
 
+    public MTL4CompilerTask NewMachineLearningPipelineState(MTL4MachineLearningPipelineDescriptor descriptor, Action<MTL4MachineLearningPipelineState, NSError> completionHandler)
+    {
+        var completionHandlerBlock = ObjCBlock.New(completionHandler);
+        var result = NewMachineLearningPipelineState(descriptor, completionHandlerBlock);
+        completionHandlerBlock.Release();
+        return result;
+    }
+
     public MTL4MachineLearningPipelineState NewMachineLearningPipelineState(MTL4MachineLearningPipelineDescriptor descriptor, out NSError error)
     {
         error = default;
@@ -107,6 +163,14 @@ public readonly unsafe partial struct MTL4Compiler(nint handle) : IEquatable<MTL
     }
 
     public MTL4CompilerTask NewMachineLearningPipelineState(MTL4MachineLearningPipelineDescriptor descriptor, ObjCBlock completionHandler) => new(((delegate* unmanaged<nint, nint, nint, nint, nint>)ObjC.MsgSend)(Handle, Sel.newMachineLearningPipelineStateWithDescriptor_completionHandler_, descriptor.Handle, completionHandler.Handle));
+
+    public MTL4CompilerTask NewRenderPipelineState(MTL4PipelineDescriptor descriptor, MTL4CompilerTaskOptions compilerTaskOptions, Action<MTLRenderPipelineState, NSError> completionHandler)
+    {
+        var completionHandlerBlock = ObjCBlock.New(completionHandler);
+        var result = NewRenderPipelineState(descriptor, compilerTaskOptions, completionHandlerBlock);
+        completionHandlerBlock.Release();
+        return result;
+    }
 
     public MTLRenderPipelineState NewRenderPipelineState(MTL4PipelineDescriptor descriptor, MTL4CompilerTaskOptions compilerTaskOptions, out NSError error)
     {
@@ -119,6 +183,14 @@ public readonly unsafe partial struct MTL4Compiler(nint handle) : IEquatable<MTL
 
     public MTL4CompilerTask NewRenderPipelineState(MTL4PipelineDescriptor descriptor, MTL4CompilerTaskOptions compilerTaskOptions, ObjCBlock completionHandler) => new(((delegate* unmanaged<nint, nint, nint, nint, nint, nint>)ObjC.MsgSend)(Handle, Sel.newRenderPipelineStateWithDescriptor_compilerTaskOptions_completionHandler_, descriptor.Handle, compilerTaskOptions.Handle, completionHandler.Handle));
 
+    public MTL4CompilerTask NewRenderPipelineState(MTL4PipelineDescriptor descriptor, MTL4RenderPipelineDynamicLinkingDescriptor dynamicLinkingDescriptor, MTL4CompilerTaskOptions compilerTaskOptions, Action<MTLRenderPipelineState, NSError> completionHandler)
+    {
+        var completionHandlerBlock = ObjCBlock.New(completionHandler);
+        var result = NewRenderPipelineState(descriptor, dynamicLinkingDescriptor, compilerTaskOptions, completionHandlerBlock);
+        completionHandlerBlock.Release();
+        return result;
+    }
+
     public MTLRenderPipelineState NewRenderPipelineState(MTL4PipelineDescriptor descriptor, MTL4RenderPipelineDynamicLinkingDescriptor dynamicLinkingDescriptor, MTL4CompilerTaskOptions compilerTaskOptions, out NSError error)
     {
         error = default;
@@ -129,6 +201,14 @@ public readonly unsafe partial struct MTL4Compiler(nint handle) : IEquatable<MTL
     }
 
     public MTL4CompilerTask NewRenderPipelineState(MTL4PipelineDescriptor descriptor, MTL4RenderPipelineDynamicLinkingDescriptor dynamicLinkingDescriptor, MTL4CompilerTaskOptions compilerTaskOptions, ObjCBlock completionHandler) => new(((delegate* unmanaged<nint, nint, nint, nint, nint, nint, nint>)ObjC.MsgSend)(Handle, Sel.newRenderPipelineStateWithDescriptor_dynamicLinkingDescriptor_compilerTaskOptions_completionHandler_, descriptor.Handle, dynamicLinkingDescriptor.Handle, compilerTaskOptions.Handle, completionHandler.Handle));
+
+    public MTL4CompilerTask NewRenderPipelineStateBySpecialization(MTL4PipelineDescriptor descriptor, MTLRenderPipelineState pipeline, Action<MTLRenderPipelineState, NSError> completionHandler)
+    {
+        var completionHandlerBlock = ObjCBlock.New(completionHandler);
+        var result = NewRenderPipelineStateBySpecialization(descriptor, pipeline, completionHandlerBlock);
+        completionHandlerBlock.Release();
+        return result;
+    }
 
     public MTLRenderPipelineState NewRenderPipelineStateBySpecialization(MTL4PipelineDescriptor descriptor, MTLRenderPipelineState pipeline, out NSError error)
     {

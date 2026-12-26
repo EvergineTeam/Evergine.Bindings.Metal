@@ -19,8 +19,6 @@ public readonly unsafe partial struct NSError(nint handle) : IEquatable<NSError>
 
     public override int GetHashCode() => Handle.GetHashCode();
 
-    public override string ToString() => $"NSError 0x{Handle:X}";
-
     public static implicit operator NSObject(NSError value) => new(value.Handle);
 
     public static explicit operator NSError(NSObject value) => new(value.Handle);

@@ -25,6 +25,13 @@ public readonly unsafe partial struct MTLDrawable(nint handle) : IEquatable<MTLD
 
     public static explicit operator MTLDrawable(NSObject value) => new(value.Handle);
 
+    public void AddPresentedHandler(Action<MTLDrawable> block)
+    {
+        var blockBlock = ObjCBlock.New(block);
+        AddPresentedHandler(blockBlock);
+        blockBlock.Release();
+    }
+
     public void AddPresentedHandler(ObjCBlock block) => ((delegate* unmanaged<nint, nint, nint, void>)ObjC.MsgSend)(Handle, Sel.addPresentedHandler_, block.Handle);
 
     public MTLDrawable Autorelease() => new(ObjC.Autorelease(Handle));

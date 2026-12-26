@@ -25,6 +25,13 @@ public readonly unsafe partial struct MTL4CommitOptions(nint handle) : IEquatabl
 
     public static explicit operator MTL4CommitOptions(NSObject value) => new(value.Handle);
 
+    public void AddFeedbackHandler(Action<MTL4CommitFeedback> block)
+    {
+        var blockBlock = ObjCBlock.New(block);
+        AddFeedbackHandler(blockBlock);
+        blockBlock.Release();
+    }
+
     public void AddFeedbackHandler(ObjCBlock block) => ((delegate* unmanaged<nint, nint, nint, void>)ObjC.MsgSend)(Handle, Sel.addFeedbackHandler_, block.Handle);
 
     public MTL4CommitOptions Autorelease() => new(ObjC.Autorelease(Handle));

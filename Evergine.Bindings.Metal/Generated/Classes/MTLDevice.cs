@@ -140,6 +140,14 @@ public readonly unsafe partial struct MTLDevice(nint handle) : IEquatable<MTLDev
 
     public MTLBuffer NewBuffer(void* pointer, nuint length, MTLResourceOptions options) => new(((delegate* unmanaged<nint, nint, void*, nuint, MTLResourceOptions, nint>)ObjC.MsgSend)(Handle, Sel.newBufferWithBytes_length_options_, pointer, length, options));
 
+    public MTLBuffer NewBuffer(void* pointer, nuint length, MTLResourceOptions options, Action<nint, nuint> deallocator)
+    {
+        var deallocatorBlock = ObjCBlock.New(deallocator);
+        var result = NewBuffer(pointer, length, options, deallocatorBlock);
+        deallocatorBlock.Release();
+        return result;
+    }
+
     public MTLBuffer NewBuffer(void* pointer, nuint length, MTLResourceOptions options, ObjCBlock deallocator) => new(((delegate* unmanaged<nint, nint, void*, nuint, MTLResourceOptions, nint, nint>)ObjC.MsgSend)(Handle, Sel.newBufferWithBytesNoCopy_length_options_deallocator_, pointer, length, options, deallocator.Handle));
 
     public MTL4CommandAllocator NewCommandAllocator() => new(((delegate* unmanaged<nint, nint, nint>)ObjC.MsgSend)(Handle, Sel.newCommandAllocator));
@@ -170,6 +178,13 @@ public readonly unsafe partial struct MTLDevice(nint handle) : IEquatable<MTLDev
         }
     }
 
+    public void NewComputePipelineState(MTLComputePipelineDescriptor descriptor, MTLPipelineOption options, Action<MTLComputePipelineState, MTLComputePipelineReflection, NSError> completionHandler)
+    {
+        var completionHandlerBlock = ObjCBlock.New(completionHandler);
+        NewComputePipelineState(descriptor, options, completionHandlerBlock);
+        completionHandlerBlock.Release();
+    }
+
     public MTLComputePipelineState NewComputePipelineState(MTLComputePipelineDescriptor descriptor, MTLPipelineOption options, out MTLComputePipelineReflection reflection, out NSError error)
     {
         reflection = default;
@@ -182,6 +197,20 @@ public readonly unsafe partial struct MTLDevice(nint handle) : IEquatable<MTLDev
     }
 
     public void NewComputePipelineState(MTLComputePipelineDescriptor descriptor, MTLPipelineOption options, ObjCBlock completionHandler) => ((delegate* unmanaged<nint, nint, nint, MTLPipelineOption, nint, void>)ObjC.MsgSend)(Handle, Sel.newComputePipelineStateWithDescriptor_options_completionHandler_, descriptor.Handle, options, completionHandler.Handle);
+
+    public void NewComputePipelineState(MTLFunction computeFunction, Action<MTLComputePipelineState, NSError> completionHandler)
+    {
+        var completionHandlerBlock = ObjCBlock.New(completionHandler);
+        NewComputePipelineState(computeFunction, completionHandlerBlock);
+        completionHandlerBlock.Release();
+    }
+
+    public void NewComputePipelineState(MTLFunction computeFunction, MTLPipelineOption options, Action<MTLComputePipelineState, MTLComputePipelineReflection, NSError> completionHandler)
+    {
+        var completionHandlerBlock = ObjCBlock.New(completionHandler);
+        NewComputePipelineState(computeFunction, options, completionHandlerBlock);
+        completionHandlerBlock.Release();
+    }
 
     public MTLComputePipelineState NewComputePipelineState(MTLFunction computeFunction, MTLPipelineOption options, out MTLComputePipelineReflection reflection, out NSError error)
     {
@@ -309,6 +338,13 @@ public readonly unsafe partial struct MTLDevice(nint handle) : IEquatable<MTLDev
 
     public MTLIndirectCommandBuffer NewIndirectCommandBuffer(MTLIndirectCommandBufferDescriptor descriptor, nuint maxCount, MTLResourceOptions options) => new(((delegate* unmanaged<nint, nint, nint, nuint, MTLResourceOptions, nint>)ObjC.MsgSend)(Handle, Sel.newIndirectCommandBufferWithDescriptor_maxCommandCount_options_, descriptor.Handle, maxCount, options));
 
+    public void NewLibrary(MTLStitchedLibraryDescriptor descriptor, Action<MTLLibrary, NSError> completionHandler)
+    {
+        var completionHandlerBlock = ObjCBlock.New(completionHandler);
+        NewLibrary(descriptor, completionHandlerBlock);
+        completionHandlerBlock.Release();
+    }
+
     public MTLLibrary NewLibrary(MTLStitchedLibraryDescriptor descriptor, out NSError error)
     {
         error = default;
@@ -319,6 +355,13 @@ public readonly unsafe partial struct MTLDevice(nint handle) : IEquatable<MTLDev
     }
 
     public void NewLibrary(MTLStitchedLibraryDescriptor descriptor, ObjCBlock completionHandler) => ((delegate* unmanaged<nint, nint, nint, nint, void>)ObjC.MsgSend)(Handle, Sel.newLibraryWithStitchedDescriptor_completionHandler_, descriptor.Handle, completionHandler.Handle);
+
+    public void NewLibrary(NSString source, MTLCompileOptions options, Action<MTLLibrary, NSError> completionHandler)
+    {
+        var completionHandlerBlock = ObjCBlock.New(completionHandler);
+        NewLibrary(source, options, completionHandlerBlock);
+        completionHandlerBlock.Release();
+    }
 
     public MTLLibrary NewLibrary(NSString source, MTLCompileOptions options, out NSError error)
     {
@@ -382,6 +425,13 @@ public readonly unsafe partial struct MTLDevice(nint handle) : IEquatable<MTLDev
 
     public MTLRasterizationRateMap NewRasterizationRateMap(MTLRasterizationRateMapDescriptor descriptor) => new(((delegate* unmanaged<nint, nint, nint, nint>)ObjC.MsgSend)(Handle, Sel.newRasterizationRateMapWithDescriptor_, descriptor.Handle));
 
+    public void NewRenderPipelineState(MTLMeshRenderPipelineDescriptor descriptor, MTLPipelineOption options, Action<MTLRenderPipelineState, MTLRenderPipelineReflection, NSError> completionHandler)
+    {
+        var completionHandlerBlock = ObjCBlock.New(completionHandler);
+        NewRenderPipelineState(descriptor, options, completionHandlerBlock);
+        completionHandlerBlock.Release();
+    }
+
     public MTLRenderPipelineState NewRenderPipelineState(MTLMeshRenderPipelineDescriptor descriptor, MTLPipelineOption options, out MTLRenderPipelineReflection reflection, out NSError error)
     {
         reflection = default;
@@ -394,6 +444,20 @@ public readonly unsafe partial struct MTLDevice(nint handle) : IEquatable<MTLDev
     }
 
     public void NewRenderPipelineState(MTLMeshRenderPipelineDescriptor descriptor, MTLPipelineOption options, ObjCBlock completionHandler) => ((delegate* unmanaged<nint, nint, nint, MTLPipelineOption, nint, void>)ObjC.MsgSend)(Handle, Sel.newRenderPipelineStateWithMeshDescriptor_options_completionHandler_, descriptor.Handle, options, completionHandler.Handle);
+
+    public void NewRenderPipelineState(MTLRenderPipelineDescriptor descriptor, Action<MTLRenderPipelineState, NSError> completionHandler)
+    {
+        var completionHandlerBlock = ObjCBlock.New(completionHandler);
+        NewRenderPipelineState(descriptor, completionHandlerBlock);
+        completionHandlerBlock.Release();
+    }
+
+    public void NewRenderPipelineState(MTLRenderPipelineDescriptor descriptor, MTLPipelineOption options, Action<MTLRenderPipelineState, MTLRenderPipelineReflection, NSError> completionHandler)
+    {
+        var completionHandlerBlock = ObjCBlock.New(completionHandler);
+        NewRenderPipelineState(descriptor, options, completionHandlerBlock);
+        completionHandlerBlock.Release();
+    }
 
     public MTLRenderPipelineState NewRenderPipelineState(MTLRenderPipelineDescriptor descriptor, MTLPipelineOption options, out MTLRenderPipelineReflection reflection, out NSError error)
     {
@@ -418,6 +482,13 @@ public readonly unsafe partial struct MTLDevice(nint handle) : IEquatable<MTLDev
     }
 
     public void NewRenderPipelineState(MTLRenderPipelineDescriptor descriptor, ObjCBlock completionHandler) => ((delegate* unmanaged<nint, nint, nint, nint, void>)ObjC.MsgSend)(Handle, Sel.newRenderPipelineStateWithDescriptor_completionHandler_, descriptor.Handle, completionHandler.Handle);
+
+    public void NewRenderPipelineState(MTLTileRenderPipelineDescriptor descriptor, MTLPipelineOption options, Action<MTLRenderPipelineState, MTLRenderPipelineReflection, NSError> completionHandler)
+    {
+        var completionHandlerBlock = ObjCBlock.New(completionHandler);
+        NewRenderPipelineState(descriptor, options, completionHandlerBlock);
+        completionHandlerBlock.Release();
+    }
 
     public MTLRenderPipelineState NewRenderPipelineState(MTLTileRenderPipelineDescriptor descriptor, MTLPipelineOption options, out MTLRenderPipelineReflection reflection, out NSError error)
     {

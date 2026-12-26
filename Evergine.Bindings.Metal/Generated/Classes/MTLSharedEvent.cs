@@ -41,6 +41,13 @@ public readonly unsafe partial struct MTLSharedEvent(nint handle) : IEquatable<M
 
     public MTLSharedEventHandle NewSharedEventHandle() => new(((delegate* unmanaged<nint, nint, nint>)ObjC.MsgSend)(Handle, Sel.newSharedEventHandle));
 
+    public void NotifyListener(MTLSharedEventListener listener, ulong value, Action<MTLSharedEvent, ulong> block)
+    {
+        var blockBlock = ObjCBlock.New(block);
+        NotifyListener(listener, value, blockBlock);
+        blockBlock.Release();
+    }
+
     public void NotifyListener(MTLSharedEventListener listener, ulong value, ObjCBlock block) => ((delegate* unmanaged<nint, nint, nint, ulong, nint, void>)ObjC.MsgSend)(Handle, Sel.notifyListener_atValue_block_, listener.Handle, value, block.Handle);
 
     public void Release() => ObjC.Release(Handle);

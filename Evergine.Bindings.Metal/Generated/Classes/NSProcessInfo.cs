@@ -99,7 +99,21 @@ public readonly unsafe partial struct NSProcessInfo(nint handle) : IEquatable<NS
 
     public NSString OperatingSystemVersionString => new(((delegate* unmanaged<nint, nint, nint>)ObjC.MsgSend)(Handle, Sel.operatingSystemVersionString));
 
+    public void PerformActivity(NSActivityOptions options, NSString reason, Action block)
+    {
+        var blockBlock = ObjCBlock.New(block);
+        PerformActivity(options, reason, blockBlock);
+        blockBlock.Release();
+    }
+
     public void PerformActivity(NSActivityOptions options, NSString reason, ObjCBlock block) => ((delegate* unmanaged<nint, nint, NSActivityOptions, nint, nint, void>)ObjC.MsgSend)(Handle, Sel.performActivityWithOptions_reason_usingBlock_, options, reason.Handle, block.Handle);
+
+    public void PerformExpiringActivity(NSString reason, Action<bool> block)
+    {
+        var blockBlock = ObjCBlock.New(block);
+        PerformExpiringActivity(reason, blockBlock);
+        blockBlock.Release();
+    }
 
     public void PerformExpiringActivity(NSString reason, ObjCBlock block)
     {

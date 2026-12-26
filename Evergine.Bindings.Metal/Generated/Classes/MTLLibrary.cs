@@ -39,6 +39,13 @@ public readonly unsafe partial struct MTLLibrary(nint handle) : IEquatable<MTLLi
         set => ((delegate* unmanaged<nint, nint, nint, void>)ObjC.MsgSend)(Handle, Sel.setLabel_, value.Handle);
     }
 
+    public void NewFunction(MTLFunctionDescriptor descriptor, Action<MTLFunction, NSError> completionHandler)
+    {
+        var completionHandlerBlock = ObjCBlock.New(completionHandler);
+        NewFunction(descriptor, completionHandlerBlock);
+        completionHandlerBlock.Release();
+    }
+
     public MTLFunction NewFunction(MTLFunctionDescriptor descriptor, out NSError error)
     {
         error = default;
@@ -52,6 +59,13 @@ public readonly unsafe partial struct MTLLibrary(nint handle) : IEquatable<MTLLi
 
     public MTLFunction NewFunction(NSString functionName) => new(((delegate* unmanaged<nint, nint, nint, nint>)ObjC.MsgSend)(Handle, Sel.newFunctionWithName_, functionName.Handle));
 
+    public void NewFunction(NSString name, MTLFunctionConstantValues constantValues, Action<MTLFunction, NSError> completionHandler)
+    {
+        var completionHandlerBlock = ObjCBlock.New(completionHandler);
+        NewFunction(name, constantValues, completionHandlerBlock);
+        completionHandlerBlock.Release();
+    }
+
     public MTLFunction NewFunction(NSString name, MTLFunctionConstantValues constantValues, out NSError error)
     {
         error = default;
@@ -62,6 +76,13 @@ public readonly unsafe partial struct MTLLibrary(nint handle) : IEquatable<MTLLi
     }
 
     public void NewFunction(NSString name, MTLFunctionConstantValues constantValues, ObjCBlock completionHandler) => ((delegate* unmanaged<nint, nint, nint, nint, nint, void>)ObjC.MsgSend)(Handle, Sel.newFunctionWithName_constantValues_completionHandler_, name.Handle, constantValues.Handle, completionHandler.Handle);
+
+    public void NewIntersectionFunction(MTLIntersectionFunctionDescriptor descriptor, Action<MTLFunction, NSError> completionHandler)
+    {
+        var completionHandlerBlock = ObjCBlock.New(completionHandler);
+        NewIntersectionFunction(descriptor, completionHandlerBlock);
+        completionHandlerBlock.Release();
+    }
 
     public MTLFunction NewIntersectionFunction(MTLIntersectionFunctionDescriptor descriptor, out NSError error)
     {

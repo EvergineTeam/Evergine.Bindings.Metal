@@ -29,7 +29,21 @@ public readonly unsafe partial struct MTLCommandBuffer(nint handle) : IEquatable
 
     public MTLAccelerationStructureCommandEncoder AccelerationStructureCommandEncoder(MTLAccelerationStructurePassDescriptor descriptor) => new(((delegate* unmanaged<nint, nint, nint, nint>)ObjC.MsgSend)(Handle, Sel.accelerationStructureCommandEncoderWithDescriptor_, descriptor.Handle));
 
+    public void AddCompletedHandler(Action<MTLCommandBuffer> block)
+    {
+        var blockBlock = ObjCBlock.New(block);
+        AddCompletedHandler(blockBlock);
+        blockBlock.Release();
+    }
+
     public void AddCompletedHandler(ObjCBlock block) => ((delegate* unmanaged<nint, nint, nint, void>)ObjC.MsgSend)(Handle, Sel.addCompletedHandler_, block.Handle);
+
+    public void AddScheduledHandler(Action<MTLCommandBuffer> block)
+    {
+        var blockBlock = ObjCBlock.New(block);
+        AddScheduledHandler(blockBlock);
+        blockBlock.Release();
+    }
 
     public void AddScheduledHandler(ObjCBlock block) => ((delegate* unmanaged<nint, nint, nint, void>)ObjC.MsgSend)(Handle, Sel.addScheduledHandler_, block.Handle);
 

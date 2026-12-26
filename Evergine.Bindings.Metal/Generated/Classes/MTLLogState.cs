@@ -25,6 +25,13 @@ public readonly unsafe partial struct MTLLogState(nint handle) : IEquatable<MTLL
 
     public static explicit operator MTLLogState(NSObject value) => new(value.Handle);
 
+    public void AddLogHandler(Action<NSString, NSString, MTLLogLevel, NSString> block)
+    {
+        var blockBlock = ObjCBlock.New(block);
+        AddLogHandler(blockBlock);
+        blockBlock.Release();
+    }
+
     public void AddLogHandler(ObjCBlock block) => ((delegate* unmanaged<nint, nint, nint, void>)ObjC.MsgSend)(Handle, Sel.addLogHandler_, block.Handle);
 
     public MTLLogState Autorelease() => new(ObjC.Autorelease(Handle));
