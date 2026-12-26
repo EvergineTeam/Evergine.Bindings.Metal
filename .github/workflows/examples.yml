@@ -57,9 +57,12 @@ jobs:
           otool -L native/MetalExamples.Console
       - name: Run
         run: native/MetalExamples.Console
+      - name: Growth
+        run: native/MetalExamples.Console --growth
       - name: Memory
         run: native/MetalExamples.Console --memory
       - name: Leaks
+        if: always()
         run: leaks --atExit -- native/MetalExamples.Console --memory
         env:
           MallocStackLogging: 1

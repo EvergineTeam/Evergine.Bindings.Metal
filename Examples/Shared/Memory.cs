@@ -69,7 +69,7 @@ public static unsafe class Memory
         return right;
     }
 
-    private static void Repeat(Action action, int count)
+    internal static void Repeat(Action action, int count)
     {
         for (var i = 0; i < count; i++)
         {
@@ -78,7 +78,7 @@ public static unsafe class Memory
         }
     }
 
-    private static (long Blocks, long Footprint, long Gpu) Measure(MTLDevice device)
+    internal static (long Blocks, long Footprint, long Gpu) Measure(MTLDevice device)
     {
         GC.Collect();
         GC.WaitForPendingFinalizers();
