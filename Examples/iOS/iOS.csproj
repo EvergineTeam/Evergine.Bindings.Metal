@@ -20,6 +20,7 @@
   <ItemGroup>
     <Compile Include="../Shared/*.cs" Link="Shared/%(Filename)%(Extension)" />
     <ProjectReference Include="../../Evergine.Bindings.Metal/Evergine.Bindings.Metal.csproj" />
+    <NativeReference Include="../Temporary/libstep.a" Kind="Static" ForceLoad="true" IsCxx="true" Frameworks="Metal Foundation QuartzCore" />
   </ItemGroup>
 
 </Project>
