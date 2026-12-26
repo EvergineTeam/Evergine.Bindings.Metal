@@ -8,119 +8,91 @@ public static unsafe class Growth4
     {
         using var pool = AutoreleasePool.Push();
         var device = MTL.CreateSystemDefaultDevice();
-        var compilerDescriptor = MTL4CompilerDescriptor.New();
-        var compiler = device.NewCompiler(compilerDescriptor, out _);
+        var compiler = device.NewCompiler(MTL4CompilerDescriptor.New(), out _);
         var queue = device.NewMTL4CommandQueue();
         var allocator = device.NewCommandAllocator();
         var shared = device.NewSharedEvent();
         var value = 0ul;
         var buffer = device.NewBuffer(256, MTLResourceOptions.StorageModeShared);
-        var block = ObjCBlock.New<MTL4CommitFeedback>(_ => { });
+        Triangle.Vertices.CopyTo(new Span<float>(buffer.Contents(), Triangle.Vertices.Length));
+        var textureDescriptor = MTLTextureDescriptor.Texture2DDescriptor(MTLPixelFormat.RGBA8Unorm, 16, 16, false);
+        textureDescriptor.Usage = MTLTextureUsage.RenderTarget;
+        textureDescriptor.StorageMode = MTLStorageMode.Shared;
+        var texture = device.NewTexture(textureDescriptor);
+        var residency = device.NewResidencySet(MTLResidencySetDescriptor.New(), out _);
+        residency.AddAllocations([buffer, texture]);
+        residency.Commit();
+        queue.AddResidencySet(residency);
+        var libraryDescriptor = MTL4LibraryDescriptor.New();
+        libraryDescriptor.Name = "Triangle";
+        libraryDescriptor.Source = Triangle.Shader;
+        var library = compiler.NewLibrary(libraryDescriptor, out _);
+        var vertexFunction = MTL4LibraryFunctionDescriptor.New();
+        vertexFunction.Library = library;
+        vertexFunction.Name = "vs";
+        var fragmentFunction = MTL4LibraryFunctionDescriptor.New();
+        fragmentFunction.Library = library;
+        fragmentFunction.Name = "fs";
+        var pipelineDescriptor = MTL4RenderPipelineDescriptor.New();
+        pipelineDescriptor.VertexFunctionDescriptor = vertexFunction;
+        pipelineDescriptor.FragmentFunctionDescriptor = fragmentFunction;
+        var pipelineColor = pipelineDescriptor.ColorAttachments[0];
+        pipelineColor.PixelFormat = MTLPixelFormat.RGBA8Unorm;
+        var pipeline = compiler.NewRenderPipelineState(pipelineDescriptor, default, out _);
+        var tableDescriptor = MTL4ArgumentTableDescriptor.New();
+        tableDescriptor.MaxBufferBindCount = 1;
+        var arguments = device.NewArgumentTable(tableDescriptor, out _);
+        arguments.SetAddress(buffer.GpuAddress, 0);
 
-        void Commit(MTL4CommandQueue q, MTL4CommitOptions options)
+        void Draw(MTL4CommandQueue q)
         {
+            var pass = MTL4RenderPassDescriptor.New();
+            var color = pass.ColorAttachments[0];
+            color.Texture = texture;
+            color.LoadAction = MTLLoadAction.Clear;
+            color.StoreAction = MTLStoreAction.Store;
             var commands = device.NewCommandBuffer();
             commands.BeginCommandBuffer(allocator);
+            var encoder = commands.RenderCommandEncoder(pass);
+            encoder.SetRenderPipelineState(pipeline);
+            encoder.SetArgumentTable(arguments, MTLRenderStages.Vertex);
+            encoder.DrawPrimitives(MTLPrimitiveType.Triangle, 0, 3);
+            encoder.EndEncoding();
             commands.EndCommandBuffer();
-            if (options.IsNull)
-            {
-                q.Commit([commands]);
-            }
-            else
-            {
-                q.Commit([commands], options);
-            }
-
+            q.Commit([commands]);
             q.SignalEvent(shared, ++value);
             shared.WaitUntilSignaledValue(value, 5000);
             commands.Release();
+            pass.Release();
         }
 
+        Thread.Sleep(3000);
         foreach (var (name, action) in new (string, Action)[]
         {
             ("nothing", () => { }),
-            ("block", () => ObjCBlock.New<MTL4CommitFeedback>(_ => { }).Release()),
-            ("options", () => MTL4CommitOptions.New().Release()),
-            ("options with handler, not used", () =>
+            ("managed wait, without Metal", () =>
             {
-                var options = MTL4CommitOptions.New();
-                options.AddFeedbackHandler(_ => { });
-                options.Release();
+                using var finished = new ManualResetEventSlim();
+                ThreadPool.UnsafeQueueUserWorkItem(_ => finished.Set(), null);
+                finished.Wait(TimeSpan.FromSeconds(10));
             }),
-            ("options with the same block, not used", () =>
+            ("draw", () => Draw(queue)),
+            ("draw in a new queue", () =>
             {
-                var options = MTL4CommitOptions.New();
-                options.AddFeedbackHandler(block);
-                options.Release();
+                var other = device.NewMTL4CommandQueue();
+                other.AddResidencySet(residency);
+                Draw(other);
+                other.Release();
             }),
-            ("commit", () => Commit(queue, default)),
-            ("commit with options without handler", () =>
+            ("texture", () => device.NewTexture(textureDescriptor).Release()),
+            ("pipeline", () => compiler.NewRenderPipelineState(pipelineDescriptor, default, out _).Release()),
+            ("pipeline of a new library", () =>
             {
-                var options = MTL4CommitOptions.New();
-                Commit(queue, options);
-                options.Release();
-            }),
-            ("commit with the same block", () =>
-            {
-                var options = MTL4CommitOptions.New();
-                options.AddFeedbackHandler(block);
-                Commit(queue, options);
-                options.Release();
-            }),
-            ("commit with handler", () =>
-            {
-                var options = MTL4CommitOptions.New();
-                options.AddFeedbackHandler(_ => { });
-                Commit(queue, options);
-                options.Release();
-            }),
-            ("queue", () => device.NewMTL4CommandQueue().Release()),
-            ("allocator", () => device.NewCommandAllocator().Release()),
-            ("command buffer", () => device.NewCommandBuffer().Release()),
-            ("compiler", () => device.NewCompiler(compilerDescriptor, out _).Release()),
-            ("library", () =>
-            {
-                var descriptor = MTL4LibraryDescriptor.New();
-                descriptor.Name = "Triangle";
-                descriptor.Source = Triangle.Shader;
-                compiler.NewLibrary(descriptor, out _).Release();
-                descriptor.Release();
-            }),
-            ("function descriptor", () =>
-            {
-                var descriptor = MTL4LibraryFunctionDescriptor.New();
-                descriptor.Name = "vs";
-                descriptor.Release();
-            }),
-            ("pipeline descriptor", () =>
-            {
-                var descriptor = MTL4RenderPipelineDescriptor.New();
-                var color = descriptor.ColorAttachments[0];
-                color.PixelFormat = MTLPixelFormat.RGBA8Unorm;
-                descriptor.Release();
-            }),
-            ("pass descriptor", () =>
-            {
-                var pass = MTL4RenderPassDescriptor.New();
-                var color = pass.ColorAttachments[0];
-                color.LoadAction = MTLLoadAction.Clear;
-                pass.Release();
-            }),
-            ("residency set", () =>
-            {
-                var descriptor = MTLResidencySetDescriptor.New();
-                var residency = device.NewResidencySet(descriptor, out _);
-                residency.AddAllocations([buffer]);
-                residency.Commit();
-                residency.Release();
-                descriptor.Release();
-            }),
-            ("argument table", () =>
-            {
-                var descriptor = MTL4ArgumentTableDescriptor.New();
-                descriptor.MaxBufferBindCount = 1;
-                device.NewArgumentTable(descriptor, out _).Release();
-                descriptor.Release();
+                var otherLibrary = compiler.NewLibrary(libraryDescriptor, out _);
+                vertexFunction.Library = otherLibrary;
+                fragmentFunction.Library = otherLibrary;
+                compiler.NewRenderPipelineState(pipelineDescriptor, default, out _).Release();
+                otherLibrary.Release();
             }),
             ("everything", () => Triangle4.Render(device, 16)),
         })
@@ -128,16 +100,11 @@ public static unsafe class Growth4
             Memory.Repeat(action, 100);
             var last = Memory.Measure(device);
             var line = name + ":";
-            for (var batch = 0; batch < 4; batch++)
+            for (var batch = 0; batch < 7; batch++)
             {
                 Memory.Repeat(action, 300);
-                if (batch == 3)
-                {
-                    Thread.Sleep(200);
-                }
-
                 var now = Memory.Measure(device);
-                line += $" {now.Blocks - last.Blocks:+0;-0;0}";
+                line += $" {now.Blocks - last.Blocks:+0;-0;0}/{(now.Footprint - last.Footprint) / 1024:+0;-0;0}K";
                 last = now;
             }
 
