@@ -118,11 +118,6 @@ jobs:
             kill -9 $pid
           fi
           wait $pid
-      - name: Pass an array of buffers through the Microsoft binding
-        run: |
-          set +e
-          "$(find Benchmarks/Mac/bin/Release -name "*.app" -type d | head -1)/Contents/MacOS/MetalBench.Mac" arrays
-          echo "Exit code: $?"
       - name: Show the crash report
         if: failure()
         run: |

@@ -1,66 +1,103 @@
 # What a Metal call costs from .NET
 
-Measured on 26 December 2026. Raw data in `results/design/`; the tables come from `python Benchmarks/summarize.py`.
-
-## Variants
+The generated binding, through its public API, against the one of .NET for iOS and macOS and against C++. Measured on 26 December 2026. Raw data in `results/`; `python Benchmarks/summarize.py` writes these tables and [the one of each call](CALLS.md).
 
 | Id | How the call reaches Metal |
 |---|---|
-| A | The Metal binding of .NET for iOS and macOS, as the reference |
-| **C** | **Function pointer to `objc_msgSend` and cached selectors: the design of this binding** |
-| D | As C, but through `DllImport` |
-| E | A C wrapper compiled over metal-cpp |
-| F | The same loop in C++ with metal-cpp |
-| G | As C, without the GC transition in the calls that only set state |
+| A | The Metal binding of .NET for iOS and macOS, made by Microsoft |
+| **N** | **This binding** |
+| F | The same loop in C++ with metal-cpp, the reference |
+
+- There are 35 calls, and 5 more where the device has Metal 4: only the iPhone 17 does, since the iPhones 12 and 15 have iOS 17 and the Mac is a virtual machine.
+- Each time is the average of five passes of 20 samples, with up to 5,000 calls per sample. It includes what Metal does and the release of what the call leaves in the autorelease pool.
+- "A / N" is how many times faster this binding is, and "N / F" how far it is from C++. They come from the medians, because an interruption of the machine moves the means. For several calls they are the geometric mean of the ratios, so a slow call does not hide the others.
+
+<!-- tables -->
+
+## Every call
+
+| | Calls | A, mean ns | N, mean ns | F, mean ns | A / N | Worst A / N | N / F | Worst N / F |
+|---|---|---|---|---|---|---|---|---|
+| macOS, .NET 10 | 34 | 6,392 | 1,977 | 1,898 | 10.1 | 1.8 (`NewBuffer`) | 1.2 | 2.9 (`Width`) |
+| macOS, .NET 11 | 34 | 6,386 | 1,981 | 1,914 | 10.1 | 2.1 (`NewBuffer`) | 1.2 | 2.9 (`AddCompletedHandler`) |
+| macOS, .NET 10, no bundle | 35 | - | 1,803 | 1,777 | - | - | 1.1 | 1.9 (`AddCompletedHandler`) |
+| macOS, .NET 11, no bundle | 35 | - | 1,661 | 1,586 | - | - | 1.1 | 2.0 (`AddCompletedHandler`) |
+| macOS, .NET 10 NativeAOT | 35 | - | 1,874 | 1,835 | - | - | 1.1 | 2.1 (`MaxThreadsPerThreadgroup`) |
+| macOS, .NET 11 NativeAOT | 35 | - | 1,890 | 1,875 | - | - | 1.1 | 2.1 (`MaxThreadsPerThreadgroup`) |
+| iPhone 17, .NET 10 | 39 | 2,292 | 631 | 583 | 7.1 | 1.6 (`FillBuffer`) | 1.8 | 19.4 (`MaxThreadsPerThreadgroup`) |
+| iPhone 12, .NET 11 | 34 | 4,593 | 880 | 922 | 18.4 | 2.3 (`NewTexture`) | 1.3 | 3.3 (`Width`) |
+| iPhone 15, .NET 11 | 34 | 3,786 | 735 | 775 | 15.6 | 2.0 (`NewLibraryError`) | 1.3 | 3.4 (`Length`) |
+| iPhone 17, .NET 11 | 39 | 2,378 | 576 | 576 | 14.2 | 1.7 (`NewLibraryError`) | 1.3 | 3.7 (`MaxThreadsPerThreadgroup`) |
+
+## Only the calls of an encoder: Render, Compute, Blit and Metal 4
+
+| | Calls | A, mean ns | N, mean ns | F, mean ns | A / N | Worst A / N | N / F | Worst N / F |
+|---|---|---|---|---|---|---|---|---|
+| macOS, .NET 10 | 21 | 600 | 76 | 68 | 9.0 | 4.3 (`SetBytes`) | 1.1 | 1.6 (`SetCullMode`) |
+| macOS, .NET 11 | 21 | 563 | 69 | 65 | 8.8 | 4.0 (`SetBytes`) | 1.0 | 1.4 (`DrawPrimitives`) |
+| macOS, .NET 10, no bundle | 22 | - | 64 | 58 | - | - | 1.1 | 1.3 (`DrawPrimitives`) |
+| macOS, .NET 11, no bundle | 22 | - | 57 | 54 | - | - | 1.0 | 1.1 (`SetViewport`) |
+| macOS, .NET 10 NativeAOT | 22 | - | 61 | 58 | - | - | 1.0 | 1.2 (`DrawPrimitives`) |
+| macOS, .NET 11 NativeAOT | 22 | - | 55 | 54 | - | - | 1.0 | 1.2 (`DrawPrimitives`) |
+| iPhone 17, .NET 10 | 26 | 194 | 44 | 31 | 9.3 | 1.6 (`FillBuffer`) | 1.3 | 2.2 (`DrawPrimitives`) |
+| iPhone 12, .NET 11 | 21 | 593 | 67 | 63 | 24.1 | 3.3 (`FillBuffer`) | 1.2 | 1.4 (`SetComputePipelineState`) |
+| iPhone 15, .NET 11 | 21 | 496 | 52 | 49 | 18.6 | 4.3 (`CopyFromBuffer`) | 1.2 | 1.6 (`SetBlendColor`) |
+| iPhone 17, .NET 11 | 26 | 254 | 30 | 28 | 16.1 | 2.3 (`FillBuffer`) | 1.2 | 1.5 (`SetVertexBufferOffset`) |
+
+## Mean by area
+
+A against N, in nanoseconds.
+
+| | Render | Compute | Blit | Getters | Strings | Objects | Metal 4 |
+|---|---|---|---|---|---|---|---|
+| macOS, .NET 10 | 604 / 65 | 568 / 100 | 654 / 96 | 443 / 14 | 609 / 121 | 28,821 / 9,330 | - |
+| macOS, .NET 11 | 559 / 60 | 550 / 90 | 627 / 85 | 398 / 11 | 566 / 113 | 28,939 / 9,375 | - |
+| iPhone 17, .NET 10 | 214 / 39 | 195 / 36 | 264 / 167 | 88 / 27 | 235 / 160 | 11,933 / 3,290 | 110 / 18 |
+| iPhone 12, .NET 11 | 466 / 19 | 783 / 111 | 1,009 / 292 | 319 / 8 | 406 / 143 | 20,230 / 4,027 | - |
+| iPhone 15, .NET 11 | 431 / 24 | 544 / 75 | 835 / 189 | 244 / 7 | 290 / 63 | 16,679 / 3,394 | - |
+| iPhone 17, .NET 11 | 276 / 20 | 230 / 29 | 348 / 151 | 149 / 5 | 221 / 42 | 12,158 / 3,083 | 178 / 14 |
 
 ## A frame of 5,000 draws
 
-Milliseconds of CPU to encode and commit it, with 8 calls per draw. Median of five passes of 40 frames.
+| | A, mean ms | A, median | N, mean ms | N, median | F, mean ms | F, median | A / N | N / F | A, managed bytes | N, managed bytes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| macOS, .NET 10 | 25.03 | 24.38 | 3.51 | 3.19 | 3.07 | 2.91 | 7.6 | 1.1 | 6,312 | 0 |
+| macOS, .NET 11 | 23.23 | 22.63 | 3.28 | 2.77 | 2.64 | 2.37 | 8.2 | 1.2 | 6,360 | 0 |
+| macOS, .NET 10, no bundle | - | - | 2.50 | 2.38 | 2.38 | 2.31 | - | 1.0 | - | 0 |
+| macOS, .NET 11, no bundle | - | - | 2.55 | 2.19 | 2.47 | 2.17 | - | 1.0 | - | 0 |
+| macOS, .NET 10 NativeAOT | - | - | 2.25 | 2.21 | 2.21 | 2.18 | - | 1.0 | - | 0 |
+| macOS, .NET 11 NativeAOT | - | - | 2.29 | 2.23 | 2.29 | 2.17 | - | 1.0 | - | 0 |
+| iPhone 17, .NET 10 | 6.20 | 6.18 | 1.02 | 1.01 | 0.83 | 0.83 | 6.1 | 1.2 | 744 | 0 |
+| iPhone 12, .NET 11 | 18.00 | 18.00 | 1.45 | 1.45 | 1.40 | 1.39 | 12.4 | 1.0 | 6,072 | 0 |
+| iPhone 15, .NET 11 | 13.41 | 13.37 | 0.97 | 0.97 | 0.95 | 0.95 | 13.8 | 1.0 | 6,072 | 0 |
+| iPhone 17, .NET 11 | 9.19 | 9.13 | 0.82 | 0.81 | 0.80 | 0.80 | 11.2 | 1.0 | 6,072 | 0 |
 
-| | A | C | D | E | F | G | A / C | C / F |
-|---|---|---|---|---|---|---|---|---|
-| macOS, .NET 10 | 24.47 | 3.08 | 18.61 | 2.96 | 2.52 | 2.76 | 7.9 | 1.2 |
-| macOS, .NET 11 | 20.07 | 2.31 | 15.45 | 2.45 | 2.31 | 2.30 | 8.7 | 1.0 |
-| macOS, .NET 10, no bundle | - | 2.50 | 2.94 | 2.51 | 2.49 | 2.52 | - | 1.0 |
-| macOS, .NET 11, no bundle | - | 2.73 | 3.12 | 2.81 | 2.67 | 2.63 | - | 1.0 |
-| macOS, .NET 10 NativeAOT | - | 2.81 | 2.99 | 2.90 | 2.50 | 2.48 | - | 1.1 |
-| macOS, .NET 11 NativeAOT | - | 2.52 | 2.88 | 2.67 | 2.36 | 2.43 | - | 1.1 |
-| iPhone 15, .NET 10 | 8.15 | 2.00 | 7.75 | 1.90 | 0.94 | 1.18 | 4.1 | 2.1 |
-| iPhone 17, .NET 10 | 6.60 | 2.02 | 6.24 | 1.90 | 0.87 | 1.08 | 3.3 | 2.3 |
-| iPhone 12, .NET 11 | 18.58 | 1.65 | 13.63 | 1.60 | 1.36 | 1.51 | 11.3 | 1.2 |
-| iPhone 15, .NET 11 | 13.43 | 1.09 | 9.92 | 1.08 | 0.94 | 1.01 | 12.3 | 1.2 |
-| iPhone 17, .NET 11 | 9.39 | 0.93 | 6.86 | 0.94 | 0.80 | 0.85 | 10.1 | 1.2 |
-
-## One `setVertexBuffer:offset:atIndex:`
-
-Nanoseconds, including what Metal does.
-
-| | A | C | D | E | F | G | A / C | C / F |
-|---|---|---|---|---|---|---|---|---|
-| macOS, .NET 10 | 523 | 64 | 372 | 63 | 61 | 61 | 8.1 | 1.1 |
-| macOS, .NET 11 | 398 | 54 | 313 | 58 | 54 | 54 | 7.4 | 1.0 |
-| macOS, .NET 10, no bundle | - | 61 | 67 | 59 | 57 | 56 | - | 1.1 |
-| macOS, .NET 11, no bundle | - | 62 | 72 | 64 | 60 | 62 | - | 1.0 |
-| macOS, .NET 10 NativeAOT | - | 65 | 75 | 67 | 64 | 59 | - | 1.0 |
-| macOS, .NET 11 NativeAOT | - | 60 | 68 | 63 | 56 | 56 | - | 1.1 |
-| iPhone 15, .NET 10 | 304 | 67 | 312 | 66 | 17 | 21 | 4.6 | 3.9 |
-| iPhone 17, .NET 10 | 190 | 51 | 181 | 49 | 10 | 12 | 3.7 | 5.3 |
-| iPhone 12, .NET 11 | 527 | 16 | 369 | 16 | 11 | 11 | 32.5 | 1.5 |
-| iPhone 15, .NET 11 | 458 | 19 | 325 | 19 | 14 | 15 | 24.6 | 1.3 |
-| iPhone 17, .NET 11 | 220 | 9 | 155 | 9 | 7 | 7 | 23.5 | 1.4 |
+<!-- end of the tables -->
 
 ## Reading
 
-- **The design works.** On macOS and on iOS with .NET 11, C stays within 25 % of C++ for the whole frame, and allocates nothing.
-- **It needs neither the Apple workloads nor an application bundle on macOS.** The rows without A are a plain `net10.0` console program.
-- **Most of the cost of A is not the selector.** On CoreCLR, .NET for iOS and macOS routes every `objc_msgSend` made through `DllImport` to a trampoline that catches Objective-C exceptions, and that reads the signature of the method each time. D pays for it only inside an application, where that trampoline is installed: 2.9 ms in the console, 18.6 ms in the bundle. A function pointer does not go through it.
-- **iOS with .NET 10 (Mono) is the weak spot.** The transition to native code costs about 30 ns there, so a call from C takes 4 to 5 times what it takes in C++, although it is still 3 to 4 times faster than A. Leaving out the transition (G) brings the setters back to 1.2 times C++.
-- **A C wrapper (E) gains nothing** over C.
+- **No call is slower than with Microsoft's binding, on any device.** The one that gains least is creating a buffer or a texture, or failing to open a file, where nearly all the time is Metal's.
+- **The setters stay within 1.6 times C++ everywhere**, and the whole frame within 1.2.
+- **Nothing is allocated when encoding.** Only a string that is read and a block allocate managed memory.
+- **iOS with .NET 10 (Mono) is the weak spot**: a call with the GC transition costs about 25 ns more than in C++. The setters do not have it. The draws do, and take twice what they take in C++, although they are still 2.5 to 3 times faster than with Microsoft's binding.
+
+## Further than twice C++
+
+They stay in the tables, and this is why:
+
+| Calls | Where | Why |
+|---|---|---|
+| `Length`, `Contents`, `Width`, `MaxThreadsPerThreadgroup` | Everywhere | They return a value that is already there: 1 to 8 ns in C++, so the GC transition shows. 4 to 16 ns with this binding, and 26 to 28 with .NET 10 on iOS |
+| `AddCompletedHandler` | Mac application, iOS with .NET 10 | It creates a block that holds a .NET delegate: 72 to 152 managed bytes, and 0.2 microseconds |
+| Draws, labels and `RenderPassDescriptor` | iOS with .NET 10 | The GC transition of Mono, once per message |
+
+## A call that Microsoft's binding cannot make
+
+`IMTLRenderCommandEncoder.SetVertexBuffers (IMTLBuffer[], IntPtr, NSRange)` turns the array into an `NSArray`, and `setVertexBuffers:offsets:withRange:` expects a C array of objects. The process ends with a segmentation fault: a program that sets one buffer and then an array of two prints the first and dies in the second, on macOS with .NET 10 and with .NET 11. It has no column A for that reason, and it does not count in the averages of the rows that have A.
 
 ## Limits
 
-- The Mac is a GitHub Actions virtual machine with a paravirtualized GPU: compare the variants with each other, not with a real Mac. The iPhones are real devices.
+- The Mac is a GitHub Actions virtual machine with a paravirtualized GPU: compare the columns with each other, not with a real Mac. The iPhones are real devices.
 - Only CPU time is measured. A game that is limited by the GPU will not notice it.
-- 5,000 draws with 8 calls each is a heavy frame, chosen to make the difference visible.
-- Calls made through a function pointer do not turn Objective-C exceptions into .NET ones: an invalid call ends the process.
-- The applications are built with the dynamic registrar, because the image has Xcode 26. Repeating it with Xcode 27 and the default registrar gives the same result: on the iPhone 15, A takes 8.1 ms with .NET 10 and 13.4 ms with .NET 11 (`results/design/default-registrar/`).
+- The Metal 4 commands are encoded, not committed.
+- The applications are built with the dynamic registrar. With the default one the result was the same in [the measurements that chose the design](results/design/README.md).

@@ -1,0 +1,619 @@
+# hardware: iPhone 17, iOS 26
+# label: iOS 10.0.13
+# device: Apple A19 GPU
+# runtime: .NET 10.0.13, iOS 26.6.0, Arm64
+# mono: True, jit: False, Metal 4: True
+# warmup 1
+# warmup 2
+label,pass,id,area,call,unit,mean,median,p10,p90,managed_bytes
+iOS 10.0.13,1,A,Render,SetRenderPipelineState,ns/call,575.087,505.240,500.440,937.100,0
+iOS 10.0.13,1,N,Render,SetRenderPipelineState,ns/call,99.414,91.740,90.820,139.640,0
+iOS 10.0.13,1,F,Render,SetRenderPipelineState,ns/call,95.619,87.340,86.700,131.340,0
+iOS 10.0.13,1,A,Render,SetVertexBuffer,ns/call,416.868,440.340,357.360,447.600,0
+iOS 10.0.13,1,N,Render,SetVertexBuffer,ns/call,23.868,22.160,21.540,26.860,0
+iOS 10.0.13,1,F,Render,SetVertexBuffer,ns/call,19.341,21.300,17.240,21.400,0
+iOS 10.0.13,1,A,Render,SetVertexBufferOffset,ns/call,277.176,337.680,103.080,425.540,0
+iOS 10.0.13,1,N,Render,SetVertexBufferOffset,ns/call,8.168,10.440,3.560,13.000,0
+iOS 10.0.13,1,F,Render,SetVertexBufferOffset,ns/call,5.352,6.760,2.400,8.400,0
+iOS 10.0.13,1,A,Render,SetVertexBytes,ns/call,143.282,118.740,115.340,274.540,0
+iOS 10.0.13,1,N,Render,SetVertexBytes,ns/call,5.697,5.040,5.000,5.640,0
+iOS 10.0.13,1,F,Render,SetVertexBytes,ns/call,4.793,4.340,4.320,4.940,0
+iOS 10.0.13,1,N,Render,SetVertexBuffers,ns/call,21.615,16.580,15.600,53.940,0
+iOS 10.0.13,1,F,Render,SetVertexBuffers,ns/call,15.504,11.040,10.260,35.000,0
+iOS 10.0.13,1,A,Render,SetFragmentBuffer,ns/call,282.232,296.760,248.740,304.140,0
+iOS 10.0.13,1,N,Render,SetFragmentBuffer,ns/call,16.561,17.380,14.540,17.940,0
+iOS 10.0.13,1,F,Render,SetFragmentBuffer,ns/call,14.098,14.460,12.500,15.400,0
+iOS 10.0.13,1,A,Render,SetFragmentTexture,ns/call,181.350,182.800,144.180,217.340,0
+iOS 10.0.13,1,N,Render,SetFragmentTexture,ns/call,13.488,12.900,11.100,16.400,0
+iOS 10.0.13,1,F,Render,SetFragmentTexture,ns/call,11.853,10.860,9.300,14.420,0
+iOS 10.0.13,1,A,Render,SetFragmentSamplerState,ns/call,153.852,176.720,117.160,182.340,0
+iOS 10.0.13,1,N,Render,SetFragmentSamplerState,ns/call,7.121,8.020,5.400,8.580,0
+iOS 10.0.13,1,F,Render,SetFragmentSamplerState,ns/call,5.577,6.440,4.160,6.960,0
+iOS 10.0.13,1,A,Render,SetViewport,ns/call,199.554,196.720,181.360,222.060,0
+iOS 10.0.13,1,N,Render,SetViewport,ns/call,16.970,17.020,15.680,19.080,0
+iOS 10.0.13,1,F,Render,SetViewport,ns/call,15.524,15.540,14.300,16.900,0
+iOS 10.0.13,1,A,Render,SetScissorRect,ns/call,173.604,176.720,161.140,180.640,0
+iOS 10.0.13,1,N,Render,SetScissorRect,ns/call,8.997,9.000,8.380,9.740,0
+iOS 10.0.13,1,F,Render,SetScissorRect,ns/call,7.260,7.000,6.980,7.880,0
+iOS 10.0.13,1,A,Render,SetCullMode,ns/call,153.295,153.640,150.680,155.920,0
+iOS 10.0.13,1,N,Render,SetCullMode,ns/call,8.775,8.980,8.040,9.600,0
+iOS 10.0.13,1,F,Render,SetCullMode,ns/call,6.953,6.640,6.620,7.540,0
+iOS 10.0.13,1,A,Render,SetBlendColor,ns/call,180.944,188.540,166.440,191.140,0
+iOS 10.0.13,1,N,Render,SetBlendColor,ns/call,5.841,6.020,5.380,6.140,0
+iOS 10.0.13,1,F,Render,SetBlendColor,ns/call,4.260,4.420,3.940,4.460,0
+iOS 10.0.13,1,A,Render,DrawPrimitives,ns/call,287.094,272.540,216.620,431.900,0
+iOS 10.0.13,1,N,Render,DrawPrimitives,ns/call,108.198,102.960,89.400,141.200,0
+iOS 10.0.13,1,F,Render,DrawPrimitives,ns/call,48.691,45.880,37.180,73.220,0
+iOS 10.0.13,1,A,Render,DrawIndexedPrimitives,ns/call,554.228,548.060,534.740,612.800,0
+iOS 10.0.13,1,N,Render,DrawIndexedPrimitives,ns/call,185.809,185.620,180.660,199.880,0
+iOS 10.0.13,1,F,Render,DrawIndexedPrimitives,ns/call,98.028,96.580,93.900,114.060,0
+iOS 10.0.13,1,A,Render,DrawIndexedPrimitivesInstanced,ns/call,647.327,637.820,604.680,737.180,0
+iOS 10.0.13,1,N,Render,DrawIndexedPrimitivesInstanced,ns/call,198.298,193.780,184.100,239.000,0
+iOS 10.0.13,1,F,Render,DrawIndexedPrimitivesInstanced,ns/call,105.646,99.500,95.880,130.700,0
+iOS 10.0.13,1,A,Compute,SetComputePipelineState,ns/call,295.553,318.000,249.300,350.680,0
+iOS 10.0.13,1,N,Compute,SetComputePipelineState,ns/call,18.352,17.540,14.280,22.400,0
+iOS 10.0.13,1,F,Compute,SetComputePipelineState,ns/call,14.685,15.660,13.140,16.140,0
+iOS 10.0.13,1,A,Compute,SetBuffer,ns/call,210.344,207.460,150.780,295.680,0
+iOS 10.0.13,1,N,Compute,SetBuffer,ns/call,12.436,10.200,8.340,20.860,0
+iOS 10.0.13,1,F,Compute,SetBuffer,ns/call,9.800,8.300,6.540,17.100,0
+iOS 10.0.13,1,A,Compute,SetBytes,ns/call,150.649,152.760,123.600,177.200,0
+iOS 10.0.13,1,N,Compute,SetBytes,ns/call,8.791,8.640,7.980,10.220,0
+iOS 10.0.13,1,F,Compute,SetBytes,ns/call,8.144,7.760,6.900,12.340,0
+iOS 10.0.13,1,A,Compute,SetTexture,ns/call,125.822,124.900,116.200,138.820,0
+iOS 10.0.13,1,N,Compute,SetTexture,ns/call,9.039,8.800,8.440,11.200,0
+iOS 10.0.13,1,F,Compute,SetTexture,ns/call,8.158,7.540,7.080,10.220,0
+iOS 10.0.13,1,A,Compute,DispatchThreadgroups,ns/call,220.470,217.500,216.480,224.500,0
+iOS 10.0.13,1,N,Compute,DispatchThreadgroups,ns/call,133.805,132.600,131.160,138.420,0
+iOS 10.0.13,1,F,Compute,DispatchThreadgroups,ns/call,104.666,103.500,102.180,107.200,0
+iOS 10.0.13,1,A,Blit,CopyFromBuffer,ns/call,259.692,259.340,258.100,262.720,0
+iOS 10.0.13,1,N,Blit,CopyFromBuffer,ns/call,165.460,165.060,164.220,168.580,0
+iOS 10.0.13,1,F,Blit,CopyFromBuffer,ns/call,145.901,146.000,144.840,147.040,0
+iOS 10.0.13,1,A,Blit,FillBuffer,ns/call,262.302,261.940,259.820,265.980,0
+iOS 10.0.13,1,N,Blit,FillBuffer,ns/call,166.988,167.260,164.700,168.440,0
+iOS 10.0.13,1,F,Blit,FillBuffer,ns/call,146.987,147.140,146.200,148.520,0
+iOS 10.0.13,1,A,Getters,Length,ns/call,77.389,77.380,76.560,78.720,0
+iOS 10.0.13,1,N,Getters,Length,ns/call,26.484,26.560,26.160,26.800,0
+iOS 10.0.13,1,F,Getters,Length,ns/call,1.396,1.500,1.240,1.540,0
+iOS 10.0.13,1,A,Getters,Contents,ns/call,79.062,78.860,78.100,80.600,0
+iOS 10.0.13,1,N,Getters,Contents,ns/call,26.315,26.340,26.000,26.720,0
+iOS 10.0.13,1,F,Getters,Contents,ns/call,2.889,2.960,2.580,3.040,0
+iOS 10.0.13,1,A,Getters,Width,ns/call,96.211,95.960,94.700,98.280,0
+iOS 10.0.13,1,N,Getters,Width,ns/call,26.437,26.460,26.080,26.800,0
+iOS 10.0.13,1,F,Getters,Width,ns/call,1.516,1.500,1.340,1.760,0
+iOS 10.0.13,1,A,Getters,MaxThreadsPerThreadgroup,ns/call,95.678,96.000,93.780,98.800,0
+iOS 10.0.13,1,N,Getters,MaxThreadsPerThreadgroup,ns/call,28.146,28.140,27.700,28.620,0
+iOS 10.0.13,1,F,Getters,MaxThreadsPerThreadgroup,ns/call,1.532,1.540,1.300,1.760,0
+iOS 10.0.13,1,A,Strings,SetLabel,ns/call,205.360,205.900,202.600,208.700,0
+iOS 10.0.13,1,N,Strings,SetLabel,ns/call,74.345,74.500,71.200,76.800,0
+iOS 10.0.13,1,F,Strings,SetLabel,ns/call,26.755,25.700,24.800,31.800,0
+iOS 10.0.13,1,A,Strings,GetLabel,ns/call,220.870,187.200,184.900,197.400,40
+iOS 10.0.13,1,N,Strings,GetLabel,ns/call,222.380,112.000,109.300,789.800,40
+iOS 10.0.13,1,F,Strings,GetLabel,ns/call,51.010,50.400,48.200,52.500,0
+iOS 10.0.13,1,A,Objects,CommandBuffer,ns/call,6449.820,5477.400,5234.800,7734.200,514
+iOS 10.0.13,1,N,Objects,CommandBuffer,ns/call,486.880,483.600,465.600,517.800,0
+iOS 10.0.13,1,F,Objects,CommandBuffer,ns/call,438.570,437.800,407.800,478.400,0
+iOS 10.0.13,1,A,Objects,RenderCommandEncoder,ns/call,31668.975,37375.500,9983.500,55339.000,328
+iOS 10.0.13,1,N,Objects,RenderCommandEncoder,ns/call,10120.600,12183.500,3533.500,15033.500,0
+iOS 10.0.13,1,F,Objects,RenderCommandEncoder,ns/call,9499.300,11521.000,3282.500,14007.500,0
+iOS 10.0.13,1,A,Objects,RenderPassDescriptor,ns/call,16536.660,14455.400,11570.800,36027.800,603
+iOS 10.0.13,1,N,Objects,RenderPassDescriptor,ns/call,386.820,305.000,289.000,918.000,0
+iOS 10.0.13,1,F,Objects,RenderPassDescriptor,ns/call,159.840,128.000,120.800,339.000,0
+iOS 10.0.13,1,A,Objects,NewBuffer,ns/call,3849.500,3053.500,2844.500,6987.000,296
+iOS 10.0.13,1,N,Objects,NewBuffer,ns/call,1183.775,1181.500,1167.500,1228.500,0
+iOS 10.0.13,1,F,Objects,NewBuffer,ns/call,1134.750,1118.500,1102.500,1161.500,0
+iOS 10.0.13,1,A,Objects,NewTexture,ns/call,8753.950,8294.500,8088.000,11667.000,304
+iOS 10.0.13,1,N,Objects,NewTexture,ns/call,5011.250,4991.500,4884.000,5324.500,0
+iOS 10.0.13,1,F,Objects,NewTexture,ns/call,4906.875,4827.000,4772.500,5403.000,0
+iOS 10.0.13,1,A,Objects,NewLibraryError,ns/call,9540.450,9001.000,8794.000,10457.000,168
+iOS 10.0.13,1,N,Objects,NewLibraryError,ns/call,5647.250,5614.000,5563.000,5802.000,0
+iOS 10.0.13,1,F,Objects,NewLibraryError,ns/call,5600.250,5555.000,5531.000,5739.000,0
+iOS 10.0.13,1,A,Objects,AddCompletedHandler,ns/call,4182.975,2860.500,2740.000,6307.500,864
+iOS 10.0.13,1,N,Objects,AddCompletedHandler,ns/call,204.625,202.500,189.000,227.500,152
+iOS 10.0.13,1,F,Objects,AddCompletedHandler,ns/call,41.225,41.000,40.500,42.500,0
+iOS 10.0.13,1,A,Metal 4,SetAddress,ns/call,96.742,96.280,95.000,99.380,0
+iOS 10.0.13,1,N,Metal 4,SetAddress,ns/call,2.790,2.640,2.640,3.020,0
+iOS 10.0.13,1,F,Metal 4,SetAddress,ns/call,1.883,2.020,1.740,2.040,0
+iOS 10.0.13,1,A,Metal 4,SetArgumentTexture,ns/call,114.021,114.060,113.100,115.140,0
+iOS 10.0.13,1,N,Metal 4,SetArgumentTexture,ns/call,11.210,11.440,10.600,11.500,0
+iOS 10.0.13,1,F,Metal 4,SetArgumentTexture,ns/call,10.031,10.000,9.780,10.340,0
+iOS 10.0.13,1,A,Metal 4,SetRenderPipelineState4,ns/call,106.970,107.020,105.740,108.020,0
+iOS 10.0.13,1,N,Metal 4,SetRenderPipelineState4,ns/call,18.555,18.500,18.140,19.480,0
+iOS 10.0.13,1,F,Metal 4,SetRenderPipelineState4,ns/call,17.290,17.480,16.640,17.540,0
+iOS 10.0.13,1,A,Metal 4,SetViewport4,ns/call,119.773,119.860,117.740,122.060,0
+iOS 10.0.13,1,N,Metal 4,SetViewport4,ns/call,12.445,12.440,12.080,12.880,0
+iOS 10.0.13,1,F,Metal 4,SetViewport4,ns/call,11.574,11.540,11.280,12.000,0
+iOS 10.0.13,1,A,Metal 4,DrawPrimitives4,ns/call,112.412,112.220,111.060,114.540,0
+iOS 10.0.13,1,N,Metal 4,DrawPrimitives4,ns/call,44.447,44.460,44.020,45.000,0
+iOS 10.0.13,1,F,Metal 4,DrawPrimitives4,ns/call,21.019,21.000,20.600,21.760,0
+iOS 10.0.13,1,A,Frame,Frame5000,ms,6.217,6.128,5.916,6.609,744
+iOS 10.0.13,1,N,Frame,Frame5000,ms,1.031,1.016,0.980,1.124,0
+iOS 10.0.13,1,F,Frame,Frame5000,ms,0.841,0.828,0.805,0.888,0
+iOS 10.0.13,2,A,Render,SetRenderPipelineState,ns/call,141.056,139.880,137.200,147.280,0
+iOS 10.0.13,2,N,Render,SetRenderPipelineState,ns/call,22.061,21.640,21.120,23.180,0
+iOS 10.0.13,2,F,Render,SetRenderPipelineState,ns/call,20.746,20.580,20.020,21.760,0
+iOS 10.0.13,2,A,Render,SetVertexBuffer,ns/call,127.073,126.980,126.140,129.420,0
+iOS 10.0.13,2,N,Render,SetVertexBuffer,ns/call,7.694,7.720,7.580,7.840,0
+iOS 10.0.13,2,F,Render,SetVertexBuffer,ns/call,6.508,6.500,6.500,6.540,0
+iOS 10.0.13,2,A,Render,SetVertexBufferOffset,ns/call,119.618,118.620,116.660,124.640,0
+iOS 10.0.13,2,N,Render,SetVertexBufferOffset,ns/call,3.892,3.820,3.780,4.000,0
+iOS 10.0.13,2,F,Render,SetVertexBufferOffset,ns/call,3.050,3.000,2.980,3.160,0
+iOS 10.0.13,2,A,Render,SetVertexBytes,ns/call,141.943,142.200,139.520,144.940,0
+iOS 10.0.13,2,N,Render,SetVertexBytes,ns/call,6.062,6.040,6.020,6.060,0
+iOS 10.0.13,2,F,Render,SetVertexBytes,ns/call,5.197,5.200,5.180,5.240,0
+iOS 10.0.13,2,N,Render,SetVertexBuffers,ns/call,18.893,18.940,18.780,19.040,0
+iOS 10.0.13,2,F,Render,SetVertexBuffers,ns/call,12.599,12.800,12.300,12.820,0
+iOS 10.0.13,2,A,Render,SetFragmentBuffer,ns/call,139.699,140.560,134.900,145.480,0
+iOS 10.0.13,2,N,Render,SetFragmentBuffer,ns/call,8.358,8.240,7.740,9.160,0
+iOS 10.0.13,2,F,Render,SetFragmentBuffer,ns/call,6.777,6.620,6.600,7.040,0
+iOS 10.0.13,2,A,Render,SetFragmentTexture,ns/call,137.971,135.400,133.540,143.260,0
+iOS 10.0.13,2,N,Render,SetFragmentTexture,ns/call,10.630,10.500,10.400,11.100,0
+iOS 10.0.13,2,F,Render,SetFragmentTexture,ns/call,9.316,9.400,8.700,9.800,0
+iOS 10.0.13,2,A,Render,SetFragmentSamplerState,ns/call,131.388,133.380,126.380,137.620,0
+iOS 10.0.13,2,N,Render,SetFragmentSamplerState,ns/call,5.928,6.060,5.720,6.120,0
+iOS 10.0.13,2,F,Render,SetFragmentSamplerState,ns/call,4.731,4.600,4.580,4.900,0
+iOS 10.0.13,2,A,Render,SetViewport,ns/call,167.111,167.140,164.760,169.600,0
+iOS 10.0.13,2,N,Render,SetViewport,ns/call,14.568,14.640,14.100,14.820,0
+iOS 10.0.13,2,F,Render,SetViewport,ns/call,13.185,13.340,12.820,13.360,0
+iOS 10.0.13,2,A,Render,SetScissorRect,ns/call,148.381,148.160,146.560,151.540,0
+iOS 10.0.13,2,N,Render,SetScissorRect,ns/call,7.846,7.500,7.480,9.000,0
+iOS 10.0.13,2,F,Render,SetScissorRect,ns/call,6.428,6.280,5.940,7.040,0
+iOS 10.0.13,2,A,Render,SetCullMode,ns/call,131.511,131.460,130.200,134.240,0
+iOS 10.0.13,2,N,Render,SetCullMode,ns/call,7.208,7.000,6.860,7.940,0
+iOS 10.0.13,2,F,Render,SetCullMode,ns/call,5.944,5.680,5.640,7.040,0
+iOS 10.0.13,2,A,Render,SetBlendColor,ns/call,153.390,154.240,152.680,155.800,0
+iOS 10.0.13,2,N,Render,SetBlendColor,ns/call,4.921,4.940,4.920,5.040,0
+iOS 10.0.13,2,F,Render,SetBlendColor,ns/call,3.576,3.600,3.420,3.620,0
+iOS 10.0.13,2,A,Render,DrawPrimitives,ns/call,217.264,210.200,185.180,272.740,0
+iOS 10.0.13,2,N,Render,DrawPrimitives,ns/call,82.154,79.940,70.040,102.540,0
+iOS 10.0.13,2,F,Render,DrawPrimitives,ns/call,37.433,36.520,31.400,46.180,0
+iOS 10.0.13,2,A,Render,DrawIndexedPrimitives,ns/call,414.663,368.560,304.960,543.660,0
+iOS 10.0.13,2,N,Render,DrawIndexedPrimitives,ns/call,143.859,131.100,108.040,182.860,0
+iOS 10.0.13,2,F,Render,DrawIndexedPrimitives,ns/call,71.641,60.640,50.840,95.040,0
+iOS 10.0.13,2,A,Render,DrawIndexedPrimitivesInstanced,ns/call,637.998,658.080,585.320,712.260,0
+iOS 10.0.13,2,N,Render,DrawIndexedPrimitivesInstanced,ns/call,196.458,190.020,189.060,230.260,0
+iOS 10.0.13,2,F,Render,DrawIndexedPrimitivesInstanced,ns/call,106.669,98.900,97.540,118.940,0
+iOS 10.0.13,2,A,Compute,SetComputePipelineState,ns/call,302.659,318.020,227.000,394.660,0
+iOS 10.0.13,2,N,Compute,SetComputePipelineState,ns/call,19.019,17.120,14.340,24.740,0
+iOS 10.0.13,2,F,Compute,SetComputePipelineState,ns/call,15.101,13.720,13.100,19.520,0
+iOS 10.0.13,2,A,Compute,SetBuffer,ns/call,186.457,185.460,167.260,211.800,0
+iOS 10.0.13,2,N,Compute,SetBuffer,ns/call,10.652,10.560,9.440,13.000,0
+iOS 10.0.13,2,F,Compute,SetBuffer,ns/call,8.624,8.580,7.700,10.420,0
+iOS 10.0.13,2,A,Compute,SetBytes,ns/call,146.218,147.520,133.960,159.900,0
+iOS 10.0.13,2,N,Compute,SetBytes,ns/call,9.723,9.880,8.800,10.820,0
+iOS 10.0.13,2,F,Compute,SetBytes,ns/call,8.536,8.660,8.100,9.760,0
+iOS 10.0.13,2,A,Compute,SetTexture,ns/call,117.195,117.300,110.720,125.260,0
+iOS 10.0.13,2,N,Compute,SetTexture,ns/call,9.303,9.320,8.880,10.020,0
+iOS 10.0.13,2,F,Compute,SetTexture,ns/call,8.040,8.100,7.340,8.660,0
+iOS 10.0.13,2,A,Compute,DispatchThreadgroups,ns/call,219.870,217.520,214.700,233.180,0
+iOS 10.0.13,2,N,Compute,DispatchThreadgroups,ns/call,133.920,132.600,132.220,140.440,0
+iOS 10.0.13,2,F,Compute,DispatchThreadgroups,ns/call,104.748,103.580,103.120,112.200,0
+iOS 10.0.13,2,A,Blit,CopyFromBuffer,ns/call,262.540,262.800,260.840,265.260,0
+iOS 10.0.13,2,N,Blit,CopyFromBuffer,ns/call,166.576,166.720,164.800,168.340,0
+iOS 10.0.13,2,F,Blit,CopyFromBuffer,ns/call,147.704,147.540,145.340,153.680,0
+iOS 10.0.13,2,A,Blit,FillBuffer,ns/call,261.990,262.380,260.060,265.160,0
+iOS 10.0.13,2,N,Blit,FillBuffer,ns/call,165.061,165.080,162.880,168.640,0
+iOS 10.0.13,2,F,Blit,FillBuffer,ns/call,146.324,146.480,144.900,148.540,0
+iOS 10.0.13,2,A,Getters,Length,ns/call,77.645,77.800,76.020,80.000,0
+iOS 10.0.13,2,N,Getters,Length,ns/call,26.435,26.380,26.020,27.400,0
+iOS 10.0.13,2,F,Getters,Length,ns/call,1.421,1.500,1.280,1.520,0
+iOS 10.0.13,2,A,Getters,Contents,ns/call,79.433,79.460,78.220,81.020,0
+iOS 10.0.13,2,N,Getters,Contents,ns/call,26.427,26.400,26.040,26.780,0
+iOS 10.0.13,2,F,Getters,Contents,ns/call,2.878,3.000,2.600,3.040,0
+iOS 10.0.13,2,A,Getters,Width,ns/call,99.462,98.740,97.960,102.260,0
+iOS 10.0.13,2,N,Getters,Width,ns/call,26.588,26.600,26.160,26.880,0
+iOS 10.0.13,2,F,Getters,Width,ns/call,1.473,1.500,1.260,1.660,0
+iOS 10.0.13,2,A,Getters,MaxThreadsPerThreadgroup,ns/call,94.914,94.880,93.060,96.840,0
+iOS 10.0.13,2,N,Getters,MaxThreadsPerThreadgroup,ns/call,28.090,28.000,27.600,28.760,0
+iOS 10.0.13,2,F,Getters,MaxThreadsPerThreadgroup,ns/call,1.375,1.380,1.220,1.500,0
+iOS 10.0.13,2,A,Strings,SetLabel,ns/call,204.155,203.900,202.000,207.100,0
+iOS 10.0.13,2,N,Strings,SetLabel,ns/call,73.565,73.500,71.600,76.200,0
+iOS 10.0.13,2,F,Strings,SetLabel,ns/call,26.655,26.700,24.700,29.200,0
+iOS 10.0.13,2,A,Strings,GetLabel,ns/call,311.575,188.000,186.100,873.400,40
+iOS 10.0.13,2,N,Strings,GetLabel,ns/call,147.665,111.500,109.200,126.700,40
+iOS 10.0.13,2,F,Strings,GetLabel,ns/call,50.585,50.200,46.600,53.400,0
+iOS 10.0.13,2,A,Objects,CommandBuffer,ns/call,6234.060,5410.800,5285.200,7797.000,481
+iOS 10.0.13,2,N,Objects,CommandBuffer,ns/call,488.380,481.400,475.400,523.000,0
+iOS 10.0.13,2,F,Objects,CommandBuffer,ns/call,446.270,445.000,423.600,477.400,0
+iOS 10.0.13,2,A,Objects,RenderCommandEncoder,ns/call,30354.275,37242.000,10076.500,52841.500,328
+iOS 10.0.13,2,N,Objects,RenderCommandEncoder,ns/call,9497.700,11733.500,3385.000,14085.000,0
+iOS 10.0.13,2,F,Objects,RenderCommandEncoder,ns/call,9215.800,11443.500,3327.000,13294.500,0
+iOS 10.0.13,2,A,Objects,RenderPassDescriptor,ns/call,16794.250,14689.800,11390.600,34219.800,554
+iOS 10.0.13,2,N,Objects,RenderPassDescriptor,ns/call,374.830,304.200,289.800,751.400,0
+iOS 10.0.13,2,F,Objects,RenderPassDescriptor,ns/call,155.630,129.000,121.400,322.400,0
+iOS 10.0.13,2,A,Objects,NewBuffer,ns/call,5279.700,3091.500,2916.000,8165.000,296
+iOS 10.0.13,2,N,Objects,NewBuffer,ns/call,1181.600,1181.500,1156.500,1216.500,0
+iOS 10.0.13,2,F,Objects,NewBuffer,ns/call,1141.700,1121.500,1110.500,1241.000,0
+iOS 10.0.13,2,A,Objects,NewTexture,ns/call,9550.925,8875.500,8235.000,13672.500,304
+iOS 10.0.13,2,N,Objects,NewTexture,ns/call,5273.325,5273.500,4965.000,5600.000,0
+iOS 10.0.13,2,F,Objects,NewTexture,ns/call,5212.075,5082.000,4798.500,5613.500,0
+iOS 10.0.13,2,A,Objects,NewLibraryError,ns/call,9912.500,9020.000,8800.000,10684.000,495
+iOS 10.0.13,2,N,Objects,NewLibraryError,ns/call,5620.200,5602.000,5573.000,5707.000,0
+iOS 10.0.13,2,F,Objects,NewLibraryError,ns/call,5550.400,5550.000,5492.000,5612.000,0
+iOS 10.0.13,2,A,Objects,AddCompletedHandler,ns/call,4316.675,2809.500,2735.000,7160.000,864
+iOS 10.0.13,2,N,Objects,AddCompletedHandler,ns/call,425.250,203.500,201.500,218.500,152
+iOS 10.0.13,2,F,Objects,AddCompletedHandler,ns/call,41.500,41.500,40.500,43.500,0
+iOS 10.0.13,2,A,Metal 4,SetAddress,ns/call,98.823,97.900,94.380,106.060,0
+iOS 10.0.13,2,N,Metal 4,SetAddress,ns/call,2.806,2.640,2.620,3.000,0
+iOS 10.0.13,2,F,Metal 4,SetAddress,ns/call,1.654,1.740,1.440,1.780,0
+iOS 10.0.13,2,A,Metal 4,SetArgumentTexture,ns/call,114.296,114.540,112.940,115.760,0
+iOS 10.0.13,2,N,Metal 4,SetArgumentTexture,ns/call,11.069,11.160,10.620,11.500,0
+iOS 10.0.13,2,F,Metal 4,SetArgumentTexture,ns/call,9.966,9.820,9.440,10.320,0
+iOS 10.0.13,2,A,Metal 4,SetRenderPipelineState4,ns/call,105.873,105.820,104.900,107.460,0
+iOS 10.0.13,2,N,Metal 4,SetRenderPipelineState4,ns/call,18.094,18.020,17.700,18.620,0
+iOS 10.0.13,2,F,Metal 4,SetRenderPipelineState4,ns/call,17.121,17.140,16.620,17.540,0
+iOS 10.0.13,2,A,Metal 4,SetViewport4,ns/call,126.353,118.580,116.900,156.780,0
+iOS 10.0.13,2,N,Metal 4,SetViewport4,ns/call,13.329,12.220,11.680,12.560,0
+iOS 10.0.13,2,F,Metal 4,SetViewport4,ns/call,11.275,11.500,10.680,11.740,0
+iOS 10.0.13,2,A,Metal 4,DrawPrimitives4,ns/call,112.168,112.100,111.280,113.220,0
+iOS 10.0.13,2,N,Metal 4,DrawPrimitives4,ns/call,44.602,44.540,43.880,46.300,0
+iOS 10.0.13,2,F,Metal 4,DrawPrimitives4,ns/call,21.051,21.040,20.500,21.620,0
+iOS 10.0.13,2,A,Frame,Frame5000,ms,6.174,6.183,6.032,6.356,744
+iOS 10.0.13,2,N,Frame,Frame5000,ms,1.005,1.002,0.986,1.029,0
+iOS 10.0.13,2,F,Frame,Frame5000,ms,0.820,0.822,0.804,0.846,0
+iOS 10.0.13,3,A,Render,SetRenderPipelineState,ns/call,137.517,138.300,134.580,140.760,0
+iOS 10.0.13,3,N,Render,SetRenderPipelineState,ns/call,22.130,21.800,21.280,24.220,0
+iOS 10.0.13,3,F,Render,SetRenderPipelineState,ns/call,20.591,20.500,20.040,22.300,0
+iOS 10.0.13,3,A,Render,SetVertexBuffer,ns/call,128.985,128.960,127.640,130.480,0
+iOS 10.0.13,3,N,Render,SetVertexBuffer,ns/call,7.787,7.740,7.700,7.880,0
+iOS 10.0.13,3,F,Render,SetVertexBuffer,ns/call,6.510,6.500,6.500,6.540,0
+iOS 10.0.13,3,A,Render,SetVertexBufferOffset,ns/call,121.553,123.380,115.940,125.000,0
+iOS 10.0.13,3,N,Render,SetVertexBufferOffset,ns/call,3.964,4.000,3.800,4.040,0
+iOS 10.0.13,3,F,Render,SetVertexBufferOffset,ns/call,2.858,2.860,2.720,2.900,0
+iOS 10.0.13,3,A,Render,SetVertexBytes,ns/call,141.187,140.480,139.700,144.060,0
+iOS 10.0.13,3,N,Render,SetVertexBytes,ns/call,6.069,6.060,6.020,6.100,0
+iOS 10.0.13,3,F,Render,SetVertexBytes,ns/call,5.239,5.200,5.200,5.260,0
+iOS 10.0.13,3,N,Render,SetVertexBuffers,ns/call,19.479,19.520,19.160,19.940,0
+iOS 10.0.13,3,F,Render,SetVertexBuffers,ns/call,12.689,12.800,12.280,12.860,0
+iOS 10.0.13,3,A,Render,SetFragmentBuffer,ns/call,145.988,145.820,145.140,147.440,0
+iOS 10.0.13,3,N,Render,SetFragmentBuffer,ns/call,8.753,8.880,8.360,9.160,0
+iOS 10.0.13,3,F,Render,SetFragmentBuffer,ns/call,7.153,7.040,7.020,7.240,0
+iOS 10.0.13,3,A,Render,SetFragmentTexture,ns/call,144.155,144.300,142.820,145.420,0
+iOS 10.0.13,3,N,Render,SetFragmentTexture,ns/call,10.802,10.620,10.540,11.100,0
+iOS 10.0.13,3,F,Render,SetFragmentTexture,ns/call,9.646,9.780,9.300,10.060,0
+iOS 10.0.13,3,A,Render,SetFragmentSamplerState,ns/call,137.050,135.420,134.200,144.740,0
+iOS 10.0.13,3,N,Render,SetFragmentSamplerState,ns/call,6.263,6.120,6.100,6.660,0
+iOS 10.0.13,3,F,Render,SetFragmentSamplerState,ns/call,4.997,4.900,4.880,5.280,0
+iOS 10.0.13,3,A,Render,SetViewport,ns/call,174.002,177.600,165.960,180.260,0
+iOS 10.0.13,3,N,Render,SetViewport,ns/call,15.025,15.140,14.100,15.680,0
+iOS 10.0.13,3,F,Render,SetViewport,ns/call,13.757,13.800,13.340,14.320,0
+iOS 10.0.13,3,A,Render,SetScissorRect,ns/call,159.957,161.260,151.080,162.980,0
+iOS 10.0.13,3,N,Render,SetScissorRect,ns/call,8.459,8.240,8.040,9.340,0
+iOS 10.0.13,3,F,Render,SetScissorRect,ns/call,6.511,6.420,6.400,7.240,0
+iOS 10.0.13,3,A,Render,SetCullMode,ns/call,141.328,141.500,139.240,143.140,0
+iOS 10.0.13,3,N,Render,SetCullMode,ns/call,7.962,7.560,7.400,9.100,0
+iOS 10.0.13,3,F,Render,SetCullMode,ns/call,6.273,6.080,6.060,6.980,0
+iOS 10.0.13,3,A,Render,SetBlendColor,ns/call,161.513,159.180,154.300,171.900,0
+iOS 10.0.13,3,N,Render,SetBlendColor,ns/call,5.154,5.080,4.920,5.500,0
+iOS 10.0.13,3,F,Render,SetBlendColor,ns/call,3.907,3.920,3.600,3.940,0
+iOS 10.0.13,3,A,Render,DrawPrimitives,ns/call,237.288,235.280,185.700,329.780,0
+iOS 10.0.13,3,N,Render,DrawPrimitives,ns/call,90.152,89.500,72.100,122.200,0
+iOS 10.0.13,3,F,Render,DrawPrimitives,ns/call,41.788,40.800,35.100,54.640,0
+iOS 10.0.13,3,A,Render,DrawIndexedPrimitives,ns/call,475.803,513.060,364.980,627.780,0
+iOS 10.0.13,3,N,Render,DrawIndexedPrimitives,ns/call,161.062,181.160,128.800,194.460,0
+iOS 10.0.13,3,F,Render,DrawIndexedPrimitives,ns/call,81.615,93.740,59.900,101.440,0
+iOS 10.0.13,3,A,Render,DrawIndexedPrimitivesInstanced,ns/call,652.409,680.100,589.900,716.400,0
+iOS 10.0.13,3,N,Render,DrawIndexedPrimitivesInstanced,ns/call,208.253,229.880,188.900,233.820,0
+iOS 10.0.13,3,F,Render,DrawIndexedPrimitivesInstanced,ns/call,107.414,117.060,79.880,121.380,0
+iOS 10.0.13,3,A,Compute,SetComputePipelineState,ns/call,316.739,319.780,244.600,447.240,0
+iOS 10.0.13,3,N,Compute,SetComputePipelineState,ns/call,20.047,19.840,14.100,29.940,0
+iOS 10.0.13,3,F,Compute,SetComputePipelineState,ns/call,15.980,15.640,13.120,23.640,0
+iOS 10.0.13,3,A,Compute,SetBuffer,ns/call,187.963,187.540,166.300,210.900,0
+iOS 10.0.13,3,N,Compute,SetBuffer,ns/call,10.678,10.560,9.160,13.500,0
+iOS 10.0.13,3,F,Compute,SetBuffer,ns/call,8.602,8.580,7.140,10.960,0
+iOS 10.0.13,3,A,Compute,SetBytes,ns/call,145.951,147.040,135.700,159.920,0
+iOS 10.0.13,3,N,Compute,SetBytes,ns/call,9.841,9.720,8.940,11.140,0
+iOS 10.0.13,3,F,Compute,SetBytes,ns/call,8.828,8.640,7.860,9.840,0
+iOS 10.0.13,3,A,Compute,SetTexture,ns/call,117.205,116.540,111.740,125.160,0
+iOS 10.0.13,3,N,Compute,SetTexture,ns/call,9.307,9.440,8.640,10.000,0
+iOS 10.0.13,3,F,Compute,SetTexture,ns/call,7.997,8.080,7.540,8.660,0
+iOS 10.0.13,3,A,Compute,DispatchThreadgroups,ns/call,220.262,218.900,213.740,230.360,0
+iOS 10.0.13,3,N,Compute,DispatchThreadgroups,ns/call,133.867,132.880,132.080,140.480,0
+iOS 10.0.13,3,F,Compute,DispatchThreadgroups,ns/call,104.640,103.740,103.000,112.700,0
+iOS 10.0.13,3,A,Blit,CopyFromBuffer,ns/call,267.363,269.520,261.720,273.460,0
+iOS 10.0.13,3,N,Blit,CopyFromBuffer,ns/call,168.637,169.900,163.580,172.340,0
+iOS 10.0.13,3,F,Blit,CopyFromBuffer,ns/call,147.752,145.960,142.000,155.080,0
+iOS 10.0.13,3,A,Blit,FillBuffer,ns/call,269.267,269.720,262.740,277.720,0
+iOS 10.0.13,3,N,Blit,FillBuffer,ns/call,168.523,170.900,161.620,175.540,0
+iOS 10.0.13,3,F,Blit,FillBuffer,ns/call,149.265,150.660,145.900,155.740,0
+iOS 10.0.13,3,A,Getters,Length,ns/call,80.600,81.160,77.900,83.300,0
+iOS 10.0.13,3,N,Getters,Length,ns/call,26.306,26.160,25.960,27.040,0
+iOS 10.0.13,3,F,Getters,Length,ns/call,1.462,1.520,1.320,1.540,0
+iOS 10.0.13,3,A,Getters,Contents,ns/call,81.664,81.260,78.920,84.980,0
+iOS 10.0.13,3,N,Getters,Contents,ns/call,26.484,26.460,26.060,27.040,0
+iOS 10.0.13,3,F,Getters,Contents,ns/call,2.794,2.880,2.580,3.000,0
+iOS 10.0.13,3,A,Getters,Width,ns/call,100.711,101.280,97.840,104.220,0
+iOS 10.0.13,3,N,Getters,Width,ns/call,26.603,26.500,26.180,26.900,0
+iOS 10.0.13,3,F,Getters,Width,ns/call,1.483,1.500,1.380,1.540,0
+iOS 10.0.13,3,A,Getters,MaxThreadsPerThreadgroup,ns/call,97.317,98.040,94.060,101.160,0
+iOS 10.0.13,3,N,Getters,MaxThreadsPerThreadgroup,ns/call,28.190,28.120,27.580,28.600,0
+iOS 10.0.13,3,F,Getters,MaxThreadsPerThreadgroup,ns/call,1.423,1.480,1.340,1.500,0
+iOS 10.0.13,3,A,Strings,SetLabel,ns/call,207.890,207.300,205.700,210.700,0
+iOS 10.0.13,3,N,Strings,SetLabel,ns/call,74.565,75.400,73.000,76.200,0
+iOS 10.0.13,3,F,Strings,SetLabel,ns/call,28.450,27.200,26.700,31.800,0
+iOS 10.0.13,3,A,Strings,GetLabel,ns/call,280.290,188.100,186.500,1031.500,40
+iOS 10.0.13,3,N,Strings,GetLabel,ns/call,155.035,111.300,108.600,115.100,40
+iOS 10.0.13,3,F,Strings,GetLabel,ns/call,51.100,50.800,48.900,54.400,0
+iOS 10.0.13,3,A,Objects,CommandBuffer,ns/call,6474.180,5356.800,5256.800,8389.400,416
+iOS 10.0.13,3,N,Objects,CommandBuffer,ns/call,483.640,481.600,468.600,508.200,0
+iOS 10.0.13,3,F,Objects,CommandBuffer,ns/call,439.160,446.800,409.600,463.800,0
+iOS 10.0.13,3,A,Objects,RenderCommandEncoder,ns/call,30593.800,35922.500,9458.500,45458.500,328
+iOS 10.0.13,3,N,Objects,RenderCommandEncoder,ns/call,9781.850,12029.500,3659.500,14078.000,0
+iOS 10.0.13,3,F,Objects,RenderCommandEncoder,ns/call,9419.100,11462.500,3326.000,13568.000,0
+iOS 10.0.13,3,A,Objects,RenderPassDescriptor,ns/call,16975.920,15032.400,11275.800,26304.000,505
+iOS 10.0.13,3,N,Objects,RenderPassDescriptor,ns/call,363.520,297.400,290.600,758.400,0
+iOS 10.0.13,3,F,Objects,RenderPassDescriptor,ns/call,157.620,126.200,122.400,323.600,0
+iOS 10.0.13,3,A,Objects,NewBuffer,ns/call,4165.175,3042.500,2921.500,9869.500,296
+iOS 10.0.13,3,N,Objects,NewBuffer,ns/call,1212.300,1193.500,1170.000,1391.000,0
+iOS 10.0.13,3,F,Objects,NewBuffer,ns/call,1129.325,1125.500,1113.500,1157.500,0
+iOS 10.0.13,3,A,Objects,NewTexture,ns/call,9805.300,8633.500,8106.500,15937.500,304
+iOS 10.0.13,3,N,Objects,NewTexture,ns/call,5161.775,5219.500,4953.000,5527.500,0
+iOS 10.0.13,3,F,Objects,NewTexture,ns/call,5087.825,5070.000,4843.500,5456.000,0
+iOS 10.0.13,3,A,Objects,NewLibraryError,ns/call,9166.850,9012.000,8914.000,10127.000,495
+iOS 10.0.13,3,N,Objects,NewLibraryError,ns/call,5577.650,5564.000,5546.000,5619.000,0
+iOS 10.0.13,3,F,Objects,NewLibraryError,ns/call,5525.100,5518.000,5485.000,5597.000,0
+iOS 10.0.13,3,A,Objects,AddCompletedHandler,ns/call,5219.425,2831.000,2763.500,9608.500,864
+iOS 10.0.13,3,N,Objects,AddCompletedHandler,ns/call,540.100,204.500,191.000,227.500,152
+iOS 10.0.13,3,F,Objects,AddCompletedHandler,ns/call,41.325,41.500,40.000,43.500,0
+iOS 10.0.13,3,A,Metal 4,SetAddress,ns/call,95.068,95.520,93.760,96.340,0
+iOS 10.0.13,3,N,Metal 4,SetAddress,ns/call,2.714,2.620,2.620,3.040,0
+iOS 10.0.13,3,F,Metal 4,SetAddress,ns/call,1.483,1.440,1.440,1.760,0
+iOS 10.0.13,3,A,Metal 4,SetArgumentTexture,ns/call,114.459,114.240,113.120,116.940,0
+iOS 10.0.13,3,N,Metal 4,SetArgumentTexture,ns/call,10.861,10.660,10.600,11.160,0
+iOS 10.0.13,3,F,Metal 4,SetArgumentTexture,ns/call,9.862,9.980,9.460,10.040,0
+iOS 10.0.13,3,A,Metal 4,SetRenderPipelineState4,ns/call,106.389,106.420,104.900,108.500,0
+iOS 10.0.13,3,N,Metal 4,SetRenderPipelineState4,ns/call,17.962,18.040,17.600,18.400,0
+iOS 10.0.13,3,F,Metal 4,SetRenderPipelineState4,ns/call,17.181,17.240,16.620,17.920,0
+iOS 10.0.13,3,A,Metal 4,SetViewport4,ns/call,119.031,119.120,117.100,121.260,0
+iOS 10.0.13,3,N,Metal 4,SetViewport4,ns/call,12.430,12.560,11.940,12.780,0
+iOS 10.0.13,3,F,Metal 4,SetViewport4,ns/call,11.422,11.560,10.700,12.240,0
+iOS 10.0.13,3,A,Metal 4,DrawPrimitives4,ns/call,112.067,111.960,110.940,114.340,0
+iOS 10.0.13,3,N,Metal 4,DrawPrimitives4,ns/call,44.391,44.500,44.040,44.760,0
+iOS 10.0.13,3,F,Metal 4,DrawPrimitives4,ns/call,20.655,20.540,19.940,21.800,0
+iOS 10.0.13,3,A,Frame,Frame5000,ms,6.224,6.219,6.082,6.412,744
+iOS 10.0.13,3,N,Frame,Frame5000,ms,1.021,1.024,0.998,1.053,0
+iOS 10.0.13,3,F,Frame,Frame5000,ms,0.835,0.833,0.817,0.855,0
+iOS 10.0.13,4,A,Render,SetRenderPipelineState,ns/call,130.923,131.180,129.260,132.520,0
+iOS 10.0.13,4,N,Render,SetRenderPipelineState,ns/call,20.958,20.800,20.240,21.880,0
+iOS 10.0.13,4,F,Render,SetRenderPipelineState,ns/call,19.514,19.720,19.200,19.800,0
+iOS 10.0.13,4,A,Render,SetVertexBuffer,ns/call,116.904,116.980,115.460,119.100,0
+iOS 10.0.13,4,N,Render,SetVertexBuffer,ns/call,7.112,7.060,7.020,7.340,0
+iOS 10.0.13,4,F,Render,SetVertexBuffer,ns/call,6.016,6.040,5.900,6.080,0
+iOS 10.0.13,4,A,Render,SetVertexBufferOffset,ns/call,107.487,107.480,105.900,110.500,0
+iOS 10.0.13,4,N,Render,SetVertexBufferOffset,ns/call,3.562,3.540,3.520,3.680,0
+iOS 10.0.13,4,F,Render,SetVertexBufferOffset,ns/call,2.567,2.540,2.520,2.600,0
+iOS 10.0.13,4,A,Render,SetVertexBytes,ns/call,125.684,125.720,122.240,129.220,0
+iOS 10.0.13,4,N,Render,SetVertexBytes,ns/call,5.407,5.320,5.300,5.760,0
+iOS 10.0.13,4,F,Render,SetVertexBytes,ns/call,4.645,4.560,4.540,4.760,0
+iOS 10.0.13,4,N,Render,SetVertexBuffers,ns/call,15.992,15.840,15.740,16.340,0
+iOS 10.0.13,4,F,Render,SetVertexBuffers,ns/call,10.707,10.520,10.520,11.060,0
+iOS 10.0.13,4,A,Render,SetFragmentBuffer,ns/call,118.826,118.920,116.880,121.580,0
+iOS 10.0.13,4,N,Render,SetFragmentBuffer,ns/call,7.012,6.820,6.760,8.280,0
+iOS 10.0.13,4,F,Render,SetFragmentBuffer,ns/call,5.768,5.800,5.640,5.800,0
+iOS 10.0.13,4,A,Render,SetFragmentTexture,ns/call,120.565,120.860,118.680,122.720,0
+iOS 10.0.13,4,N,Render,SetFragmentTexture,ns/call,9.236,9.260,8.740,9.880,0
+iOS 10.0.13,4,F,Render,SetFragmentTexture,ns/call,7.961,7.920,7.680,8.920,0
+iOS 10.0.13,4,A,Render,SetFragmentSamplerState,ns/call,115.413,115.240,114.640,117.400,0
+iOS 10.0.13,4,N,Render,SetFragmentSamplerState,ns/call,5.235,5.200,5.200,5.240,0
+iOS 10.0.13,4,F,Render,SetFragmentSamplerState,ns/call,4.190,4.160,4.140,4.200,0
+iOS 10.0.13,4,A,Render,SetViewport,ns/call,146.276,146.360,141.780,150.440,0
+iOS 10.0.13,4,N,Render,SetViewport,ns/call,12.762,12.520,12.500,13.200,0
+iOS 10.0.13,4,F,Render,SetViewport,ns/call,11.390,11.380,11.360,11.880,0
+iOS 10.0.13,4,A,Render,SetScissorRect,ns/call,131.649,133.200,128.480,134.480,0
+iOS 10.0.13,4,N,Render,SetScissorRect,ns/call,6.829,6.640,6.620,7.320,0
+iOS 10.0.13,4,F,Render,SetScissorRect,ns/call,5.470,5.300,5.080,6.200,0
+iOS 10.0.13,4,A,Render,SetCullMode,ns/call,116.050,115.640,114.840,118.000,0
+iOS 10.0.13,4,N,Render,SetCullMode,ns/call,6.539,6.760,6.100,7.200,0
+iOS 10.0.13,4,F,Render,SetCullMode,ns/call,5.270,5.060,5.000,5.980,0
+iOS 10.0.13,4,A,Render,SetBlendColor,ns/call,128.396,128.860,126.760,130.180,0
+iOS 10.0.13,4,N,Render,SetBlendColor,ns/call,4.056,4.060,4.040,4.080,0
+iOS 10.0.13,4,F,Render,SetBlendColor,ns/call,2.985,2.980,2.980,3.000,0
+iOS 10.0.13,4,A,Render,DrawPrimitives,ns/call,177.975,173.460,151.500,210.740,0
+iOS 10.0.13,4,N,Render,DrawPrimitives,ns/call,68.486,67.240,59.420,80.080,0
+iOS 10.0.13,4,F,Render,DrawPrimitives,ns/call,32.165,31.500,27.840,37.520,0
+iOS 10.0.13,4,A,Render,DrawIndexedPrimitives,ns/call,298.653,298.300,248.280,365.840,0
+iOS 10.0.13,4,N,Render,DrawIndexedPrimitives,ns/call,108.108,107.340,92.820,130.500,0
+iOS 10.0.13,4,F,Render,DrawIndexedPrimitives,ns/call,51.551,50.320,43.680,60.700,0
+iOS 10.0.13,4,A,Render,DrawIndexedPrimitivesInstanced,ns/call,586.658,595.420,475.260,702.600,0
+iOS 10.0.13,4,N,Render,DrawIndexedPrimitivesInstanced,ns/call,179.752,189.760,151.940,193.200,0
+iOS 10.0.13,4,F,Render,DrawIndexedPrimitivesInstanced,ns/call,94.833,97.760,79.440,100.540,0
+iOS 10.0.13,4,A,Compute,SetComputePipelineState,ns/call,300.951,298.840,230.580,401.420,0
+iOS 10.0.13,4,N,Compute,SetComputePipelineState,ns/call,18.791,18.700,14.060,24.680,0
+iOS 10.0.13,4,F,Compute,SetComputePipelineState,ns/call,14.926,13.160,11.480,19.560,0
+iOS 10.0.13,4,A,Compute,SetBuffer,ns/call,184.151,180.700,163.280,211.480,0
+iOS 10.0.13,4,N,Compute,SetBuffer,ns/call,10.543,10.780,9.100,12.460,0
+iOS 10.0.13,4,F,Compute,SetBuffer,ns/call,8.204,8.040,7.140,9.620,0
+iOS 10.0.13,4,A,Compute,SetBytes,ns/call,144.404,146.580,131.840,159.900,0
+iOS 10.0.13,4,N,Compute,SetBytes,ns/call,9.705,9.320,9.200,10.980,0
+iOS 10.0.13,4,F,Compute,SetBytes,ns/call,8.789,8.860,8.100,9.520,0
+iOS 10.0.13,4,A,Compute,SetTexture,ns/call,117.153,117.240,111.960,123.100,0
+iOS 10.0.13,4,N,Compute,SetTexture,ns/call,9.352,9.460,8.720,10.000,0
+iOS 10.0.13,4,F,Compute,SetTexture,ns/call,7.936,7.900,7.340,8.660,0
+iOS 10.0.13,4,A,Compute,DispatchThreadgroups,ns/call,221.264,218.180,215.500,241.200,0
+iOS 10.0.13,4,N,Compute,DispatchThreadgroups,ns/call,133.667,132.680,131.560,141.540,0
+iOS 10.0.13,4,F,Compute,DispatchThreadgroups,ns/call,104.694,103.480,102.640,111.680,0
+iOS 10.0.13,4,A,Blit,CopyFromBuffer,ns/call,264.287,263.560,259.360,273.700,0
+iOS 10.0.13,4,N,Blit,CopyFromBuffer,ns/call,165.902,165.640,164.040,169.320,0
+iOS 10.0.13,4,F,Blit,CopyFromBuffer,ns/call,147.615,146.840,146.080,153.220,0
+iOS 10.0.13,4,A,Blit,FillBuffer,ns/call,267.857,266.900,261.040,279.880,0
+iOS 10.0.13,4,N,Blit,FillBuffer,ns/call,168.310,166.020,165.000,176.500,0
+iOS 10.0.13,4,F,Blit,FillBuffer,ns/call,150.042,149.600,146.480,156.240,0
+iOS 10.0.13,4,A,Getters,Length,ns/call,78.090,78.200,76.840,80.100,0
+iOS 10.0.13,4,N,Getters,Length,ns/call,26.476,26.340,25.980,27.000,0
+iOS 10.0.13,4,F,Getters,Length,ns/call,1.393,1.400,1.240,1.520,0
+iOS 10.0.13,4,A,Getters,Contents,ns/call,80.211,80.340,78.380,82.400,0
+iOS 10.0.13,4,N,Getters,Contents,ns/call,26.430,26.400,26.000,27.020,0
+iOS 10.0.13,4,F,Getters,Contents,ns/call,2.807,2.940,2.560,3.060,0
+iOS 10.0.13,4,A,Getters,Width,ns/call,98.168,97.900,95.980,101.540,0
+iOS 10.0.13,4,N,Getters,Width,ns/call,26.406,26.340,26.100,26.860,0
+iOS 10.0.13,4,F,Getters,Width,ns/call,1.424,1.420,1.340,1.540,0
+iOS 10.0.13,4,A,Getters,MaxThreadsPerThreadgroup,ns/call,95.212,94.900,93.700,98.180,0
+iOS 10.0.13,4,N,Getters,MaxThreadsPerThreadgroup,ns/call,28.088,28.160,27.540,28.660,0
+iOS 10.0.13,4,F,Getters,MaxThreadsPerThreadgroup,ns/call,1.397,1.360,1.240,1.500,0
+iOS 10.0.13,4,A,Strings,SetLabel,ns/call,204.475,204.000,202.200,207.200,0
+iOS 10.0.13,4,N,Strings,SetLabel,ns/call,74.860,75.000,72.800,77.500,0
+iOS 10.0.13,4,F,Strings,SetLabel,ns/call,26.535,25.700,24.800,31.800,0
+iOS 10.0.13,4,A,Strings,GetLabel,ns/call,253.810,187.500,184.800,195.400,40
+iOS 10.0.13,4,N,Strings,GetLabel,ns/call,326.435,111.500,109.400,1444.200,40
+iOS 10.0.13,4,F,Strings,GetLabel,ns/call,48.925,47.600,45.200,51.700,0
+iOS 10.0.13,4,A,Objects,CommandBuffer,ns/call,7419.850,5647.400,5271.000,9605.600,481
+iOS 10.0.13,4,N,Objects,CommandBuffer,ns/call,488.230,494.600,466.200,505.000,0
+iOS 10.0.13,4,F,Objects,CommandBuffer,ns/call,441.500,439.000,428.000,467.000,0
+iOS 10.0.13,4,A,Objects,RenderCommandEncoder,ns/call,30162.150,36823.500,9530.000,43273.500,328
+iOS 10.0.13,4,N,Objects,RenderCommandEncoder,ns/call,8944.925,10234.500,3638.000,13548.000,0
+iOS 10.0.13,4,F,Objects,RenderCommandEncoder,ns/call,9332.975,11263.000,3805.500,13703.500,0
+iOS 10.0.13,4,A,Objects,RenderPassDescriptor,ns/call,17161.380,15055.800,11883.200,26415.600,505
+iOS 10.0.13,4,N,Objects,RenderPassDescriptor,ns/call,418.230,302.800,290.400,949.000,0
+iOS 10.0.13,4,F,Objects,RenderPassDescriptor,ns/call,162.910,132.000,125.400,336.200,0
+iOS 10.0.13,4,A,Objects,NewBuffer,ns/call,3859.925,3016.000,2915.000,10110.500,296
+iOS 10.0.13,4,N,Objects,NewBuffer,ns/call,1196.350,1186.500,1172.500,1227.500,0
+iOS 10.0.13,4,F,Objects,NewBuffer,ns/call,1124.600,1124.500,1104.500,1146.500,0
+iOS 10.0.13,4,A,Objects,NewTexture,ns/call,9983.700,8730.000,8168.000,16826.000,304
+iOS 10.0.13,4,N,Objects,NewTexture,ns/call,5272.175,5248.500,5011.500,5826.000,0
+iOS 10.0.13,4,F,Objects,NewTexture,ns/call,5108.600,5116.000,4908.500,5391.000,0
+iOS 10.0.13,4,A,Objects,NewLibraryError,ns/call,10038.100,8888.000,8817.000,10229.000,168
+iOS 10.0.13,4,N,Objects,NewLibraryError,ns/call,5607.700,5598.000,5569.000,5690.000,0
+iOS 10.0.13,4,F,Objects,NewLibraryError,ns/call,5534.700,5545.000,5500.000,5560.000,0
+iOS 10.0.13,4,A,Objects,AddCompletedHandler,ns/call,4567.075,2837.500,2741.000,9857.500,864
+iOS 10.0.13,4,N,Objects,AddCompletedHandler,ns/call,948.475,204.000,190.000,7508.000,152
+iOS 10.0.13,4,F,Objects,AddCompletedHandler,ns/call,41.650,41.500,40.000,44.500,0
+iOS 10.0.13,4,A,Metal 4,SetAddress,ns/call,97.188,96.680,94.960,100.340,0
+iOS 10.0.13,4,N,Metal 4,SetAddress,ns/call,2.803,2.720,2.620,3.000,0
+iOS 10.0.13,4,F,Metal 4,SetAddress,ns/call,1.664,1.760,1.440,1.780,0
+iOS 10.0.13,4,A,Metal 4,SetArgumentTexture,ns/call,115.088,114.960,113.240,117.940,0
+iOS 10.0.13,4,N,Metal 4,SetArgumentTexture,ns/call,11.218,11.260,10.960,11.480,0
+iOS 10.0.13,4,F,Metal 4,SetArgumentTexture,ns/call,9.995,10.020,9.440,10.300,0
+iOS 10.0.13,4,A,Metal 4,SetRenderPipelineState4,ns/call,107.787,107.340,105.620,112.140,0
+iOS 10.0.13,4,N,Metal 4,SetRenderPipelineState4,ns/call,18.641,18.540,18.140,19.340,0
+iOS 10.0.13,4,F,Metal 4,SetRenderPipelineState4,ns/call,17.578,17.520,17.260,17.800,0
+iOS 10.0.13,4,A,Metal 4,SetViewport4,ns/call,119.512,119.680,118.340,120.120,0
+iOS 10.0.13,4,N,Metal 4,SetViewport4,ns/call,12.324,12.220,11.700,13.060,0
+iOS 10.0.13,4,F,Metal 4,SetViewport4,ns/call,11.447,11.540,10.880,12.000,0
+iOS 10.0.13,4,A,Metal 4,DrawPrimitives4,ns/call,112.344,112.480,111.160,113.940,0
+iOS 10.0.13,4,N,Metal 4,DrawPrimitives4,ns/call,44.569,44.560,43.860,45.500,0
+iOS 10.0.13,4,F,Metal 4,DrawPrimitives4,ns/call,20.965,20.900,20.300,21.860,0
+iOS 10.0.13,4,A,Frame,Frame5000,ms,6.224,6.227,6.012,6.548,744
+iOS 10.0.13,4,N,Frame,Frame5000,ms,1.014,1.010,0.977,1.057,0
+iOS 10.0.13,4,F,Frame,Frame5000,ms,0.826,0.830,0.802,0.856,0
+iOS 10.0.13,5,A,Render,SetRenderPipelineState,ns/call,132.709,132.720,131.240,134.160,0
+iOS 10.0.13,5,N,Render,SetRenderPipelineState,ns/call,20.683,20.740,20.320,21.300,0
+iOS 10.0.13,5,F,Render,SetRenderPipelineState,ns/call,19.593,19.260,19.200,20.780,0
+iOS 10.0.13,5,A,Render,SetVertexBuffer,ns/call,119.138,119.100,117.600,120.680,0
+iOS 10.0.13,5,N,Render,SetVertexBuffer,ns/call,7.247,7.200,7.160,7.440,0
+iOS 10.0.13,5,F,Render,SetVertexBuffer,ns/call,6.084,6.060,6.040,6.080,0
+iOS 10.0.13,5,A,Render,SetVertexBufferOffset,ns/call,111.643,112.240,108.320,113.200,0
+iOS 10.0.13,5,N,Render,SetVertexBufferOffset,ns/call,3.619,3.640,3.520,3.640,0
+iOS 10.0.13,5,F,Render,SetVertexBufferOffset,ns/call,2.621,2.600,2.520,2.620,0
+iOS 10.0.13,5,A,Render,SetVertexBytes,ns/call,129.174,129.380,126.620,131.360,0
+iOS 10.0.13,5,N,Render,SetVertexBytes,ns/call,5.499,5.480,5.480,5.500,0
+iOS 10.0.13,5,F,Render,SetVertexBytes,ns/call,4.704,4.700,4.700,4.720,0
+iOS 10.0.13,5,N,Render,SetVertexBuffers,ns/call,17.353,17.440,16.960,17.540,0
+iOS 10.0.13,5,F,Render,SetVertexBuffers,ns/call,11.506,11.640,11.140,11.780,0
+iOS 10.0.13,5,A,Render,SetFragmentBuffer,ns/call,125.565,125.380,121.980,129.220,0
+iOS 10.0.13,5,N,Render,SetFragmentBuffer,ns/call,7.379,7.380,7.040,7.700,0
+iOS 10.0.13,5,F,Render,SetFragmentBuffer,ns/call,6.105,6.220,5.960,6.240,0
+iOS 10.0.13,5,A,Render,SetFragmentTexture,ns/call,124.016,124.560,121.080,126.760,0
+iOS 10.0.13,5,N,Render,SetFragmentTexture,ns/call,9.529,9.540,9.040,9.900,0
+iOS 10.0.13,5,F,Render,SetFragmentTexture,ns/call,8.311,8.240,7.900,9.280,0
+iOS 10.0.13,5,A,Render,SetFragmentSamplerState,ns/call,118.982,118.860,118.220,119.640,0
+iOS 10.0.13,5,N,Render,SetFragmentSamplerState,ns/call,5.418,5.420,5.400,5.440,0
+iOS 10.0.13,5,F,Render,SetFragmentSamplerState,ns/call,4.327,4.320,4.320,4.340,0
+iOS 10.0.13,5,A,Render,SetViewport,ns/call,151.700,151.780,147.440,157.640,0
+iOS 10.0.13,5,N,Render,SetViewport,ns/call,13.336,13.300,13.020,13.840,0
+iOS 10.0.13,5,F,Render,SetViewport,ns/call,12.104,12.020,11.900,12.580,0
+iOS 10.0.13,5,A,Render,SetScissorRect,ns/call,137.182,138.140,130.920,151.920,0
+iOS 10.0.13,5,N,Render,SetScissorRect,ns/call,7.547,7.300,6.640,9.500,0
+iOS 10.0.13,5,F,Render,SetScissorRect,ns/call,5.763,5.620,5.300,6.500,0
+iOS 10.0.13,5,A,Render,SetCullMode,ns/call,122.090,121.940,120.780,124.180,0
+iOS 10.0.13,5,N,Render,SetCullMode,ns/call,6.704,6.460,6.440,7.440,0
+iOS 10.0.13,5,F,Render,SetCullMode,ns/call,5.453,5.300,5.280,6.040,0
+iOS 10.0.13,5,A,Render,SetBlendColor,ns/call,138.402,135.500,133.540,145.540,0
+iOS 10.0.13,5,N,Render,SetBlendColor,ns/call,4.470,4.360,4.300,4.740,0
+iOS 10.0.13,5,F,Render,SetBlendColor,ns/call,3.422,3.180,3.140,3.400,0
+iOS 10.0.13,5,A,Render,DrawPrimitives,ns/call,193.423,187.980,160.840,236.960,0
+iOS 10.0.13,5,N,Render,DrawPrimitives,ns/call,73.972,71.800,62.820,90.260,0
+iOS 10.0.13,5,F,Render,DrawPrimitives,ns/call,34.078,34.100,30.020,40.800,0
+iOS 10.0.13,5,A,Render,DrawIndexedPrimitives,ns/call,351.889,363.400,272.160,432.020,0
+iOS 10.0.13,5,N,Render,DrawIndexedPrimitives,ns/call,122.776,128.260,99.720,147.860,0
+iOS 10.0.13,5,F,Render,DrawIndexedPrimitives,ns/call,59.156,58.740,45.540,94.860,0
+iOS 10.0.13,5,A,Render,DrawIndexedPrimitivesInstanced,ns/call,627.703,601.780,593.380,732.700,0
+iOS 10.0.13,5,N,Render,DrawIndexedPrimitivesInstanced,ns/call,187.593,189.880,188.880,191.240,0
+iOS 10.0.13,5,F,Render,DrawIndexedPrimitivesInstanced,ns/call,97.590,97.720,97.540,98.660,0
+iOS 10.0.13,5,A,Compute,SetComputePipelineState,ns/call,293.328,271.680,199.520,396.140,0
+iOS 10.0.13,5,N,Compute,SetComputePipelineState,ns/call,17.637,16.560,12.780,24.660,0
+iOS 10.0.13,5,F,Compute,SetComputePipelineState,ns/call,14.348,13.160,10.940,19.660,0
+iOS 10.0.13,5,A,Compute,SetBuffer,ns/call,173.764,173.840,152.540,206.460,0
+iOS 10.0.13,5,N,Compute,SetBuffer,ns/call,9.960,9.800,8.720,11.860,0
+iOS 10.0.13,5,F,Compute,SetBuffer,ns/call,7.903,7.700,7.100,9.640,0
+iOS 10.0.13,5,A,Compute,SetBytes,ns/call,140.309,139.820,129.260,158.260,0
+iOS 10.0.13,5,N,Compute,SetBytes,ns/call,9.611,9.700,8.800,10.620,0
+iOS 10.0.13,5,F,Compute,SetBytes,ns/call,8.218,8.140,7.460,9.440,0
+iOS 10.0.13,5,A,Compute,SetTexture,ns/call,114.426,114.840,108.340,122.000,0
+iOS 10.0.13,5,N,Compute,SetTexture,ns/call,9.166,9.000,8.640,10.160,0
+iOS 10.0.13,5,F,Compute,SetTexture,ns/call,7.886,7.900,7.620,8.340,0
+iOS 10.0.13,5,A,Compute,DispatchThreadgroups,ns/call,219.278,216.000,213.820,243.900,0
+iOS 10.0.13,5,N,Compute,DispatchThreadgroups,ns/call,134.986,132.520,131.900,148.540,0
+iOS 10.0.13,5,F,Compute,DispatchThreadgroups,ns/call,105.013,103.600,102.860,111.520,0
+iOS 10.0.13,5,A,Blit,CopyFromBuffer,ns/call,262.241,263.300,257.940,271.000,0
+iOS 10.0.13,5,N,Blit,CopyFromBuffer,ns/call,164.341,164.640,163.040,167.220,0
+iOS 10.0.13,5,F,Blit,CopyFromBuffer,ns/call,145.329,145.640,140.360,148.080,0
+iOS 10.0.13,5,A,Blit,FillBuffer,ns/call,262.869,262.840,260.260,266.840,0
+iOS 10.0.13,5,N,Blit,FillBuffer,ns/call,166.958,167.400,165.100,168.900,0
+iOS 10.0.13,5,F,Blit,FillBuffer,ns/call,146.042,146.800,140.460,148.060,0
+iOS 10.0.13,5,A,Getters,Length,ns/call,77.643,77.580,76.180,78.960,0
+iOS 10.0.13,5,N,Getters,Length,ns/call,26.398,26.460,26.020,26.840,0
+iOS 10.0.13,5,F,Getters,Length,ns/call,1.414,1.500,1.240,1.520,0
+iOS 10.0.13,5,A,Getters,Contents,ns/call,79.163,79.420,77.520,80.620,0
+iOS 10.0.13,5,N,Getters,Contents,ns/call,26.381,26.340,26.040,27.000,0
+iOS 10.0.13,5,F,Getters,Contents,ns/call,2.933,2.960,2.540,3.040,0
+iOS 10.0.13,5,A,Getters,Width,ns/call,98.580,97.940,97.360,101.520,0
+iOS 10.0.13,5,N,Getters,Width,ns/call,26.461,26.460,26.080,27.140,0
+iOS 10.0.13,5,F,Getters,Width,ns/call,1.436,1.500,1.260,1.540,0
+iOS 10.0.13,5,A,Getters,MaxThreadsPerThreadgroup,ns/call,94.958,94.820,93.600,96.940,0
+iOS 10.0.13,5,N,Getters,MaxThreadsPerThreadgroup,ns/call,28.154,28.140,27.940,28.640,0
+iOS 10.0.13,5,F,Getters,MaxThreadsPerThreadgroup,ns/call,1.418,1.500,1.240,1.500,0
+iOS 10.0.13,5,A,Strings,SetLabel,ns/call,205.065,205.400,203.100,208.300,0
+iOS 10.0.13,5,N,Strings,SetLabel,ns/call,75.075,74.300,73.100,78.100,0
+iOS 10.0.13,5,F,Strings,SetLabel,ns/call,25.985,25.100,24.300,32.000,0
+iOS 10.0.13,5,A,Strings,GetLabel,ns/call,258.760,187.900,186.200,197.000,40
+iOS 10.0.13,5,N,Strings,GetLabel,ns/call,373.685,112.300,110.000,1479.200,40
+iOS 10.0.13,5,F,Strings,GetLabel,ns/call,49.130,48.300,44.300,51.100,0
+iOS 10.0.13,5,A,Objects,CommandBuffer,ns/call,7011.930,5394.200,5275.800,9853.000,481
+iOS 10.0.13,5,N,Objects,CommandBuffer,ns/call,497.210,504.400,476.600,521.200,0
+iOS 10.0.13,5,F,Objects,CommandBuffer,ns/call,449.450,449.600,427.000,477.800,0
+iOS 10.0.13,5,A,Objects,RenderCommandEncoder,ns/call,34174.250,36616.500,10008.000,78541.000,328
+iOS 10.0.13,5,N,Objects,RenderCommandEncoder,ns/call,9539.825,11959.500,3493.500,14087.500,0
+iOS 10.0.13,5,F,Objects,RenderCommandEncoder,ns/call,9708.450,11887.500,3393.000,13601.500,0
+iOS 10.0.13,5,A,Objects,RenderPassDescriptor,ns/call,18467.990,15731.400,11558.400,40265.400,571
+iOS 10.0.13,5,N,Objects,RenderPassDescriptor,ns/call,362.790,293.800,287.400,760.600,0
+iOS 10.0.13,5,F,Objects,RenderPassDescriptor,ns/call,153.610,122.800,118.400,323.800,0
+iOS 10.0.13,5,A,Objects,NewBuffer,ns/call,4041.925,2959.500,2802.500,10460.500,296
+iOS 10.0.13,5,N,Objects,NewBuffer,ns/call,1173.075,1168.000,1145.500,1208.500,0
+iOS 10.0.13,5,F,Objects,NewBuffer,ns/call,1117.975,1114.000,1097.500,1147.500,0
+iOS 10.0.13,5,A,Objects,NewTexture,ns/call,9320.850,8335.500,8136.000,16707.500,304
+iOS 10.0.13,5,N,Objects,NewTexture,ns/call,5083.125,5063.500,4915.000,5354.000,0
+iOS 10.0.13,5,F,Objects,NewTexture,ns/call,4999.125,4950.000,4798.500,5498.000,0
+iOS 10.0.13,5,A,Objects,NewLibraryError,ns/call,10169.700,8977.000,8818.000,10407.000,168
+iOS 10.0.13,5,N,Objects,NewLibraryError,ns/call,5609.750,5577.000,5560.000,5782.000,0
+iOS 10.0.13,5,F,Objects,NewLibraryError,ns/call,5521.150,5530.000,5477.000,5561.000,0
+iOS 10.0.13,5,A,Objects,AddCompletedHandler,ns/call,5454.950,2838.000,2782.000,10364.500,864
+iOS 10.0.13,5,N,Objects,AddCompletedHandler,ns/call,967.375,208.500,196.500,7795.500,152
+iOS 10.0.13,5,F,Objects,AddCompletedHandler,ns/call,42.325,42.500,41.000,43.500,0
+iOS 10.0.13,5,A,Metal 4,SetAddress,ns/call,95.087,94.800,93.480,97.460,0
+iOS 10.0.13,5,N,Metal 4,SetAddress,ns/call,2.748,2.640,2.640,3.000,0
+iOS 10.0.13,5,F,Metal 4,SetAddress,ns/call,1.703,1.760,1.460,1.780,0
+iOS 10.0.13,5,A,Metal 4,SetArgumentTexture,ns/call,113.793,113.520,112.820,116.060,0
+iOS 10.0.13,5,N,Metal 4,SetArgumentTexture,ns/call,11.257,11.460,10.940,11.480,0
+iOS 10.0.13,5,F,Metal 4,SetArgumentTexture,ns/call,10.155,10.300,9.840,10.320,0
+iOS 10.0.13,5,A,Metal 4,SetRenderPipelineState4,ns/call,106.248,105.940,105.040,107.340,0
+iOS 10.0.13,5,N,Metal 4,SetRenderPipelineState4,ns/call,18.318,18.400,17.940,18.580,0
+iOS 10.0.13,5,F,Metal 4,SetRenderPipelineState4,ns/call,17.308,17.480,17.000,17.780,0
+iOS 10.0.13,5,A,Metal 4,SetViewport4,ns/call,118.206,118.300,116.640,119.580,0
+iOS 10.0.13,5,N,Metal 4,SetViewport4,ns/call,12.550,12.560,12.220,12.880,0
+iOS 10.0.13,5,F,Metal 4,SetViewport4,ns/call,11.549,11.560,11.020,12.000,0
+iOS 10.0.13,5,A,Metal 4,DrawPrimitives4,ns/call,111.544,111.440,110.560,112.960,0
+iOS 10.0.13,5,N,Metal 4,DrawPrimitives4,ns/call,44.117,44.180,43.600,44.660,0
+iOS 10.0.13,5,F,Metal 4,DrawPrimitives4,ns/call,21.027,21.020,20.480,21.640,0
+iOS 10.0.13,5,A,Frame,Frame5000,ms,6.141,6.132,6.006,6.411,744
+iOS 10.0.13,5,N,Frame,Frame5000,ms,1.009,1.004,0.993,1.051,0
+iOS 10.0.13,5,F,Frame,Frame5000,ms,0.826,0.828,0.805,0.850,0
+
