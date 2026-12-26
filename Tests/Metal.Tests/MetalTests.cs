@@ -36,6 +36,7 @@ public unsafe class MetalTests
         Assert.NotEmpty(symbols);
         Assert.Empty(symbols.Where(p => ((NSString)p.GetValue(null)!).IsNull).Select(p => $"{p.DeclaringType!.Name}{p.Name}"));
         Assert.Equal("NSCocoaErrorDomain", Text(NS.CocoaErrorDomain));
+        Assert.NotEqual(NS.ProcessPerformanceProfileDefault, NS.ProcessPerformanceProfileSustained);
     }
 
     [Fact]

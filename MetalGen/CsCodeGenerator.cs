@@ -48,16 +48,6 @@ public static class CsCodeGenerator
         return files;
     }
 
-    /// <summary>
-    /// The framework of each namespace that has functions or symbols, as the ObjC class calls it.
-    /// </summary>
-    private static string Framework(string space) => space switch
-    {
-        "NS" => "Foundation",
-        "MTL" => "Metal",
-        _ => throw new GenerationException($"There is no framework for the symbols of {space}."),
-    };
-
     private static string Constants(IEnumerable<MetalConstant> constants)
     {
         var code = new StringBuilder(Header).Append("namespace Evergine.Bindings.Metal;\n");
@@ -67,7 +57,7 @@ public static class CsCodeGenerator
             foreach (var constant in group)
             {
                 code.Append($"    public static {constant.Type} {constant.Name} => ").Append(constant.Value == null
-                    ? $"ObjC.Constant<{constant.Type}>(ObjC.{Framework(group.Key)}, \"{group.Key}{constant.Name}\");\n"
+                    ? $"ObjC.Constant<{constant.Type}>(\"{group.Key}{constant.Name}\");\n"
                     : $"unchecked(({constant.Type})({constant.Value}));\n");
             }
 
@@ -82,6 +72,11 @@ public static class CsCodeGenerator
         var code = new StringBuilder(Header).Append("using System.Runtime.InteropServices;\n\nnamespace Evergine.Bindings.Metal;\n");
         foreach (var group in functions.GroupBy(f => f.Namespace))
         {
+            if (group.Key != "MTL")
+            {
+                throw new GenerationException($"The functions of {group.Key} are not in the Metal framework.");
+            }
+
             code.Append($"\npublic static unsafe partial class {group.Key}\n{{\n");
             foreach (var function in group)
             {
@@ -90,7 +85,7 @@ public static class CsCodeGenerator
 
             code.Append("    private static class Native\n    {\n");
             code.AppendJoin('\n', group.Select(f =>
-                $"        [DllImport(ObjC.{Framework(group.Key)}Library)]\n        public static extern {f.Result.Native} {group.Key}{f.Name}({string.Join(", ", f.Parameters.Select(p => $"{p.Type.Native} {p.Name}"))});\n"));
+                $"        [DllImport(ObjC.MetalLibrary)]\n        public static extern {f.Result.Native} {group.Key}{f.Name}({string.Join(", ", f.Parameters.Select(p => $"{p.Type.Native} {p.Name}"))});\n"));
             code.Append("    }\n}\n");
         }
 

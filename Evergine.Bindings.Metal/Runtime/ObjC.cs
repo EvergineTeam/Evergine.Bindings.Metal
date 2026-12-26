@@ -15,9 +15,6 @@ public static unsafe class ObjC
 {
     internal const string MetalLibrary = "/System/Library/Frameworks/Metal.framework/Metal";
 
-    internal static readonly nint Foundation;
-    internal static readonly nint Metal;
-
     private const string Library = "/usr/lib/libobjc.dylib";
 
     /// <summary>
@@ -32,6 +29,7 @@ public static unsafe class ObjC
     /// </summary>
     public static readonly nint MsgSendStret;
 
+    private static readonly nint metal;
     private static readonly nint respondsToSelector;
     private static readonly nint methodSignatureForSelector;
     private static readonly nint copy;
@@ -45,8 +43,8 @@ public static unsafe class ObjC
         MsgSend = NativeLibrary.GetExport(library, "objc_msgSend");
         MsgSendStret = NativeLibrary.TryGetExport(library, "objc_msgSend_stret", out var stret) ? stret : MsgSend;
 
-        Foundation = NativeLibrary.Load("/System/Library/Frameworks/Foundation.framework/Foundation");
-        Metal = NativeLibrary.Load(MetalLibrary);
+        NativeLibrary.Load("/System/Library/Frameworks/Foundation.framework/Foundation");
+        metal = NativeLibrary.Load(MetalLibrary);
         NativeLibrary.Load("/System/Library/Frameworks/QuartzCore.framework/QuartzCore");
 
         respondsToSelector = Selector("respondsToSelector:"u8);
@@ -91,10 +89,12 @@ public static unsafe class ObjC
         || ((delegate* unmanaged<nint, nint, nint, nint>)MsgSend)(self, methodSignatureForSelector, selector) != 0;
 
     /// <summary>
-    /// The value of a symbol of a framework, or zero when this version of the system does not have it.
+    /// The value of a symbol of Metal or of Foundation, or zero when this version of the system does
+    /// not have it. Metal has some of those of Foundation, and a search in it reaches the frameworks
+    /// that it depends on.
     /// </summary>
-    internal static T Constant<T>(nint library, string name)
-        where T : unmanaged => NativeLibrary.TryGetExport(library, name, out var address) ? *(T*)address : default;
+    internal static T Constant<T>(string name)
+        where T : unmanaged => NativeLibrary.TryGetExport(metal, name, out var address) ? *(T*)address : default;
 
     public static nint Retain(nint self) => objc_retain(self);
 
