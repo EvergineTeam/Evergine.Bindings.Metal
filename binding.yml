@@ -1,0 +1,52 @@
+# Binding manifest — see https://github.com/EvergineTeam/Evergine.Bindings
+# Schema: https://github.com/EvergineTeam/Evergine.Bindings/blob/main/binding.schema.json
+toolbox: 1.37.0
+
+package:
+  id: Evergine.Bindings.Metal
+  project: Evergine.Bindings.Metal/Evergine.Bindings.Metal.csproj
+  target-framework: net10.0
+  # The generator parses against the stub system headers in MetalGen/Headers/stubs, so it
+  # writes the same files in any system. It does not need a Mac.
+  runtime-identifier: linux-x64
+
+upstream:
+  kind: git-tree
+  language: cpp
+  project: https://github.com/apple/metal-cpp
+  version-from: git-tag
+
+  release:
+    # Apple tags metal-cpp and never cuts a GitHub Release, and its tags name two systems
+    # (release/metal-cpp_macOS27.0.1_iOS27.0.1), so neither `stable` nor `tags` can order
+    # them. Moving to a newer one is a change by hand: set `current`, bring the headers and
+    # generate again. The generator fails if it finds something that it does not know.
+    track: pinned
+    current: release/metal-cpp_macOS27.0.1_iOS27.0.1
+
+  sources:
+    - repo: apple/metal-cpp
+      remote-path: Foundation
+      path: MetalGen/Headers/metal-cpp/Foundation
+      format: c-header
+    - repo: apple/metal-cpp
+      remote-path: Metal
+      path: MetalGen/Headers/metal-cpp/Metal
+      format: c-header
+    - repo: apple/metal-cpp
+      remote-path: MetalFX
+      path: MetalGen/Headers/metal-cpp/MetalFX
+      format: c-header
+    - repo: apple/metal-cpp
+      remote-path: QuartzCore
+      path: MetalGen/Headers/metal-cpp/QuartzCore
+      format: c-header
+
+generator:
+  project: MetalGen/MetalGen.csproj
+  name: MetalGen
+  output:
+    - Evergine.Bindings.Metal/Generated
+
+# NOTE — this package has no native libraries. Metal is part of the system, and the binding
+# sends its messages to the Objective-C runtime.
