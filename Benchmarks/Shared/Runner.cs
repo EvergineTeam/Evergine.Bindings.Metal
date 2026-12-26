@@ -211,6 +211,7 @@ public static class Runner
         for (int warmup = 0; warmup < 3; warmup++)
         {
             Measure(scene, variants, 0, null);
+            write($"# warmup {warmup + 1}");
             Thread.Sleep(300);
         }
 
