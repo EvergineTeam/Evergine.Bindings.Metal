@@ -23,6 +23,11 @@ public static unsafe class Memory
         var device = MTL.CreateSystemDefaultDevice();
         var queue = device.NewCommandQueue();
         var layer = CAMetalLayer.Layer();
+        if (OperatingSystem.IsMacOS())
+        {
+            layer.DisplaySyncEnabled = false;
+        }
+
         var triangle = new LayerTriangle(layer.Handle, 64, 64);
         var numbers = new float[64];
         var kept = new List<MTLTextureDescriptor>();
