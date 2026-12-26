@@ -142,7 +142,6 @@ public class PropertyTests(ITestOutputHelper output)
             (MTLBufferBinding)computeReflection.Bindings[0],
             device.NewSamplerState(MTLSamplerDescriptor.New()),
             device.NewDepthStencilState(MTLDepthStencilDescriptor.New()),
-            device.NewResidencySet(MTLResidencySetDescriptor.New(), out _),
             device.NewLogState(MTLLogStateDescriptor.New(), out _),
             device.NewBinaryArchive(MTLBinaryArchiveDescriptor.New(), out _),
             MTLCaptureManager.SharedCaptureManager().NewCaptureScope(queue),

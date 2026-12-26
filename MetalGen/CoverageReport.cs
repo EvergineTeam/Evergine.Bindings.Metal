@@ -6,9 +6,10 @@ using System.Text.Json;
 namespace MetalGen;
 
 /// <summary>
-/// Something that an SDK declares, and which bindings have it.
+/// Something that an SDK declares, which bindings have it, and whether the tests of this one execute
+/// it. That is null in what cannot be executed, such as a struct.
 /// </summary>
-public sealed record CoverageElement(string Area, string Owner, string Name, bool Microsoft, bool Evergine)
+public sealed record CoverageElement(string Area, string Owner, string Name, bool Microsoft, bool Evergine, bool? Executed)
 {
     public bool IsMethod => this.Name[0] is '+' or '-';
 }
@@ -28,7 +29,9 @@ public static class CoverageReport
         report.Append($"What the SDKs 27.3 of Apple declare, compared with this binding and with .NET for iOS and macOS {Read(folder, "microsoft-macos").Version}.\n");
         report.Append("Written by `dotnet run --project MetalGen` from the inventories of this folder: do not edit it.\n\n");
         report.Append("- A method is a class and a selector. A property counts once to read it and once to write it.\n");
-        report.Append("- **Declared is not tested**: this says what can be called, not what has been run.\n");
+        report.Append("- **Declared is not tested**: the percentages of both bindings say what can be called.\n");
+        report.Append("- Checked: the signature of everything that this binding declares is the one of the SDK, which `SdkTests` compares.\n");
+        report.Append($"- Executed: the tests have called it in {Read(folder, "executed-macos").Where}, a virtual machine of GitHub Actions. What is for a later system or for another GPU cannot be executed there.\n");
         report.Append("- The internal members of .NET for iOS and macOS count too, since its public methods use them.\n");
         report.Append("- Metal 4 is the classes that start with `MTL4`. Its additions to other classes count as Metal.\n");
         report.Append("- Not counted: Foundation, what comes from `NSObject`, `NSCopying` and `NSCoding`, and the C functions that are inline in the headers, which only fill a struct.\n");
@@ -37,14 +40,14 @@ public static class CoverageReport
         {
             var elements = Elements(folder, platform);
             report.Append($"\n## {title}\n\n");
-            report.Append("| | Apple | Both | Only .NET for iOS and macOS | Only this binding | Neither | .NET for iOS and macOS | This binding |\n|---|---|---|---|---|---|---|---|\n");
+            report.Append("| | Apple | Both | Only .NET for iOS and macOS | Only this binding | Neither | .NET for iOS and macOS | This binding | Executed |\n|---|---|---|---|---|---|---|---|---|\n");
             foreach (var group in elements.Where(e => e.IsMethod).OrderBy(e => e.Area, StringComparer.Ordinal)
                 .Concat(elements.Where(e => e.IsMethod).Select(e => e with { Area = "**All the methods**" }))
                 .Concat(elements.Where(e => !e.IsMethod))
                 .GroupBy(e => e.Area))
             {
                 double total = group.Count();
-                report.Append(CultureInfo.InvariantCulture, $"| {group.Key} | {total:N0} | {group.Count(e => e.Microsoft && e.Evergine):N0} | {group.Count(e => e.Microsoft && !e.Evergine):N0} | {group.Count(e => !e.Microsoft && e.Evergine):N0} | {group.Count(e => !e.Microsoft && !e.Evergine):N0} | {group.Count(e => e.Microsoft) / total * 100:0.0} % | {group.Count(e => e.Evergine) / total * 100:0.0} % |\n");
+                report.Append(CultureInfo.InvariantCulture, $"| {group.Key} | {total:N0} | {group.Count(e => e.Microsoft && e.Evergine):N0} | {group.Count(e => e.Microsoft && !e.Evergine):N0} | {group.Count(e => !e.Microsoft && e.Evergine):N0} | {group.Count(e => !e.Microsoft && !e.Evergine):N0} | {group.Count(e => e.Microsoft) / total * 100:0.0} % | {group.Count(e => e.Evergine) / total * 100:0.0} % | {(group.All(e => e.Executed == null) ? "-" : $"{group.Count(e => e.Executed == true):N0}")} |\n");
             }
 
             report.Append("\n### Not in this binding\n\n");
@@ -74,6 +77,7 @@ public static class CoverageReport
         var sdk = Sdk.Read(Path.Combine(folder, $"sdk-{platform}.json"));
         var microsoft = Read(folder, $"microsoft-{platform}");
         var evergine = Read(folder, "evergine");
+        var executed = File.Exists(Path.Combine(folder, $"executed-{platform}.json")) ? Read(folder, $"executed-{platform}") : null;
         var elements = new List<CoverageElement>();
         foreach (var (name, type) in sdk.Classes.Where(c => !c.Key.StartsWith("NS", StringComparison.Ordinal)))
         {
@@ -84,18 +88,19 @@ public static class CoverageReport
                 name,
                 m,
                 family.Any(f => microsoft.Classes.TryGetValue(f, out var known) && (known.Contains(m) || known.Contains('?' + m[1..]))),
-                family.Any(f => evergine.Classes.TryGetValue(f, out var known) && known.Contains(m)))));
+                family.Any(f => evergine.Classes.TryGetValue(f, out var known) && known.Contains(m)),
+                executed == null ? null : family.Any(f => executed.Classes.TryGetValue(f, out var known) && known.Contains(m)))));
         }
 
-        foreach (var (area, names, theirs, ours) in new (string, IEnumerable<string>, IEnumerable<string>, IEnumerable<string>)[]
+        foreach (var (area, names, theirs, ours, run) in new (string, IEnumerable<string>, IEnumerable<string>, IEnumerable<string>, string[]?)[]
         {
-            ("C functions", sdk.Functions.Keys.Where(f => !f.Contains("Make")), microsoft.Functions, evergine.Functions),
-            ("Constants", sdk.Constants.Keys, microsoft.Constants, evergine.Constants),
-            ("Structs", sdk.Structs.Keys, microsoft.Structs.Keys, evergine.Structs.Keys),
+            ("C functions", sdk.Functions.Keys.Where(f => !f.Contains("Make")), microsoft.Functions, evergine.Functions, executed?.Functions),
+            ("Constants", sdk.Constants.Keys, microsoft.Constants, evergine.Constants, executed?.Constants),
+            ("Structs", sdk.Structs.Keys, microsoft.Structs.Keys, evergine.Structs.Keys, null),
         })
         {
             elements.AddRange(names.Where(n => !n.StartsWith("NS", StringComparison.Ordinal))
-                .Select(n => new CoverageElement(area, area, n, theirs.Contains(n, StringComparer.OrdinalIgnoreCase), ours.Contains(n))));
+                .Select(n => new CoverageElement(area, area, n, theirs.Contains(n, StringComparer.OrdinalIgnoreCase), ours.Contains(n), run?.Contains(n))));
         }
 
         var values = microsoft.Enums.ToDictionary(e => e.Key, e => e.Value.Values.ToHashSet(), StringComparer.OrdinalIgnoreCase);
@@ -104,7 +109,8 @@ public static class CoverageReport
             e.Key,
             v.Key,
             v.Value != null && values.TryGetValue(e.Key, out var known) && known.Contains(v.Value.Value),
-            evergine.Enums.TryGetValue(e.Key, out var members) && members.ContainsKey(v.Key)))));
+            evergine.Enums.TryGetValue(e.Key, out var members) && members.ContainsKey(v.Key),
+            null))));
         return elements.ToArray();
     }
 
@@ -113,6 +119,7 @@ public static class CoverageReport
 
     private sealed record Binding(
         string? Version,
+        string? Where,
         Dictionary<string, HashSet<string>> Classes,
         string[] Functions,
         string[] Constants,
