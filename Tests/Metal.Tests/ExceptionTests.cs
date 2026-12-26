@@ -27,12 +27,6 @@ public class ExceptionTests
     /// </summary>
     private static void Main(string[] args)
     {
-        if (args[0] == "sweep")
-        {
-            PropertyTests.Sweep(args[1..]);
-            return;
-        }
-
         ObjC.ReportExceptions();
         var encoder = (MTLRenderCommandEncoder)(NSObject)MTLRenderPassDescriptor.New();
         if (args[0] == "setter")

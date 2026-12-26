@@ -21,44 +21,24 @@ public class PropertyTests(ITestOutputHelper output)
         """;
 
     /// <summary>
+    /// They end the process when somebody asks one that was created empty.
+    /// </summary>
+    private static readonly Type[] Unusable = [typeof(MTLArgument), typeof(MTLSharedEventHandle), typeof(MTLSharedTextureHandle)];
+
+    /// <summary>
     /// Reads every property of every object that can be created here, and of the ones that they lead
-    /// to, and writes back what can be written, which is not a null object: Metal rejects some. A wrong selector or signature ends the process. The
-    /// properties that this version of the system does not have are left out, and so are the ones that
-    /// the driver declares and then rejects, as the virtual machines of the CI do.
+    /// to, and writes back what can be written, which is not a null object: Metal rejects some. A wrong
+    /// selector or signature ends the process. The properties that this version of the system does not
+    /// have are left out, and so are the ones that the driver declares and then rejects, as the virtual
+    /// machines of the CI do.
     /// </summary>
     [Fact]
-    public void Experiment()
-    {
-        var excluded = new List<string>();
-        for (var i = 0; i < 40; i++)
-        {
-            using var process = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(Environment.ProcessPath!, ["exec", typeof(PropertyTests).Assembly.Location, "sweep", .. excluded]) { RedirectStandardError = true, RedirectStandardOutput = true })!;
-            var error = process.StandardError.ReadToEndAsync();
-            var text = process.StandardOutput.ReadToEndAsync();
-            if (!process.WaitForExit(10000))
-            {
-                output.WriteLine("HANG");
-                process.Kill(true);
-            }
-
-            process.WaitForExit();
-            var lines = text.Result.Split('\n', StringSplitOptions.RemoveEmptyEntries);
-            if (process.ExitCode == 0)
-            {
-                output.WriteLine($"DONE {i}: {lines[^1]}");
-                return;
-            }
-
-            excluded.Add(lines.Last(l => l.StartsWith("> "))[2..]);
-            output.WriteLine($"CRASH {excluded[^1]}: {error.Result.Split('\n').FirstOrDefault(l => l.Contains("assertion") || l.Contains("reason:")) ?? error.Result[..Math.Min(300, error.Result.Length)]}");
-        }
-    }
-
-    internal static void Sweep(string[] excluded)
+    public void EveryPropertyCanBeReadAndWritten()
     {
         ObjC.ReportExceptions();
         using var pool = AutoreleasePool.Push();
         var pending = new Queue<object>(Create().Concat(typeof(MTLDevice).Assembly.GetExportedTypes()
+            .Where(t => !t.Name.StartsWith("NS", StringComparison.Ordinal) && !Unusable.Contains(t))
             .Select(t => t.GetMethod("New", BindingFlags.Public | BindingFlags.Static, []))
             .Where(m => m != null)
             .Select(m => m!.Invoke(null, null)!)));
@@ -79,7 +59,7 @@ public class PropertyTests(ITestOutputHelper output)
             {
                 if (property.GetIndexParameters() is [var index])
                 {
-                    if (type.Name.EndsWith("Array", StringComparison.Ordinal) && index.ParameterType == typeof(nuint) && type != typeof(NSArray))
+                    if (type.Name.EndsWith("Array", StringComparison.Ordinal) && index.ParameterType == typeof(nuint))
                     {
                         pending.Enqueue(property.GetValue(item, [(nuint)0])!);
                     }
@@ -87,16 +67,9 @@ public class PropertyTests(ITestOutputHelper output)
                     continue;
                 }
 
-                if (excluded.Contains($"{type.Name}.{property.Name}"))
-                {
-                    continue;
-                }
-
-                Console.WriteLine($"> {type.Name}.{property.Name}");
-                Console.Out.Flush();
                 var name = char.ToLowerInvariant(property.Name[0]) + property.Name[1..];
                 var selector = new[] { name, property.Name, "is" + property.Name }.Select(n => ObjC.Selector(Encoding.UTF8.GetBytes(n + '\0'))).FirstOrDefault(s => ObjC.RespondsTo(handle, s));
-                if (selector == 0 || excluded.Contains($"{type.Name}.{property.Name}") || Throws(handle, selector) != 0)
+                if (selector == 0 || Throws(handle, selector) != 0)
                 {
                     (selector == 0 ? missing : failed).Add($"{type.Name}.{property.Name}");
                     continue;
@@ -110,13 +83,12 @@ public class PropertyTests(ITestOutputHelper output)
                     value = (NSString)"text";
                 }
 
-                if (property.CanWrite && !excluded.Contains($"{type.Name}.{property.Name}=") && !property.PropertyType.IsPointer && !(isObject && (nint)property.PropertyType.GetProperty("Handle")!.GetValue(value)! == 0))
+                if (property.CanWrite && !property.PropertyType.IsPointer && !(isObject && (nint)property.PropertyType.GetProperty("Handle")!.GetValue(value)! == 0))
                 {
-                    Console.WriteLine($"> {type.Name}.{property.Name}=");
                     property.SetValue(item, value);
-                    if (!isObject && !value.Equals(property.GetValue(item)))
+                    if (!isObject)
                     {
-                        failed.Add($"DIFFERENT {type.Name}.{property.Name} {value} {property.GetValue(item)}");
+                        Assert.Equal(value, property.GetValue(item));
                     }
                 }
 
@@ -127,7 +99,7 @@ public class PropertyTests(ITestOutputHelper output)
             }
         }
 
-        Console.WriteLine($"{visited.Count} types, {count} properties. Not in this system: {string.Join(' ', missing)}. Not in this device: {string.Join(' ', failed)}");
+        output.WriteLine($"{visited.Count} types, {count} properties. Not in this system: {string.Join(' ', missing)}. Not in this device: {string.Join(' ', failed)}");
         Assert.NotEmpty(visited);
     }
 
@@ -166,6 +138,8 @@ public class PropertyTests(ITestOutputHelper output)
             device.NewFence(),
             device.NewEvent(),
             device.NewSharedEvent(),
+            (MTLTextureBinding)renderReflection.FragmentBindings[0],
+            (MTLBufferBinding)computeReflection.Bindings[0],
             device.NewSamplerState(MTLSamplerDescriptor.New()),
             device.NewDepthStencilState(MTLDepthStencilDescriptor.New()),
             device.NewResidencySet(MTLResidencySetDescriptor.New(), out _),
