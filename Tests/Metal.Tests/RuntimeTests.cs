@@ -1,4 +1,6 @@
+using System.Numerics;
 using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
 using Evergine.Bindings.Metal;
 using Xunit;
 
@@ -28,6 +30,30 @@ public unsafe class RuntimeTests
     {
         Assert.True(((NSString)(string)null!).IsNull);
         Assert.Equal(string.Empty, default(NSString).ToString());
+    }
+
+    /// <summary>
+    /// A matrix keeps the translation in its last row in .NET, and in its last column in Metal: the
+    /// numbers are in the same place in memory.
+    /// </summary>
+    [Fact]
+    public void MatricesGoAndComeBack()
+    {
+        NativeLibrary.Load(Path.Combine(AppContext.BaseDirectory, "libEcho.dylib"));
+        var echo = ((delegate* unmanaged<nint, nint, nint>)ObjC.MsgSend)(ObjC.Class("Echo"u8), ObjC.Selector("new"u8));
+        var scaler = new MTLFXTemporalDenoisedScaler(echo);
+        var matrix = new Matrix4x4(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16);
+
+        scaler.WorldToViewMatrix = matrix;
+
+        Assert.Equal(matrix, scaler.WorldToViewMatrix);
+        var element = (delegate* unmanaged<nint, nint, nuint, nuint, float>)ObjC.MsgSend;
+        for (nuint i = 0; i < 16; i++)
+        {
+            Assert.Equal(i + 1f, element(echo, ObjC.Selector("column:row:"u8), i / 4, i % 4));
+        }
+
+        scaler.Release();
     }
 
     [Fact]

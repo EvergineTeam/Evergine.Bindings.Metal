@@ -8,7 +8,7 @@ on:
       - '.github/workflows/test.yml'
       - 'MetalGen/**'
       - 'Evergine.Bindings.Metal/**'
-      - 'Coverage/**'
+      - 'Coverage/*.json'
       - 'Tests/**'
   pull_request:
     branches: [ "main" ]

@@ -1167,7 +1167,7 @@ public enum MTLSamplerMipFilter : ulong
     Linear = 2,
 }
 
-public enum MTLSamplerReductionMode : long
+public enum MTLSamplerReductionMode : ulong
 {
     WeightedAverage = 0,
     Minimum = 1,

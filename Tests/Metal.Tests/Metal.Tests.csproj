@@ -17,4 +17,8 @@
 		<ProjectReference Include="..\..\Evergine.Bindings.Metal\Evergine.Bindings.Metal.csproj" />
 	</ItemGroup>
 
+	<Target Name="BuildEcho" AfterTargets="Build" Condition="$([MSBuild]::IsOSPlatform('OSX'))" Inputs="Echo.m" Outputs="$(OutDir)libEcho.dylib">
+		<Exec Command="xcrun clang -dynamiclib -fobjc-arc -arch arm64 -arch x86_64 -framework Foundation Echo.m -o &quot;$(OutDir)libEcho.dylib&quot;" />
+	</Target>
+
 </Project>

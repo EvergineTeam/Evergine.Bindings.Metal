@@ -41,7 +41,11 @@ public readonly unsafe partial struct MTLFXFrameInterpolatorDescriptor(nint hand
         set => ((delegate* unmanaged<nint, nint, MTLPixelFormat, void>)ObjC.MsgSend)(Handle, Sel.setDepthTextureFormat_, value);
     }
 
-    public nuint DistortionTextureEnabled => ((delegate* unmanaged<nint, nint, nuint>)ObjC.MsgSend)(Handle, Sel.isDistortionTextureEnabled);
+    public bool DistortionTextureEnabled
+    {
+        get => ((delegate* unmanaged<nint, nint, byte>)ObjC.MsgSend)(Handle, Sel.isDistortionTextureEnabled) != 0;
+        set => ((delegate* unmanaged<nint, nint, byte, void>)ObjC.MsgSend)(Handle, Sel.setDistortionTextureEnabled_, (byte)(value ? 1 : 0));
+    }
 
     public nuint InputHeight
     {
@@ -100,8 +104,6 @@ public readonly unsafe partial struct MTLFXFrameInterpolatorDescriptor(nint hand
         get => new(((delegate* unmanaged<nint, nint, nint>)ObjC.MsgSend)(Handle, Sel.scaler));
         set => ((delegate* unmanaged<nint, nint, nint, void>)ObjC.MsgSend)(Handle, Sel.setScaler_, value.Handle);
     }
-
-    public void SetDistortionTextureEnabled(bool enabled) => ((delegate* unmanaged<nint, nint, byte, void>)ObjC.MsgSend)(Handle, Sel.setDistortionTextureEnabled_, (byte)(enabled ? 1 : 0));
 
     public void SetUITextureFormat(MTLPixelFormat uiTextureFormat) => ((delegate* unmanaged<nint, nint, MTLPixelFormat, void>)ObjC.MsgSend)(Handle, Sel.setUITextureFormat_, uiTextureFormat);
 

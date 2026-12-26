@@ -86,15 +86,26 @@ public sealed unsafe partial class MetalHeaders
             }
         }
 
-        foreach (var addition in Additions.Methods)
+        foreach (var (owner, selector) in Corrections.Removed)
         {
-            var i = this.classes.FindIndex(c => c.Name == addition.Owner);
-            if (i < 0 || this.classes[i].Methods.Any(m => m.Selector == addition.Selector))
+            var i = this.classes.FindIndex(c => c.Name == owner && c.Methods.Any(m => m.Selector == selector));
+            if (i < 0)
             {
-                throw new GenerationException($"The addition {addition.Owner}.{addition.Name} does not make sense any more.");
+                throw new GenerationException($"metal-cpp no longer has {owner}.{selector}: delete it from Corrections.");
             }
 
-            this.classes[i] = this.classes[i] with { Methods = [.. this.classes[i].Methods, addition] };
+            this.classes[i] = this.classes[i] with { Methods = this.classes[i].Methods.Where(m => m.Selector != selector).ToArray() };
+        }
+
+        foreach (var method in Corrections.Added)
+        {
+            var i = this.classes.FindIndex(c => c.Name == method.Owner && c.Methods.All(m => m.Selector != method.Selector));
+            if (i < 0)
+            {
+                throw new GenerationException($"metal-cpp already has {method.Owner}.{method.Selector}: delete it from Corrections.");
+            }
+
+            this.classes[i] = this.classes[i] with { Methods = [.. this.classes[i].Methods, method] };
         }
     }
 
@@ -146,7 +157,7 @@ public sealed unsafe partial class MetalHeaders
                 var type = declaration.EnumDecl_IntegerType;
                 var isFlags = declaration.IsAnonymous;
                 var name = isFlags ? Name(Desugar(type).Declaration) : Name(declaration);
-                var underlying = this.Value(type) switch { "nuint" => "ulong", "nint" => "long", var other => other };
+                var underlying = Corrections.Underlying.GetValueOrDefault(name) ?? this.Value(type) switch { "nuint" => "ulong", "nint" => "long", var other => other };
                 this.enums.Add(new MetalEnum(space, name, underlying, isFlags, Children(declaration)
                     .Where(c => c.Kind == CXCursorKind.CXCursor_EnumConstantDecl)
                     .Select(c => (c.Spelling.ToString(), (long)c.EnumConstantDeclValue))

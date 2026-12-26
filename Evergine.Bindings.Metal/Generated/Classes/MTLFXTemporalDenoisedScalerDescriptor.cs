@@ -65,24 +65,6 @@ public readonly unsafe partial struct MTLFXTemporalDenoisedScalerDescriptor(nint
         set => ((delegate* unmanaged<nint, nint, MTLPixelFormat, void>)ObjC.MsgSend)(Handle, Sel.setDiffuseAlbedoTextureFormat_, value);
     }
 
-    public float InputContentMaxScale
-    {
-        get => ((delegate* unmanaged<nint, nint, float>)ObjC.MsgSend)(Handle, Sel.inputContentMaxScale);
-        set => ((delegate* unmanaged<nint, nint, float, void>)ObjC.MsgSend)(Handle, Sel.setInputContentMaxScale_, value);
-    }
-
-    public float InputContentMinScale
-    {
-        get => ((delegate* unmanaged<nint, nint, float>)ObjC.MsgSend)(Handle, Sel.inputContentMinScale);
-        set => ((delegate* unmanaged<nint, nint, float, void>)ObjC.MsgSend)(Handle, Sel.setInputContentMinScale_, value);
-    }
-
-    public bool InputContentPropertiesEnabled
-    {
-        get => ((delegate* unmanaged<nint, nint, byte>)ObjC.MsgSend)(Handle, Sel.isInputContentPropertiesEnabled) != 0;
-        set => ((delegate* unmanaged<nint, nint, byte, void>)ObjC.MsgSend)(Handle, Sel.setInputContentPropertiesEnabled_, (byte)(value ? 1 : 0));
-    }
-
     public nuint InputHeight
     {
         get => ((delegate* unmanaged<nint, nint, nuint>)ObjC.MsgSend)(Handle, Sel.inputHeight);
@@ -206,13 +188,10 @@ public readonly unsafe partial struct MTLFXTemporalDenoisedScalerDescriptor(nint
         public static readonly nint depthTextureFormat = ObjC.Selector("depthTextureFormat"u8);
         public static readonly nint diffuseAlbedoTextureFormat = ObjC.Selector("diffuseAlbedoTextureFormat"u8);
         public static readonly nint init = ObjC.Selector("init"u8);
-        public static readonly nint inputContentMaxScale = ObjC.Selector("inputContentMaxScale"u8);
-        public static readonly nint inputContentMinScale = ObjC.Selector("inputContentMinScale"u8);
         public static readonly nint inputHeight = ObjC.Selector("inputHeight"u8);
         public static readonly nint inputWidth = ObjC.Selector("inputWidth"u8);
         public static readonly nint isAutoExposureEnabled = ObjC.Selector("isAutoExposureEnabled"u8);
         public static readonly nint isDenoiseStrengthMaskTextureEnabled = ObjC.Selector("isDenoiseStrengthMaskTextureEnabled"u8);
-        public static readonly nint isInputContentPropertiesEnabled = ObjC.Selector("isInputContentPropertiesEnabled"u8);
         public static readonly nint isReactiveMaskTextureEnabled = ObjC.Selector("isReactiveMaskTextureEnabled"u8);
         public static readonly nint isSpecularHitDistanceTextureEnabled = ObjC.Selector("isSpecularHitDistanceTextureEnabled"u8);
         public static readonly nint isTransparencyOverlayTextureEnabled = ObjC.Selector("isTransparencyOverlayTextureEnabled"u8);
@@ -232,9 +211,6 @@ public readonly unsafe partial struct MTLFXTemporalDenoisedScalerDescriptor(nint
         public static readonly nint setDenoiseStrengthMaskTextureFormat_ = ObjC.Selector("setDenoiseStrengthMaskTextureFormat:"u8);
         public static readonly nint setDepthTextureFormat_ = ObjC.Selector("setDepthTextureFormat:"u8);
         public static readonly nint setDiffuseAlbedoTextureFormat_ = ObjC.Selector("setDiffuseAlbedoTextureFormat:"u8);
-        public static readonly nint setInputContentMaxScale_ = ObjC.Selector("setInputContentMaxScale:"u8);
-        public static readonly nint setInputContentMinScale_ = ObjC.Selector("setInputContentMinScale:"u8);
-        public static readonly nint setInputContentPropertiesEnabled_ = ObjC.Selector("setInputContentPropertiesEnabled:"u8);
         public static readonly nint setInputHeight_ = ObjC.Selector("setInputHeight:"u8);
         public static readonly nint setInputWidth_ = ObjC.Selector("setInputWidth:"u8);
         public static readonly nint setMotionTextureFormat_ = ObjC.Selector("setMotionTextureFormat:"u8);
