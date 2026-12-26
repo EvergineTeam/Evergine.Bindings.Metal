@@ -3,8 +3,8 @@
     Runs the iOS benchmark, or the examples, on a real device of BrowserStack App Automate and saves the results.
 
 .DESCRIPTION
-    Needs BROWSERSTACK_USERNAME and BROWSERSTACK_ACCESS_KEY in the environment. The .ipa is the artifact of the
-    Benchmark workflow: it is not signed, because BrowserStack signs it again.
+    Needs BROWSERSTACK_USERNAME and BROWSERSTACK_ACCESS_KEY in the environment. The .ipa is an artifact of the
+    Benchmark or Examples workflow: it is not signed, because BrowserStack signs it again.
 
 .EXAMPLE
     ./run-ios-device.ps1 -App MetalBench-net10.0.ipa -Device "iPhone 15" -OsVersion 17 -Output results/iphone15.csv
