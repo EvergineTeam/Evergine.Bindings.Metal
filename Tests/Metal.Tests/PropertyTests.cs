@@ -9,7 +9,7 @@ namespace Metal.Tests;
 /// <summary>
 /// These tests need a Mac with Metal.
 /// </summary>
-public class PropertyTests(ITestOutputHelper output)
+public unsafe class PropertyTests(ITestOutputHelper output)
 {
     private const string Shader = """
         #include <metal_stdlib>
@@ -58,7 +58,14 @@ public class PropertyTests(ITestOutputHelper output)
                 }
 
                 var name = char.ToLowerInvariant(property.Name[0]) + property.Name[1..];
-                if (!new[] { name, property.Name, "is" + property.Name }.Any(n => ObjC.RespondsTo(handle, ObjC.Selector(Encoding.UTF8.GetBytes(n + '\0')))))
+                var names = new[] { name, property.Name, "is" + property.Name }.Select(n => ObjC.Selector(Encoding.UTF8.GetBytes(n + '\0'))).ToArray();
+                var strict = names.Any(n => Responds(handle, n));
+                if (!strict && names.Any(n => ObjC.RespondsTo(handle, n)))
+                {
+                    output.WriteLine($"ONLY SIGNATURE {type.Name}.{property.Name}");
+                }
+
+                if (!strict)
                 {
                     skipped.Add($"{type.Name}.{property.Name}");
                     continue;
@@ -87,6 +94,9 @@ public class PropertyTests(ITestOutputHelper output)
         output.WriteLine($"{visited.Count} types, {count} properties, {skipped.Count} skipped: {string.Join(' ', skipped)}");
         Assert.NotEmpty(visited);
     }
+
+    private static bool Responds(nint self, nint selector) =>
+        ((delegate* unmanaged<nint, nint, nint, byte>)ObjC.MsgSend)(self, ObjC.Selector("respondsToSelector:"u8), selector) != 0;
 
     private static object[] Create()
     {
