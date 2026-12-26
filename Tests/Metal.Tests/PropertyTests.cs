@@ -22,7 +22,7 @@ public class PropertyTests(ITestOutputHelper output)
 
     /// <summary>
     /// Reads every property of every object that can be created here, and of the ones that they lead
-    /// to, and writes back what can be written. A wrong selector or signature ends the process. The
+    /// to, and writes back what can be written, which is not a null object: Metal rejects some. A wrong selector or signature ends the process. The
     /// properties that this version of the system does not have are left out, and so are the ones that
     /// the driver declares and then rejects, as the virtual machines of the CI do.
     /// </summary>
@@ -71,7 +71,12 @@ public class PropertyTests(ITestOutputHelper output)
                 count++;
                 var value = property.GetValue(item)!;
                 var isObject = property.PropertyType.GetProperty("Handle") != null;
-                if (property.CanWrite && !property.PropertyType.IsPointer)
+                if (value is NSString { IsNull: true })
+                {
+                    value = (NSString)"text";
+                }
+
+                if (property.CanWrite && !property.PropertyType.IsPointer && !(isObject && (nint)property.PropertyType.GetProperty("Handle")!.GetValue(value)! == 0))
                 {
                     property.SetValue(item, value);
                     if (!isObject)
