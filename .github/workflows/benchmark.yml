@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       registrar:
-        description: "Registrar of the applications. 'default' leaves the choice to the SDK"
+        description: "Registrar of the applications. 'default' leaves the choice to the SDK, and needs Xcode 27"
         type: choice
         options: [dynamic, default]
         default: dynamic
@@ -72,8 +72,10 @@ jobs:
 
   apps:
     name: Apps (${{ matrix.dotnet }})
-    runs-on: macos-latest
+    runs-on: ${{ inputs.registrar == 'default' && 'xcode-27' || 'macos-latest' }}
     timeout-minutes: 45
+    env:
+      DEVELOPER_DIR: ${{ inputs.registrar == 'default' && '/Applications/Xcode_27.3.app/Contents/Developer' || '/Applications/Xcode.app/Contents/Developer' }}
     strategy:
       fail-fast: false
       matrix:
