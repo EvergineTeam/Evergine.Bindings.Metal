@@ -1,0 +1,120 @@
+# Measures what a Metal call costs from .NET. The console job proves that Metal works from plain .NET, without an
+# application bundle; the apps job adds the Microsoft binding, which needs one, and packs the iOS application.
+name: Benchmark
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - Benchmarks/**
+      - MetalGen/Headers/metal-cpp/**
+      - .github/workflows/benchmark.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: benchmark-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  console:
+    name: Console
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: |
+            10.0.x
+            11.0.x
+      - name: Log toolchain
+        run: |
+          sw_vers
+          sysctl -n machdep.cpu.brand_string
+          xcodebuild -version
+          dotnet --list-sdks
+      - name: Build the native reference
+        run: bash Benchmarks/Native/build.sh
+      - name: Build
+        working-directory: Benchmarks/Console
+        run: |
+          set -euo pipefail
+          dotnet build -c Release
+          for f in net10.0 net11.0; do
+            dotnet publish -c Release -f $f -r osx-arm64 -p:PublishAot=true -o "$RUNNER_TEMP/aot-$f"
+          done
+      - name: Run
+        working-directory: Benchmarks/Console
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/results"
+          for f in net10.0 net11.0; do
+            dotnet "bin/Release/$f/MetalBench.Console.dll" "console $f" 5 | tee "$RUNNER_TEMP/results/console-$f.csv"
+            "$RUNNER_TEMP/aot-$f/MetalBench.Console" "console $f NativeAOT" 5 | tee "$RUNNER_TEMP/results/console-$f-aot.csv"
+          done
+      - uses: actions/upload-artifact@v6
+        with:
+          name: results-console
+          path: ${{ runner.temp }}/results
+
+  apps:
+    name: Apps (${{ matrix.dotnet }})
+    runs-on: macos-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - dotnet: net10.0
+            sdk: 10.0.201
+            workloads: --version 10.0.402
+          - dotnet: net11.0
+            sdk: 11.0.101
+            workloads: ''
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: ${{ matrix.sdk }}
+      - name: Pin the SDK
+        run: |
+          echo '{"sdk":{"version":"${{ matrix.sdk }}","rollForward":"latestPatch"}}' > global.json
+          dotnet --version
+      - name: Install the workloads
+        run: dotnet workload install macos ios ${{ matrix.workloads }}
+      - name: Build the native reference
+        run: bash Benchmarks/Native/build.sh
+      # The workloads are newer than the Xcode of the image, so its version is not checked and the registrar is dynamic.
+      - name: Build the macOS application
+        run: dotnet build Benchmarks/Mac/Mac.csproj -c Release -p:DotNet=${{ matrix.dotnet }} -p:ValidateXcodeVersion=false -p:Registrar=dynamic
+      - name: Run the macOS application
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/results"
+          app=$(find Benchmarks/Mac/bin/Release -name "*.app" -type d | head -1)
+          "$app/Contents/MacOS/MetalBench.Mac" "mac app ${{ matrix.dotnet }}" 5 | tee "$RUNNER_TEMP/results/mac-${{ matrix.dotnet }}.csv"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: results-mac-${{ matrix.dotnet }}
+          path: ${{ runner.temp }}/results
+      - name: Build the iOS application
+        if: always()
+        run: dotnet build Benchmarks/iOS/iOS.csproj -c Release -p:DotNet=${{ matrix.dotnet }} -p:ValidateXcodeVersion=false -p:EnableCodeSigning=false -p:Registrar=dynamic
+      - name: Pack the iOS application
+        if: always()
+        run: |
+          set -euo pipefail
+          app=$(find Benchmarks/iOS/bin/Release -name "*.app" -type d | head -1)
+          mkdir -p package/Payload
+          cp -R "$app" package/Payload/
+          (cd package && zip -qry "MetalBench-${{ matrix.dotnet }}.ipa" Payload)
+          ls -la package
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: ios-${{ matrix.dotnet }}
+          path: package/*.ipa
+          if-no-files-found: error

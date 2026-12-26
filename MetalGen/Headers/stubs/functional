@@ -1,0 +1,2 @@
+#pragma once
+namespace std { template<class T> class function; template<class R, class... A> class function<R(A...)> { public: function(); function(const function&); R operator()(A...) const; }; template<class T> T&& move(T&); }

@@ -1,0 +1,3 @@
+#pragma once
+#include <cstdint>
+typedef __SIZE_TYPE__ size_t; typedef __PTRDIFF_TYPE__ ptrdiff_t; namespace std { using ::size_t; using ::ptrdiff_t; typedef decltype(nullptr) nullptr_t; template<class T> struct hash; }
