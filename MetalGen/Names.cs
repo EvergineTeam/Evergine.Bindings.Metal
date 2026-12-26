@@ -1,23 +1,38 @@
 using System.Text.RegularExpressions;
-using CppAst;
 
 namespace MetalGen;
 
 /// <summary>
-/// Translates metal-cpp names and types to C#.
+/// Turns the names of metal-cpp into C#.
 /// </summary>
 public static partial class Names
 {
-    /// <summary>
-    /// Apple's name of a type: metal-cpp turned its prefix into a namespace.
-    /// </summary>
-    public static string Type(ICppContainer parent, string name) => ((CppNamespace)parent).Name + name;
+    private static readonly HashSet<string> Keywords = ["base", "default", "event", "fixed", "in", "lock", "object", "out", "params", "ref", "string"];
 
     /// <summary>
-    /// The name of an enum. The ones declared with _MTL_OPTIONS are anonymous, and take their name
-    /// from the typedef that is their underlying type.
+    /// The name of a member, with the capital letter that is usual in C#.
     /// </summary>
-    public static string Enum(CppEnum type) => type.IsAnonymous ? ((CppTypedef)type.IntegerType).Name : type.Name;
+    public static string Pascal(string name) => char.ToUpperInvariant(name[0]) + name[1..];
+
+    /// <summary>
+    /// The name of a property: Apple reads headless with isHeadless.
+    /// </summary>
+    public static string Property(string getter) => getter.StartsWith("is", StringComparison.Ordinal) && char.IsUpper(getter[2]) ? getter[2..] : Pascal(getter);
+
+    /// <summary>
+    /// The name of a parameter. NS::String and the like call theirs pName.
+    /// </summary>
+    public static string Parameter(string name, int index) => name switch
+    {
+        "" => $"argument{index}",
+        ['p', >= 'A' and <= 'Z', ..] => Escape(char.ToLowerInvariant(name[1]) + name[2..]),
+        _ => Escape(name),
+    };
+
+    /// <summary>
+    /// The field that holds a selector.
+    /// </summary>
+    public static string Selector(string selector) => Escape(selector.Replace(':', '_'));
 
     /// <summary>
     /// Drops from the members of an enum the words they all share with its name, taking plurals as
@@ -42,37 +57,7 @@ public static partial class Names
         return members.ToArray();
     }
 
-    /// <summary>
-    /// The C# type for a value: a field, or the underlying type of an enum. NSUInteger is
-    /// `unsigned long` on every Apple platform, hence nuint.
-    /// </summary>
-    public static string Value(CppType type) => type switch
-    {
-        CppTypedef { Name: "UInteger" or "Integer" } t => Value(t.ElementType),
-        CppTypedef { Parent: CppNamespace parent } t when parent.Enums.Any(e => e.IsAnonymous && ReferenceEquals(e.IntegerType, t)) => Type(parent, t.Name),
-        CppTypedef t => Value(t.ElementType),
-        CppQualifiedType t => Value(t.ElementType),
-        CppPointerType => "nint",
-        CppEnum t => Type(t.Parent, Enum(t)),
-        CppClass { ClassKind: CppClassKind.Struct } t => Type(t.Parent, t.Name),
-        CppPrimitiveType t => t.Kind switch
-        {
-            CppPrimitiveKind.Bool => "byte",
-            CppPrimitiveKind.UnsignedChar => "byte",
-            CppPrimitiveKind.Short => "short",
-            CppPrimitiveKind.UnsignedShort => "ushort",
-            CppPrimitiveKind.Int => "int",
-            CppPrimitiveKind.UnsignedInt => "uint",
-            CppPrimitiveKind.Long => "nint",
-            CppPrimitiveKind.UnsignedLong => "nuint",
-            CppPrimitiveKind.LongLong => "long",
-            CppPrimitiveKind.UnsignedLongLong => "ulong",
-            CppPrimitiveKind.Float => "float",
-            CppPrimitiveKind.Double => "double",
-            _ => throw new GenerationException($"Unknown primitive type {t}."),
-        },
-        _ => throw new GenerationException($"Cannot translate the type {type} ({type.TypeKind})."),
-    };
+    private static string Escape(string name) => Keywords.Contains(name) ? "@" + name : name;
 
     [GeneratedRegex("[A-Z]+(?![a-z])|[A-Z][a-z]+|[0-9]+|[a-z]+")]
     private static partial Regex Word();

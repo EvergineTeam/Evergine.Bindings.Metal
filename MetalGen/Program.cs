@@ -26,7 +26,7 @@ internal static class Program
         IReadOnlyDictionary<string, string> files;
         try
         {
-            files = CsCodeGenerator.Generate(Path.Combine(AppContext.BaseDirectory, "Headers"));
+            files = CsCodeGenerator.Generate(new MetalHeaders(Path.Combine(AppContext.BaseDirectory, "Headers")));
         }
         catch (GenerationException e)
         {
@@ -35,9 +35,10 @@ internal static class Program
         }
 
         var output = Path.Combine(root.FullName, BindingProject, "Generated");
-        if (Directory.Exists(output))
+        Directory.CreateDirectory(output);
+        foreach (var file in Directory.GetFiles(output, "*", SearchOption.AllDirectories))
         {
-            Directory.Delete(output, true);
+            File.Delete(file);
         }
 
         foreach (var (name, content) in files)

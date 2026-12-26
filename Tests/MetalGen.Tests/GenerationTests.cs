@@ -1,6 +1,5 @@
 using System.Reflection;
 using System.Runtime.CompilerServices;
-using CppAst;
 using Evergine.Bindings.Metal;
 using Xunit;
 
@@ -26,7 +25,7 @@ public class GenerationTests
         var written = Directory.GetFiles(folder, "*", SearchOption.AllDirectories)
             .ToDictionary(f => Path.GetRelativePath(folder, f).Replace('\\', '/'), File.ReadAllText);
 
-        var generated = CsCodeGenerator.Generate(Headers);
+        var generated = CsCodeGenerator.Generate(new MetalHeaders(Headers));
 
         Assert.Equal(generated.Keys.Order(), written.Keys.Order());
         Assert.All(generated, f => Assert.Equal(f.Value, written[f.Key]));
@@ -39,14 +38,10 @@ public class GenerationTests
     public void StructsHaveTheSizeOfTheHeaders()
     {
         var sizeOf = typeof(Unsafe).GetMethod(nameof(Unsafe.SizeOf))!;
-        var structs = MetalHeaders.Parse(Headers).Namespaces
-            .Where(n => MetalHeaders.Namespaces.Contains(n.Name))
-            .SelectMany(n => n.Classes)
-            .Where(c => c.ClassKind == CppClassKind.Struct && c.IsDefinition)
-            .ToDictionary(c => Names.Type(c.Parent, c.Name), c => c.SizeOf);
+        var structs = new MetalHeaders(Headers).Structs.ToArray();
 
         Assert.NotEmpty(structs);
-        Assert.All(structs, s => Assert.Equal(s.Value, sizeOf.MakeGenericMethod(typeof(MTLSize).Assembly.GetType($"Evergine.Bindings.Metal.{s.Key}", true)!).Invoke(null, null)));
+        Assert.All(structs, s => Assert.Equal((int)s.Size, sizeOf.MakeGenericMethod(typeof(MTLSize).Assembly.GetType($"Evergine.Bindings.Metal.{s.Name}", true)!).Invoke(null, null)));
     }
 
     /// <summary>
@@ -66,7 +61,13 @@ public class GenerationTests
     [Fact]
     public void AnErrorInTheHeadersStopsTheGeneration()
     {
-        Assert.Throws<GenerationException>(() => CsCodeGenerator.Generate(Path.Combine(Headers, "stubs")));
+        var folder = Directory.CreateTempSubdirectory().FullName;
+        var file = Path.Combine(Directory.CreateDirectory(Path.Combine(folder, "metal-cpp")).FullName, "Broken.hpp");
+        File.WriteAllText(file, "namespace MTL { class Device { Missing* method(); }; }");
+
+        Assert.Contains("Missing", Assert.Throws<GenerationException>(() => new MetalHeaders(folder)).Message);
+
+        Directory.Delete(folder, true);
     }
 
     [Theory]

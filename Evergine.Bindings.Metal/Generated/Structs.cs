@@ -6,295 +6,295 @@ namespace Evergine.Bindings.Metal;
 [StructLayout(LayoutKind.Sequential)]
 public unsafe struct MTL4BufferRange
 {
-    public ulong bufferAddress;
-    public ulong length;
+    public ulong BufferAddress;
+    public ulong Length;
 }
 
 [StructLayout(LayoutKind.Sequential)]
 public unsafe struct MTL4CopySparseBufferMappingOperation
 {
-    public NSRange sourceRange;
-    public nuint destinationOffset;
+    public NSRange SourceRange;
+    public nuint DestinationOffset;
 }
 
 [StructLayout(LayoutKind.Sequential)]
 public unsafe struct MTL4CopySparseTextureMappingOperation
 {
-    public MTLRegion sourceRegion;
-    public nuint sourceLevel;
-    public nuint sourceSlice;
-    public MTLOrigin destinationOrigin;
-    public nuint destinationLevel;
-    public nuint destinationSlice;
+    public MTLRegion SourceRegion;
+    public nuint SourceLevel;
+    public nuint SourceSlice;
+    public MTLOrigin DestinationOrigin;
+    public nuint DestinationLevel;
+    public nuint DestinationSlice;
 }
 
 [StructLayout(LayoutKind.Sequential)]
 public unsafe struct MTL4TimestampHeapEntry
 {
-    public ulong timestamp;
+    public ulong Timestamp;
 }
 
 [StructLayout(LayoutKind.Sequential)]
 public unsafe struct MTL4UpdateSparseBufferMappingOperation
 {
-    public MTLSparseTextureMappingMode mode;
-    public NSRange bufferRange;
-    public nuint heapOffset;
+    public MTLSparseTextureMappingMode Mode;
+    public NSRange BufferRange;
+    public nuint HeapOffset;
 }
 
 [StructLayout(LayoutKind.Sequential)]
 public unsafe struct MTL4UpdateSparseTextureMappingOperation
 {
-    public MTLSparseTextureMappingMode mode;
-    public MTLRegion textureRegion;
-    public nuint textureLevel;
-    public nuint textureSlice;
-    public nuint heapOffset;
+    public MTLSparseTextureMappingMode Mode;
+    public MTLRegion TextureRegion;
+    public nuint TextureLevel;
+    public nuint TextureSlice;
+    public nuint HeapOffset;
 }
 
 [StructLayout(LayoutKind.Sequential)]
 public unsafe struct MTLAccelerationStructureInstanceDescriptor
 {
-    public MTLPackedFloat4x3 transformationMatrix;
-    public MTLAccelerationStructureInstanceOptions options;
-    public uint mask;
-    public uint intersectionFunctionTableOffset;
-    public uint accelerationStructureIndex;
+    public MTLPackedFloat4x3 TransformationMatrix;
+    public MTLAccelerationStructureInstanceOptions Options;
+    public uint Mask;
+    public uint IntersectionFunctionTableOffset;
+    public uint AccelerationStructureIndex;
 }
 
 [StructLayout(LayoutKind.Sequential)]
 public unsafe struct MTLAccelerationStructureMotionInstanceDescriptor
 {
-    public MTLAccelerationStructureInstanceOptions options;
-    public uint mask;
-    public uint intersectionFunctionTableOffset;
-    public uint accelerationStructureIndex;
-    public uint userID;
-    public uint motionTransformsStartIndex;
-    public uint motionTransformsCount;
-    public MTLMotionBorderMode motionStartBorderMode;
-    public MTLMotionBorderMode motionEndBorderMode;
-    public float motionStartTime;
-    public float motionEndTime;
+    public MTLAccelerationStructureInstanceOptions Options;
+    public uint Mask;
+    public uint IntersectionFunctionTableOffset;
+    public uint AccelerationStructureIndex;
+    public uint UserID;
+    public uint MotionTransformsStartIndex;
+    public uint MotionTransformsCount;
+    public MTLMotionBorderMode MotionStartBorderMode;
+    public MTLMotionBorderMode MotionEndBorderMode;
+    public float MotionStartTime;
+    public float MotionEndTime;
 }
 
 [StructLayout(LayoutKind.Sequential)]
 public unsafe struct MTLAccelerationStructureSizes
 {
-    public nuint accelerationStructureSize;
-    public nuint buildScratchBufferSize;
-    public nuint refitScratchBufferSize;
+    public nuint AccelerationStructureSize;
+    public nuint BuildScratchBufferSize;
+    public nuint RefitScratchBufferSize;
 }
 
 [StructLayout(LayoutKind.Sequential)]
 public unsafe struct MTLAccelerationStructureUserIDInstanceDescriptor
 {
-    public MTLPackedFloat4x3 transformationMatrix;
-    public MTLAccelerationStructureInstanceOptions options;
-    public uint mask;
-    public uint intersectionFunctionTableOffset;
-    public uint accelerationStructureIndex;
-    public uint userID;
+    public MTLPackedFloat4x3 TransformationMatrix;
+    public MTLAccelerationStructureInstanceOptions Options;
+    public uint Mask;
+    public uint IntersectionFunctionTableOffset;
+    public uint AccelerationStructureIndex;
+    public uint UserID;
 }
 
 [StructLayout(LayoutKind.Sequential)]
 public unsafe struct MTLAxisAlignedBoundingBox
 {
-    public MTLPackedFloat3 min;
-    public MTLPackedFloat3 max;
+    public MTLPackedFloat3 Min;
+    public MTLPackedFloat3 Max;
 }
 
 [StructLayout(LayoutKind.Sequential)]
 public unsafe struct MTLClearColor
 {
-    public double red;
-    public double green;
-    public double blue;
-    public double alpha;
+    public double Red;
+    public double Green;
+    public double Blue;
+    public double Alpha;
 }
 
 [StructLayout(LayoutKind.Sequential)]
 public unsafe struct MTLComponentTransform
 {
-    public MTLPackedFloat3 scale;
-    public MTLPackedFloat3 shear;
-    public MTLPackedFloat3 pivot;
-    public MTLPackedFloatQuaternion rotation;
-    public MTLPackedFloat3 translation;
+    public MTLPackedFloat3 Scale;
+    public MTLPackedFloat3 Shear;
+    public MTLPackedFloat3 Pivot;
+    public MTLPackedFloatQuaternion Rotation;
+    public MTLPackedFloat3 Translation;
 }
 
 [StructLayout(LayoutKind.Sequential)]
 public unsafe struct MTLCounterResultStageUtilization
 {
-    public ulong totalCycles;
-    public ulong vertexCycles;
-    public ulong tessellationCycles;
-    public ulong postTessellationVertexCycles;
-    public ulong fragmentCycles;
-    public ulong renderTargetCycles;
+    public ulong TotalCycles;
+    public ulong VertexCycles;
+    public ulong TessellationCycles;
+    public ulong PostTessellationVertexCycles;
+    public ulong FragmentCycles;
+    public ulong RenderTargetCycles;
 }
 
 [StructLayout(LayoutKind.Sequential)]
 public unsafe struct MTLCounterResultStatistic
 {
-    public ulong tessellationInputPatches;
-    public ulong vertexInvocations;
-    public ulong postTessellationVertexInvocations;
-    public ulong clipperInvocations;
-    public ulong clipperPrimitivesOut;
-    public ulong fragmentInvocations;
-    public ulong fragmentsPassed;
-    public ulong computeKernelInvocations;
+    public ulong TessellationInputPatches;
+    public ulong VertexInvocations;
+    public ulong PostTessellationVertexInvocations;
+    public ulong ClipperInvocations;
+    public ulong ClipperPrimitivesOut;
+    public ulong FragmentInvocations;
+    public ulong FragmentsPassed;
+    public ulong ComputeKernelInvocations;
 }
 
 [StructLayout(LayoutKind.Sequential)]
 public unsafe struct MTLCounterResultTimestamp
 {
-    public ulong timestamp;
+    public ulong Timestamp;
 }
 
 [StructLayout(LayoutKind.Sequential)]
 public unsafe struct MTLDispatchThreadgroupsIndirectArguments
 {
-    public fixed uint threadgroupsPerGrid[3];
+    public fixed uint ThreadgroupsPerGrid[3];
 }
 
 [StructLayout(LayoutKind.Sequential)]
 public unsafe struct MTLDispatchThreadsIndirectArguments
 {
-    public fixed uint threadsPerGrid[3];
-    public fixed uint threadsPerThreadgroup[3];
+    public fixed uint ThreadsPerGrid[3];
+    public fixed uint ThreadsPerThreadgroup[3];
 }
 
 [StructLayout(LayoutKind.Sequential)]
 public unsafe struct MTLDrawIndexedPrimitivesIndirectArguments
 {
-    public uint indexCount;
-    public uint instanceCount;
-    public uint indexStart;
-    public int baseVertex;
-    public uint baseInstance;
+    public uint IndexCount;
+    public uint InstanceCount;
+    public uint IndexStart;
+    public int BaseVertex;
+    public uint BaseInstance;
 }
 
 [StructLayout(LayoutKind.Sequential)]
 public unsafe struct MTLDrawPatchIndirectArguments
 {
-    public uint patchCount;
-    public uint instanceCount;
-    public uint patchStart;
-    public uint baseInstance;
+    public uint PatchCount;
+    public uint InstanceCount;
+    public uint PatchStart;
+    public uint BaseInstance;
 }
 
 [StructLayout(LayoutKind.Sequential)]
 public unsafe struct MTLDrawPrimitivesIndirectArguments
 {
-    public uint vertexCount;
-    public uint instanceCount;
-    public uint vertexStart;
-    public uint baseInstance;
+    public uint VertexCount;
+    public uint InstanceCount;
+    public uint VertexStart;
+    public uint BaseInstance;
 }
 
 [StructLayout(LayoutKind.Sequential)]
 public unsafe struct MTLIndirectAccelerationStructureInstanceDescriptor
 {
-    public MTLPackedFloat4x3 transformationMatrix;
-    public MTLAccelerationStructureInstanceOptions options;
-    public uint mask;
-    public uint intersectionFunctionTableOffset;
-    public uint userID;
-    public MTLResourceID accelerationStructureID;
+    public MTLPackedFloat4x3 TransformationMatrix;
+    public MTLAccelerationStructureInstanceOptions Options;
+    public uint Mask;
+    public uint IntersectionFunctionTableOffset;
+    public uint UserID;
+    public MTLResourceID AccelerationStructureID;
 }
 
 [StructLayout(LayoutKind.Sequential)]
 public unsafe struct MTLIndirectAccelerationStructureMotionInstanceDescriptor
 {
-    public MTLAccelerationStructureInstanceOptions options;
-    public uint mask;
-    public uint intersectionFunctionTableOffset;
-    public uint userID;
-    public MTLResourceID accelerationStructureID;
-    public uint motionTransformsStartIndex;
-    public uint motionTransformsCount;
-    public MTLMotionBorderMode motionStartBorderMode;
-    public MTLMotionBorderMode motionEndBorderMode;
-    public float motionStartTime;
-    public float motionEndTime;
+    public MTLAccelerationStructureInstanceOptions Options;
+    public uint Mask;
+    public uint IntersectionFunctionTableOffset;
+    public uint UserID;
+    public MTLResourceID AccelerationStructureID;
+    public uint MotionTransformsStartIndex;
+    public uint MotionTransformsCount;
+    public MTLMotionBorderMode MotionStartBorderMode;
+    public MTLMotionBorderMode MotionEndBorderMode;
+    public float MotionStartTime;
+    public float MotionEndTime;
 }
 
 [StructLayout(LayoutKind.Sequential)]
 public unsafe struct MTLIndirectCommandBufferExecutionRange
 {
-    public uint location;
-    public uint length;
+    public uint Location;
+    public uint Length;
 }
 
 [StructLayout(LayoutKind.Sequential)]
 public unsafe struct MTLIntersectionFunctionBufferArguments
 {
-    public ulong intersectionFunctionBuffer;
-    public ulong intersectionFunctionBufferSize;
-    public ulong intersectionFunctionStride;
+    public ulong IntersectionFunctionBuffer;
+    public ulong IntersectionFunctionBufferSize;
+    public ulong IntersectionFunctionStride;
 }
 
 [StructLayout(LayoutKind.Sequential)]
 public unsafe struct MTLMapIndirectArguments
 {
-    public uint regionOriginX;
-    public uint regionOriginY;
-    public uint regionOriginZ;
-    public uint regionSizeWidth;
-    public uint regionSizeHeight;
-    public uint regionSizeDepth;
-    public uint mipMapLevel;
-    public uint sliceId;
+    public uint RegionOriginX;
+    public uint RegionOriginY;
+    public uint RegionOriginZ;
+    public uint RegionSizeWidth;
+    public uint RegionSizeHeight;
+    public uint RegionSizeDepth;
+    public uint MipMapLevel;
+    public uint SliceId;
 }
 
 [StructLayout(LayoutKind.Sequential)]
 public unsafe struct MTLOrigin
 {
-    public nuint x;
-    public nuint y;
-    public nuint z;
+    public nuint X;
+    public nuint Y;
+    public nuint Z;
 }
 
 [StructLayout(LayoutKind.Sequential)]
 public unsafe struct MTLPackedFloat3
 {
-    public float x;
-    public float y;
-    public float z;
+    public float X;
+    public float Y;
+    public float Z;
 }
 
 [StructLayout(LayoutKind.Sequential)]
 public unsafe struct MTLPackedFloat4x3
 {
-    public MTLPackedFloat3 columns0;
-    public MTLPackedFloat3 columns1;
-    public MTLPackedFloat3 columns2;
-    public MTLPackedFloat3 columns3;
+    public MTLPackedFloat3 Columns0;
+    public MTLPackedFloat3 Columns1;
+    public MTLPackedFloat3 Columns2;
+    public MTLPackedFloat3 Columns3;
 }
 
 [StructLayout(LayoutKind.Sequential)]
 public unsafe struct MTLPackedFloatQuaternion
 {
-    public float x;
-    public float y;
-    public float z;
-    public float w;
+    public float X;
+    public float Y;
+    public float Z;
+    public float W;
 }
 
 [StructLayout(LayoutKind.Sequential)]
 public unsafe struct MTLQuadTessellationFactorsHalf
 {
-    public fixed ushort edgeTessellationFactor[4];
-    public fixed ushort insideTessellationFactor[2];
+    public fixed ushort EdgeTessellationFactor[4];
+    public fixed ushort InsideTessellationFactor[2];
 }
 
 [StructLayout(LayoutKind.Sequential)]
 public unsafe struct MTLRegion
 {
-    public MTLOrigin origin;
-    public MTLSize size;
+    public MTLOrigin Origin;
+    public MTLSize Size;
 }
 
 [StructLayout(LayoutKind.Sequential)]
@@ -306,99 +306,99 @@ public unsafe struct MTLResourceID
 [StructLayout(LayoutKind.Sequential)]
 public unsafe struct MTLSamplePosition
 {
-    public float x;
-    public float y;
+    public float X;
+    public float Y;
 }
 
 [StructLayout(LayoutKind.Sequential)]
 public unsafe struct MTLScissorRect
 {
-    public nuint x;
-    public nuint y;
-    public nuint width;
-    public nuint height;
+    public nuint X;
+    public nuint Y;
+    public nuint Width;
+    public nuint Height;
 }
 
 [StructLayout(LayoutKind.Sequential)]
 public unsafe struct MTLSize
 {
-    public nuint width;
-    public nuint height;
-    public nuint depth;
+    public nuint Width;
+    public nuint Height;
+    public nuint Depth;
 }
 
 [StructLayout(LayoutKind.Sequential)]
 public unsafe struct MTLSizeAndAlign
 {
-    public nuint size;
-    public nuint align;
+    public nuint Size;
+    public nuint Align;
 }
 
 [StructLayout(LayoutKind.Sequential)]
 public unsafe struct MTLStageInRegionIndirectArguments
 {
-    public fixed uint stageInOrigin[3];
-    public fixed uint stageInSize[3];
+    public fixed uint StageInOrigin[3];
+    public fixed uint StageInSize[3];
 }
 
 [StructLayout(LayoutKind.Sequential)]
 public unsafe struct MTLTextureSwizzleChannels
 {
-    public MTLTextureSwizzle red;
-    public MTLTextureSwizzle green;
-    public MTLTextureSwizzle blue;
-    public MTLTextureSwizzle alpha;
+    public MTLTextureSwizzle Red;
+    public MTLTextureSwizzle Green;
+    public MTLTextureSwizzle Blue;
+    public MTLTextureSwizzle Alpha;
 }
 
 [StructLayout(LayoutKind.Sequential)]
 public unsafe struct MTLTriangleTessellationFactorsHalf
 {
-    public fixed ushort edgeTessellationFactor[3];
-    public ushort insideTessellationFactor;
+    public fixed ushort EdgeTessellationFactor[3];
+    public ushort InsideTessellationFactor;
 }
 
 [StructLayout(LayoutKind.Sequential)]
 public unsafe struct MTLVertexAmplificationViewMapping
 {
-    public uint viewportArrayIndexOffset;
-    public uint renderTargetArrayIndexOffset;
+    public uint ViewportArrayIndexOffset;
+    public uint RenderTargetArrayIndexOffset;
 }
 
 [StructLayout(LayoutKind.Sequential)]
 public unsafe struct MTLViewport
 {
-    public double originX;
-    public double originY;
-    public double width;
-    public double height;
-    public double znear;
-    public double zfar;
+    public double OriginX;
+    public double OriginY;
+    public double Width;
+    public double Height;
+    public double Znear;
+    public double Zfar;
 }
 
 [StructLayout(LayoutKind.Sequential)]
 public unsafe struct NSFastEnumerationState
 {
-    public nuint state;
-    public nint itemsPtr;
-    public nint mutationsPtr;
-    public nuint extra0;
-    public nuint extra1;
-    public nuint extra2;
-    public nuint extra3;
-    public nuint extra4;
+    public nuint State;
+    public nint ItemsPtr;
+    public nint MutationsPtr;
+    public nuint Extra0;
+    public nuint Extra1;
+    public nuint Extra2;
+    public nuint Extra3;
+    public nuint Extra4;
 }
 
 [StructLayout(LayoutKind.Sequential)]
 public unsafe struct NSOperatingSystemVersion
 {
-    public nint majorVersion;
-    public nint minorVersion;
-    public nint patchVersion;
+    public nint MajorVersion;
+    public nint MinorVersion;
+    public nint PatchVersion;
 }
 
 [StructLayout(LayoutKind.Sequential)]
 public unsafe struct NSRange
 {
-    public nuint location;
-    public nuint length;
+    public nuint Location;
+    public nuint Length;
 }

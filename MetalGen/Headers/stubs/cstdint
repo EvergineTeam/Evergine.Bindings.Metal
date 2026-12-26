@@ -5,3 +5,4 @@ namespace std { using ::int8_t; using ::int16_t; using ::int32_t; using ::int64_
 #define INTPTR_MIN (-INTPTR_MAX-1)
 #define UINTPTR_MAX 18446744073709551615UL
 #define UINT64_MAX 18446744073709551615ULL
+#define INFINITY __builtin_inff()
