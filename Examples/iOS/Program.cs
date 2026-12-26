@@ -28,8 +28,8 @@ public class MetalView : UIView
 }
 
 /// <summary>
-/// Runs the examples, draws in the window and leaves results.txt in Documents after 60 frames. Its first line is DONE
-/// or ERROR.
+/// Runs the examples, checks the memory in another thread, draws in the window, and leaves results.txt in Documents when
+/// all of it has finished. Its first line is DONE or ERROR.
 /// </summary>
 [Register("SceneDelegate")]
 public class SceneDelegate : UIResponder, IUIWindowSceneDelegate
@@ -39,7 +39,9 @@ public class SceneDelegate : UIResponder, IUIWindowSceneDelegate
     private readonly StringBuilder results = new();
     private string status = "DONE";
     private LayerTriangle? triangle;
+    private Task? memory;
     private int frame;
+    private bool written;
 
     [Export("window")]
     public UIWindow? Window { get; set; }
@@ -61,6 +63,13 @@ public class SceneDelegate : UIResponder, IUIWindowSceneDelegate
             double height = this.Window.Bounds.Height * this.Window.Screen.Scale;
             this.triangle = new LayerTriangle(view.Layer.Handle, width, height);
         });
+        this.memory = Task.Run(() => this.Run(() =>
+        {
+            if (!Memory.Check(line => this.results.AppendLine(line)))
+            {
+                this.status = "ERROR";
+            }
+        }));
 
         CADisplayLink.Create(this.Draw).AddToRunLoop(NSRunLoop.Main, NSRunLoopMode.Default);
     }
@@ -72,11 +81,12 @@ public class SceneDelegate : UIResponder, IUIWindowSceneDelegate
             this.Run(this.triangle!.Draw);
         }
 
-        if (++this.frame == Frames)
+        if (++this.frame >= Frames && !this.written && this.memory!.IsCompleted)
         {
+            this.written = true;
             string documents = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
             string temporary = Path.Combine(documents, "results.tmp");
-            File.WriteAllText(temporary, $"{this.status}\n{this.results}Window: {Frames} frames\n");
+            File.WriteAllText(temporary, $"{this.status}\n{this.results}Window: {this.frame} frames\n");
             File.Move(temporary, Path.Combine(documents, "results.txt"), true);
         }
     }

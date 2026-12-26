@@ -40,6 +40,30 @@ jobs:
           name: images
           path: images
 
+  native:
+    name: NativeAOT
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+      # Any warning of the trimming or of the native compiler is an error in the project.
+      - name: Publish
+        run: |
+          dotnet publish Examples/Console -c Release -r osx-arm64 -p:PublishAot=true -p:TrimmerSingleWarn=false -o native
+          ls -l native
+          otool -L native/MetalExamples.Console
+      - name: Run
+        run: native/MetalExamples.Console
+      - name: Memory
+        run: native/MetalExamples.Console --memory
+      - name: Leaks
+        run: leaks --atExit -- native/MetalExamples.Console --memory
+        env:
+          MallocStackLogging: 1
+
   ios:
     name: iOS (${{ matrix.dotnet }})
     runs-on: macos-latest
