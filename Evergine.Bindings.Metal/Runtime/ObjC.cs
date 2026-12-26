@@ -99,8 +99,9 @@ public static unsafe class ObjC
     /// <summary>
     /// Makes an exception of Objective-C, such as a message that an object does not understand, end the
     /// process with its reason and the managed stack. The process ends anyway, because only native code
-    /// can catch these exceptions, but by default nothing says which line of C# was to blame. It
-    /// replaces the handler of the application, if there is one, so it is meant for debugging.
+    /// can catch these exceptions, but by default nothing says which line of C# was to blame. The
+    /// setters of the encoders, which skip the transition of the garbage collector, only have the
+    /// reason. It replaces the handler of the application, if there is one, so it is meant for debugging.
     /// </summary>
     public static void ReportExceptions() => NSSetUncaughtExceptionHandler(&FailFast);
 
