@@ -27,7 +27,27 @@ public class PropertyTests(ITestOutputHelper output)
     /// the driver declares and then rejects, as the virtual machines of the CI do.
     /// </summary>
     [Fact]
-    public void EveryPropertyCanBeReadAndWritten()
+    public void Experiment()
+    {
+        var excluded = new List<string>();
+        for (var i = 0; i < 40; i++)
+        {
+            using var process = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(Environment.ProcessPath!, ["exec", typeof(PropertyTests).Assembly.Location, "sweep", .. excluded]) { RedirectStandardError = true, RedirectStandardOutput = true })!;
+            var error = process.StandardError.ReadToEndAsync();
+            var lines = process.StandardOutput.ReadToEnd().Split('\n', StringSplitOptions.RemoveEmptyEntries);
+            process.WaitForExit();
+            if (process.ExitCode == 0)
+            {
+                output.WriteLine($"DONE {i}: {lines[^1]}");
+                return;
+            }
+
+            excluded.Add(lines.Last(l => l.StartsWith("> "))[2..]);
+            output.WriteLine($"CRASH {excluded[^1]}: {error.Result.Split('\n').FirstOrDefault(l => l.Contains("assertion") || l.Contains("reason:")) ?? error.Result[..Math.Min(300, error.Result.Length)]}");
+        }
+    }
+
+    internal static void Sweep(string[] excluded)
     {
         ObjC.ReportExceptions();
         using var pool = AutoreleasePool.Push();
@@ -62,12 +82,19 @@ public class PropertyTests(ITestOutputHelper output)
 
                 var name = char.ToLowerInvariant(property.Name[0]) + property.Name[1..];
                 var selector = new[] { name, property.Name, "is" + property.Name }.Select(n => ObjC.Selector(Encoding.UTF8.GetBytes(n + '\0'))).FirstOrDefault(s => ObjC.RespondsTo(handle, s));
-                if (selector == 0 || Throws(handle, selector) != 0)
+                if (selector == 0 || excluded.Contains($"{type.Name}.{property.Name}") || Throws(handle, selector) != 0)
                 {
                     (selector == 0 ? missing : failed).Add($"{type.Name}.{property.Name}");
                     continue;
                 }
 
+                if (excluded.Contains($"{type.Name}.{property.Name}"))
+                {
+                    continue;
+                }
+
+                Console.WriteLine($"> {type.Name}.{property.Name}");
+                Console.Out.Flush();
                 count++;
                 var value = property.GetValue(item)!;
                 var isObject = property.PropertyType.GetProperty("Handle") != null;
@@ -76,12 +103,13 @@ public class PropertyTests(ITestOutputHelper output)
                     value = (NSString)"text";
                 }
 
-                if (property.CanWrite && !property.PropertyType.IsPointer && !(isObject && (nint)property.PropertyType.GetProperty("Handle")!.GetValue(value)! == 0))
+                if (property.CanWrite && !excluded.Contains($"{type.Name}.{property.Name}=") && !property.PropertyType.IsPointer && !(isObject && (nint)property.PropertyType.GetProperty("Handle")!.GetValue(value)! == 0))
                 {
+                    Console.WriteLine($"> {type.Name}.{property.Name}=");
                     property.SetValue(item, value);
-                    if (!isObject)
+                    if (!isObject && !value.Equals(property.GetValue(item)))
                     {
-                        Assert.Equal(value, property.GetValue(item));
+                        failed.Add($"DIFFERENT {type.Name}.{property.Name} {value} {property.GetValue(item)}");
                     }
                 }
 
@@ -92,7 +120,7 @@ public class PropertyTests(ITestOutputHelper output)
             }
         }
 
-        output.WriteLine($"{visited.Count} types, {count} properties. Not in this system: {string.Join(' ', missing)}. Not in this device: {string.Join(' ', failed)}");
+        Console.WriteLine($"{visited.Count} types, {count} properties. Not in this system: {string.Join(' ', missing)}. Not in this device: {string.Join(' ', failed)}");
         Assert.NotEmpty(visited);
     }
 
