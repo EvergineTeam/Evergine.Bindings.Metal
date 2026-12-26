@@ -8,7 +8,8 @@ They are generated from [metal-cpp](https://github.com/apple/metal-cpp), Apple's
 [![Test](https://github.com/EvergineTeam/Evergine.Bindings.Metal/actions/workflows/test.yml/badge.svg)](https://github.com/EvergineTeam/Evergine.Bindings.Metal/actions/workflows/test.yml)
 [![Examples](https://github.com/EvergineTeam/Evergine.Bindings.Metal/actions/workflows/examples.yml/badge.svg)](https://github.com/EvergineTeam/Evergine.Bindings.Metal/actions/workflows/examples.yml)
 
-**Experimental.** The package is not in nuget.org yet.
+**Experimental.** The package is not in nuget.org yet. [The overview](https://github.com/EvergineTeam/Evergine.Bindings.Metal/blob/main/OVERVIEW.md)
+sums up what it covers, what it costs and what has been tested.
 
 ## Purpose
 
