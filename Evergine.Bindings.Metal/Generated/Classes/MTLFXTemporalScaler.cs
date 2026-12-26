@@ -215,6 +215,8 @@ public readonly unsafe partial struct MTLFXTemporalScaler(nint handle) : IEquata
         set => ((delegate* unmanaged<nint, nint, nint, void>)ObjC.MsgSend)(Handle, MTLFXTemporalScalerBase.Sel.setReactiveMaskTexture_, value.Handle);
     }
 
+    public MTLPixelFormat ReactiveMaskTextureFormat => ((delegate* unmanaged<nint, nint, MTLPixelFormat>)ObjC.MsgSend)(Handle, MTLFXTemporalScalerBase.Sel.reactiveMaskTextureFormat);
+
     public MTLTextureUsage ReactiveMaskTextureUsage => ((delegate* unmanaged<nint, nint, MTLTextureUsage>)ObjC.MsgSend)(Handle, MTLFXTemporalScalerBase.Sel.reactiveMaskTextureUsage);
 
     public MTLTextureUsage ReactiveTextureUsage => ((delegate* unmanaged<nint, nint, MTLTextureUsage>)ObjC.MsgSend)(Handle, MTLFXTemporalScalerBase.Sel.reactiveTextureUsage);

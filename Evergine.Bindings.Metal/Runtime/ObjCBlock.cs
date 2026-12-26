@@ -47,6 +47,12 @@ public readonly unsafe struct ObjCBlock(nint handle) : IEquatable<ObjCBlock>
 
     public void Release() => ObjC.Release(Handle);
 
+    /// <summary>
+    /// Runs the managed function of a block that was created here.
+    /// </summary>
+    internal void Invoke(nint a, nint b) =>
+        ((Action<nint, nint, nint, nint>)GCHandle.FromIntPtr(((Literal*)Handle)->Function).Target)(a, b, 0, 0);
+
     public bool Equals(ObjCBlock other) => Handle == other.Handle;
 
     public override bool Equals(object obj) => obj is ObjCBlock other && Equals(other);

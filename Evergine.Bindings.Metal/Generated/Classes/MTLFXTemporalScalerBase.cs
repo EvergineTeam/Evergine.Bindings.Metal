@@ -209,6 +209,8 @@ public readonly unsafe partial struct MTLFXTemporalScalerBase(nint handle) : IEq
         set => ((delegate* unmanaged<nint, nint, nint, void>)ObjC.MsgSend)(Handle, Sel.setReactiveMaskTexture_, value.Handle);
     }
 
+    public MTLPixelFormat ReactiveMaskTextureFormat => ((delegate* unmanaged<nint, nint, MTLPixelFormat>)ObjC.MsgSend)(Handle, Sel.reactiveMaskTextureFormat);
+
     public MTLTextureUsage ReactiveMaskTextureUsage => ((delegate* unmanaged<nint, nint, MTLTextureUsage>)ObjC.MsgSend)(Handle, Sel.reactiveMaskTextureUsage);
 
     public MTLTextureUsage ReactiveTextureUsage => ((delegate* unmanaged<nint, nint, MTLTextureUsage>)ObjC.MsgSend)(Handle, Sel.reactiveTextureUsage);
@@ -264,6 +266,7 @@ public readonly unsafe partial struct MTLFXTemporalScalerBase(nint handle) : IEq
         public static readonly nint reactiveMaskContentOffsetX = ObjC.Selector("reactiveMaskContentOffsetX"u8);
         public static readonly nint reactiveMaskContentOffsetY = ObjC.Selector("reactiveMaskContentOffsetY"u8);
         public static readonly nint reactiveMaskTexture = ObjC.Selector("reactiveMaskTexture"u8);
+        public static readonly nint reactiveMaskTextureFormat = ObjC.Selector("reactiveMaskTextureFormat"u8);
         public static readonly nint reactiveMaskTextureUsage = ObjC.Selector("reactiveMaskTextureUsage"u8);
         public static readonly nint reactiveTextureUsage = ObjC.Selector("reactiveTextureUsage"u8);
         public static readonly nint reset = ObjC.Selector("reset"u8);

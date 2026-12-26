@@ -12,7 +12,19 @@ namespace MetalGen.Tests;
 public class SdkTests
 {
     private static readonly MetalHeaders Headers = new(Path.Combine(AppContext.BaseDirectory, "Headers"));
-    private static readonly Dictionary<string, Sdk> Sdks = new[] { "macos", "ios" }.ToDictionary(p => p, Read);
+    private static readonly string Coverage = FindCoverage();
+    private static readonly Dictionary<string, Sdk> Sdks = new[] { "macos", "ios" }.ToDictionary(p => p, p => Sdk.Read(Path.Combine(Coverage, $"sdk-{p}.json")));
+
+    /// <summary>
+    /// What the binding does not have is in Corrections.LeftOut, with the reason, and nothing else is.
+    /// </summary>
+    [Theory]
+    [InlineData("macos")]
+    [InlineData("ios")]
+    public void NothingIsMissingWithoutAReason(string platform)
+    {
+        Assert.Equal(Corrections.LeftOut.Keys.Order(), CoverageReport.Elements(Coverage, platform).Where(e => !e.Evergine).Select(e => e.Name).Order());
+    }
 
     /// <summary>
     /// alloc and init come from NSObject, and layer from CALayer, which the inventories do not have.
@@ -80,7 +92,7 @@ public class SdkTests
         }));
     }
 
-    private static Sdk Read(string platform)
+    private static string FindCoverage()
     {
         var root = new DirectoryInfo(AppContext.BaseDirectory);
         while (!Directory.Exists(Path.Combine(root.FullName, "Coverage")))
@@ -88,7 +100,7 @@ public class SdkTests
             root = root.Parent!;
         }
 
-        return Sdk.Read(Path.Combine(root.FullName, "Coverage", $"sdk-{platform}.json"));
+        return Path.Combine(root.FullName, "Coverage");
     }
 
     /// <summary>
@@ -132,6 +144,7 @@ public class SdkTests
             "float" => "f",
             "double" => "d",
             "CGSize" => "{dd}",
+            "CAFrameRateRange" => "{fff}",
             _ => $"{{{string.Concat(Headers.Structs.Single(s => s.Name == underlying).Fields.Select(f =>
                 string.Concat(Enumerable.Repeat(Encode(new Translation(f.Type, Passing.Plain)).Trim('{', '}'), (int)Math.Max(f.Count, 1)))))}}}",
         };

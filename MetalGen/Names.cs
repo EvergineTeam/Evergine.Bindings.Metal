@@ -7,7 +7,7 @@ namespace MetalGen;
 /// </summary>
 public static partial class Names
 {
-    private static readonly HashSet<string> Keywords = ["base", "default", "event", "fixed", "in", "lock", "object", "out", "params", "ref", "string"];
+    private static readonly HashSet<string> Keywords = ["base", "default", "delegate", "event", "fixed", "in", "lock", "object", "out", "params", "ref", "string"];
 
     /// <summary>
     /// The name of a member, with the capital letter that is usual in C#.

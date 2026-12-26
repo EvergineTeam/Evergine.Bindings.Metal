@@ -28,7 +28,7 @@ public unsafe class MetalTests
     [Fact]
     public void TheSymbolsOfTheFrameworksExist()
     {
-        var symbols = new[] { typeof(NS), typeof(MTL) }
+        var symbols = new[] { typeof(NS), typeof(MTL), typeof(MTL4) }
             .SelectMany(t => t.GetProperties(BindingFlags.Public | BindingFlags.Static).Where(p => p.PropertyType == typeof(NSString)))
             .ToArray();
 

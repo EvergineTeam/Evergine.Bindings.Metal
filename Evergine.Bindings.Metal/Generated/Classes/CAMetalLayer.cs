@@ -39,6 +39,12 @@ public readonly unsafe partial struct CAMetalLayer(nint handle) : IEquatable<CAM
         set => ((delegate* unmanaged<nint, nint, nint, void>)ObjC.MsgSend)(Handle, Sel.setColorspace_, value);
     }
 
+    public NSDictionary DeveloperHUDProperties
+    {
+        get => new(((delegate* unmanaged<nint, nint, nint>)ObjC.MsgSend)(Handle, Sel.developerHUDProperties));
+        set => ((delegate* unmanaged<nint, nint, nint, void>)ObjC.MsgSend)(Handle, Sel.setDeveloperHUDProperties_, value.Handle);
+    }
+
     public MTLDevice Device
     {
         get => new(((delegate* unmanaged<nint, nint, nint>)ObjC.MsgSend)(Handle, Sel.device));
@@ -55,6 +61,12 @@ public readonly unsafe partial struct CAMetalLayer(nint handle) : IEquatable<CAM
     {
         get => ((delegate* unmanaged<nint, nint, CGSize>)ObjC.MsgSend)(Handle, Sel.drawableSize);
         set => ((delegate* unmanaged<nint, nint, CGSize, void>)ObjC.MsgSend)(Handle, Sel.setDrawableSize_, value);
+    }
+
+    public NSObject EDRMetadata
+    {
+        get => new(((delegate* unmanaged<nint, nint, nint>)ObjC.MsgSend)(Handle, Sel.EDRMetadata));
+        set => ((delegate* unmanaged<nint, nint, nint, void>)ObjC.MsgSend)(Handle, Sel.setEDRMetadata_, value.Handle);
     }
 
     public bool FramebufferOnly
@@ -79,6 +91,14 @@ public readonly unsafe partial struct CAMetalLayer(nint handle) : IEquatable<CAM
         set => ((delegate* unmanaged<nint, nint, MTLPixelFormat, void>)ObjC.MsgSend)(Handle, Sel.setPixelFormat_, value);
     }
 
+    public MTLDevice PreferredDevice => new(((delegate* unmanaged<nint, nint, nint>)ObjC.MsgSend)(Handle, Sel.preferredDevice));
+
+    public bool PresentsWithTransaction
+    {
+        get => ((delegate* unmanaged<nint, nint, byte>)ObjC.MsgSend)(Handle, Sel.presentsWithTransaction) != 0;
+        set => ((delegate* unmanaged<nint, nint, byte, void>)ObjC.MsgSend)(Handle, Sel.setPresentsWithTransaction_, (byte)(value ? 1 : 0));
+    }
+
     public void Release() => ObjC.Release(Handle);
 
     public MTLResidencySet ResidencySet => new(((delegate* unmanaged<nint, nint, nint>)ObjC.MsgSend)(Handle, Sel.residencySet));
@@ -94,8 +114,10 @@ public readonly unsafe partial struct CAMetalLayer(nint handle) : IEquatable<CAM
     internal static class Sel
     {
         public static readonly nint Class = ObjC.Class("CAMetalLayer"u8);
+        public static readonly nint EDRMetadata = ObjC.Selector("EDRMetadata"u8);
         public static readonly nint allowsNextDrawableTimeout = ObjC.Selector("allowsNextDrawableTimeout"u8);
         public static readonly nint colorspace = ObjC.Selector("colorspace"u8);
+        public static readonly nint developerHUDProperties = ObjC.Selector("developerHUDProperties"u8);
         public static readonly nint device = ObjC.Selector("device"u8);
         public static readonly nint displaySyncEnabled = ObjC.Selector("displaySyncEnabled"u8);
         public static readonly nint drawableSize = ObjC.Selector("drawableSize"u8);
@@ -104,15 +126,20 @@ public readonly unsafe partial struct CAMetalLayer(nint handle) : IEquatable<CAM
         public static readonly nint maximumDrawableCount = ObjC.Selector("maximumDrawableCount"u8);
         public static readonly nint nextDrawable = ObjC.Selector("nextDrawable"u8);
         public static readonly nint pixelFormat = ObjC.Selector("pixelFormat"u8);
+        public static readonly nint preferredDevice = ObjC.Selector("preferredDevice"u8);
+        public static readonly nint presentsWithTransaction = ObjC.Selector("presentsWithTransaction"u8);
         public static readonly nint residencySet = ObjC.Selector("residencySet"u8);
         public static readonly nint setAllowsNextDrawableTimeout_ = ObjC.Selector("setAllowsNextDrawableTimeout:"u8);
         public static readonly nint setColorspace_ = ObjC.Selector("setColorspace:"u8);
+        public static readonly nint setDeveloperHUDProperties_ = ObjC.Selector("setDeveloperHUDProperties:"u8);
         public static readonly nint setDevice_ = ObjC.Selector("setDevice:"u8);
         public static readonly nint setDisplaySyncEnabled_ = ObjC.Selector("setDisplaySyncEnabled:"u8);
         public static readonly nint setDrawableSize_ = ObjC.Selector("setDrawableSize:"u8);
+        public static readonly nint setEDRMetadata_ = ObjC.Selector("setEDRMetadata:"u8);
         public static readonly nint setFramebufferOnly_ = ObjC.Selector("setFramebufferOnly:"u8);
         public static readonly nint setMaximumDrawableCount_ = ObjC.Selector("setMaximumDrawableCount:"u8);
         public static readonly nint setPixelFormat_ = ObjC.Selector("setPixelFormat:"u8);
+        public static readonly nint setPresentsWithTransaction_ = ObjC.Selector("setPresentsWithTransaction:"u8);
         public static readonly nint setWantsExtendedDynamicRangeContent_ = ObjC.Selector("setWantsExtendedDynamicRangeContent:"u8);
         public static readonly nint wantsExtendedDynamicRangeContent = ObjC.Selector("wantsExtendedDynamicRangeContent"u8);
     }

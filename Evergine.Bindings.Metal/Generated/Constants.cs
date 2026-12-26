@@ -6,7 +6,9 @@ public static unsafe partial class MTL
     public static nuint AttributeStrideStatic => unchecked((nuint)(-1));
     public static NSString BinaryArchiveDomain => ObjC.Constant<NSString>("MTLBinaryArchiveDomain");
     public static nuint BufferLayoutStrideDynamic => unchecked((nuint)(-1));
+    public static NSString CaptureErrorDomain => ObjC.Constant<NSString>("MTLCaptureErrorDomain");
     public static NSString CommandBufferEncoderInfoErrorKey => ObjC.Constant<NSString>("MTLCommandBufferEncoderInfoErrorKey");
+    public static NSString CommandBufferErrorDomain => ObjC.Constant<NSString>("MTLCommandBufferErrorDomain");
     public static NSString CommonCounterClipperInvocations => ObjC.Constant<NSString>("MTLCommonCounterClipperInvocations");
     public static NSString CommonCounterClipperPrimitivesOut => ObjC.Constant<NSString>("MTLCommonCounterClipperPrimitivesOut");
     public static NSString CommonCounterComputeKernelInvocations => ObjC.Constant<NSString>("MTLCommonCounterComputeKernelInvocations");
@@ -28,12 +30,20 @@ public static unsafe partial class MTL
     public static nuint CounterDontSample => unchecked((nuint)(-1));
     public static NSString CounterErrorDomain => ObjC.Constant<NSString>("MTLCounterErrorDomain");
     public static nuint CounterErrorValue => unchecked((nuint)(-1));
+    public static NSString DeviceErrorDomain => ObjC.Constant<NSString>("MTLDeviceErrorDomain");
     public static NSString DeviceRemovalRequestedNotification => ObjC.Constant<NSString>("MTLDeviceRemovalRequestedNotification");
     public static NSString DeviceWasAddedNotification => ObjC.Constant<NSString>("MTLDeviceWasAddedNotification");
     public static NSString DeviceWasRemovedNotification => ObjC.Constant<NSString>("MTLDeviceWasRemovedNotification");
+    public static NSString DynamicLibraryDomain => ObjC.Constant<NSString>("MTLDynamicLibraryDomain");
     public static NSString IOErrorDomain => ObjC.Constant<NSString>("MTLIOErrorDomain");
+    public static NSString LibraryErrorDomain => ObjC.Constant<NSString>("MTLLibraryErrorDomain");
     public static NSString LogStateErrorDomain => ObjC.Constant<NSString>("MTLLogStateErrorDomain");
     public static NSString TensorDomain => ObjC.Constant<NSString>("MTLTensorDomain");
+}
+
+public static unsafe partial class MTL4
+{
+    public static NSString CommandQueueErrorDomain => ObjC.Constant<NSString>("MTL4CommandQueueErrorDomain");
 }
 
 public static unsafe partial class NS

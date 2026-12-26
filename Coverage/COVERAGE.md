@@ -13,25 +13,19 @@ Written by `dotnet run --project MetalGen` from the inventories of this folder: 
 
 | | Apple | Both | Only .NET for iOS and macOS | Only this binding | Neither | .NET for iOS and macOS | This binding |
 |---|---|---|---|---|---|---|---|
-| CAMetalLayer and CAMetalDisplayLink | 45 | 22 | 23 | 0 | 0 | 100.0 % | 48.9 % |
+| CAMetalLayer and CAMetalDisplayLink | 45 | 45 | 0 | 0 | 0 | 100.0 % | 100.0 % |
 | Metal | 1,904 | 1,862 | 0 | 42 | 0 | 97.8 % | 100.0 % |
 | Metal 4 | 628 | 628 | 0 | 0 | 0 | 100.0 % | 100.0 % |
-| MetalFX | 391 | 390 | 1 | 0 | 0 | 100.0 % | 99.7 % |
-| **All the methods** | 2,968 | 2,902 | 24 | 42 | 0 | 98.6 % | 99.2 % |
+| MetalFX | 391 | 391 | 0 | 0 | 0 | 100.0 % | 100.0 % |
+| **All the methods** | 2,968 | 2,926 | 0 | 42 | 0 | 98.6 % | 100.0 % |
 | C functions | 8 | 8 | 0 | 0 | 0 | 100.0 % | 100.0 % |
-| Constants | 35 | 24 | 6 | 5 | 0 | 85.7 % | 82.9 % |
+| Constants | 35 | 30 | 0 | 5 | 0 | 85.7 % | 100.0 % |
 | Structs | 43 | 25 | 1 | 17 | 0 | 60.5 % | 97.7 % |
 | Enum values | 911 | 911 | 0 | 0 | 0 | 100.0 % | 100.0 % |
 
 ### Not in this binding
 
-- CAMetalDisplayLink: `-addToRunLoop:forMode:`, `-delegate`, `-initWithMetalLayer:`, `-invalidate`, `-isPaused`, `-preferredFrameLatency`, `-preferredFrameRateRange`, `-removeFromRunLoop:forMode:`, `-setDelegate:`, `-setPaused:`, `-setPreferredFrameLatency:`, `-setPreferredFrameRateRange:`
-- CAMetalDisplayLinkDelegate: `-metalDisplayLink:needsUpdate:`
-- CAMetalDisplayLinkUpdate: `-drawable`, `-targetPresentationTimestamp`, `-targetTimestamp`
-- CAMetalLayer: `-EDRMetadata`, `-developerHUDProperties`, `-preferredDevice`, `-presentsWithTransaction`, `-setDeveloperHUDProperties:`, `-setEDRMetadata:`, `-setPresentsWithTransaction:`
-- MTLFXTemporalScalerBase: `-reactiveMaskTextureFormat`
-- Constants: `MTL4CommandQueueErrorDomain`, `MTLCaptureErrorDomain`, `MTLCommandBufferErrorDomain`, `MTLDeviceErrorDomain`, `MTLDynamicLibraryDomain`, `MTLLibraryErrorDomain`
-- Structs: `MTLCoordinate2D`
+- `MTLCoordinate2D`: another name of `MTLSamplePosition`, which is the one that the methods have.
 
 ### Not in .NET for iOS and macOS
 
@@ -49,25 +43,19 @@ Written by `dotnet run --project MetalGen` from the inventories of this folder: 
 
 | | Apple | Both | Only .NET for iOS and macOS | Only this binding | Neither | .NET for iOS and macOS | This binding |
 |---|---|---|---|---|---|---|---|
-| CAMetalLayer and CAMetalDisplayLink | 43 | 20 | 23 | 0 | 0 | 100.0 % | 46.5 % |
+| CAMetalLayer and CAMetalDisplayLink | 43 | 43 | 0 | 0 | 0 | 100.0 % | 100.0 % |
 | Metal | 1,884 | 1,842 | 0 | 42 | 0 | 97.8 % | 100.0 % |
 | Metal 4 | 628 | 628 | 0 | 0 | 0 | 100.0 % | 100.0 % |
-| MetalFX | 391 | 390 | 1 | 0 | 0 | 100.0 % | 99.7 % |
-| **All the methods** | 2,946 | 2,880 | 24 | 42 | 0 | 98.6 % | 99.2 % |
+| MetalFX | 391 | 391 | 0 | 0 | 0 | 100.0 % | 100.0 % |
+| **All the methods** | 2,946 | 2,904 | 0 | 42 | 0 | 98.6 % | 100.0 % |
 | C functions | 6 | 6 | 0 | 0 | 0 | 100.0 % | 100.0 % |
-| Constants | 32 | 24 | 6 | 2 | 0 | 93.8 % | 81.3 % |
+| Constants | 32 | 30 | 0 | 2 | 0 | 93.8 % | 100.0 % |
 | Structs | 43 | 24 | 1 | 18 | 0 | 58.1 % | 97.7 % |
 | Enum values | 910 | 910 | 0 | 0 | 0 | 100.0 % | 100.0 % |
 
 ### Not in this binding
 
-- CAMetalDisplayLink: `-addToRunLoop:forMode:`, `-delegate`, `-initWithMetalLayer:`, `-invalidate`, `-isPaused`, `-preferredFrameLatency`, `-preferredFrameRateRange`, `-removeFromRunLoop:forMode:`, `-setDelegate:`, `-setPaused:`, `-setPreferredFrameLatency:`, `-setPreferredFrameRateRange:`
-- CAMetalDisplayLinkDelegate: `-metalDisplayLink:needsUpdate:`
-- CAMetalDisplayLinkUpdate: `-drawable`, `-targetPresentationTimestamp`, `-targetTimestamp`
-- CAMetalLayer: `-EDRMetadata`, `-developerHUDProperties`, `-preferredDevice`, `-presentsWithTransaction`, `-setDeveloperHUDProperties:`, `-setEDRMetadata:`, `-setPresentsWithTransaction:`
-- MTLFXTemporalScalerBase: `-reactiveMaskTextureFormat`
-- Constants: `MTL4CommandQueueErrorDomain`, `MTLCaptureErrorDomain`, `MTLCommandBufferErrorDomain`, `MTLDeviceErrorDomain`, `MTLDynamicLibraryDomain`, `MTLLibraryErrorDomain`
-- Structs: `MTLCoordinate2D`
+- `MTLCoordinate2D`: another name of `MTLSamplePosition`, which is the one that the methods have.
 
 ### Not in .NET for iOS and macOS
 

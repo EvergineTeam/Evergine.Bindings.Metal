@@ -97,6 +97,15 @@ public sealed unsafe partial class MetalHeaders
             this.classes[i] = this.classes[i] with { Methods = this.classes[i].Methods.Where(m => m.Selector != selector).ToArray() };
         }
 
+        var repeated = Corrections.AddedClasses.Select(c => c.Name).Intersect(this.classes.Select(c => c.Name))
+            .Concat(Corrections.AddedConstants.Intersect(this.constants).Select(c => c.Namespace + c.Name)).ToArray();
+        if (repeated.Length > 0)
+        {
+            throw new GenerationException($"metal-cpp already has {string.Join(", ", repeated)}: delete it from Corrections.");
+        }
+
+        this.classes.AddRange(Corrections.AddedClasses);
+        this.constants.AddRange(Corrections.AddedConstants);
         foreach (var method in Corrections.Added)
         {
             var i = this.classes.FindIndex(c => c.Name == method.Owner && c.Methods.All(m => m.Selector != method.Selector));

@@ -6,6 +6,14 @@ using System.Text.Json;
 namespace MetalGen;
 
 /// <summary>
+/// Something that an SDK declares, and which bindings have it.
+/// </summary>
+public sealed record CoverageElement(string Area, string Owner, string Name, bool Microsoft, bool Evergine)
+{
+    public bool IsMethod => this.Name[0] is '+' or '-';
+}
+
+/// <summary>
 /// Writes Coverage/COVERAGE.md, which compares this binding and the one of .NET for iOS and macOS
 /// with everything that the SDKs of Apple declare.
 /// </summary>
@@ -13,14 +21,8 @@ public static class CoverageReport
 {
     private static readonly string[] Inherited = ["init", "initWithCoder:", "copyWithZone:", "encodeWithCoder:"];
 
-    /// <summary>
-    /// A member counts for a binding when it is in the class or in something the class inherits from.
-    /// The binding of .NET changes the names of the values of the enums and the case of some types, so
-    /// the values are compared by their number, and the types without looking at the case.
-    /// </summary>
     public static string Generate(string folder)
     {
-        var evergine = Read(folder, "evergine");
         var report = new StringBuilder();
         report.Append("# Coverage\n\n");
         report.Append($"What the SDKs 27.3 of Apple declare, compared with this binding and with .NET for iOS and macOS {Read(folder, "microsoft-macos").Version}.\n");
@@ -33,63 +35,81 @@ public static class CoverageReport
 
         foreach (var (platform, title) in new[] { ("macos", "macOS"), ("ios", "iOS") })
         {
-            var sdk = Sdk.Read(Path.Combine(folder, $"sdk-{platform}.json"));
-            var microsoft = Read(folder, $"microsoft-{platform}");
-            var methods = new List<(string Area, string Owner, string Name, bool Microsoft, bool Evergine)>();
-            foreach (var (name, type) in sdk.Classes.Where(c => !c.Key.StartsWith("NS", StringComparison.Ordinal)))
-            {
-                var area = name.StartsWith("CA", StringComparison.Ordinal) ? "CAMetalLayer and CAMetalDisplayLink" : name.Contains("FX") ? "MetalFX" : name.StartsWith("MTL4", StringComparison.Ordinal) ? "Metal 4" : "Metal";
-                var family = sdk.Family(name).ToArray();
-                methods.AddRange(type.Methods.Keys.Where(m => !Inherited.Contains(m[1..])).Select(m => (
-                    area,
-                    name,
-                    m,
-                    family.Any(f => microsoft.Classes.TryGetValue(f, out var known) && (known.Contains(m) || known.Contains('?' + m[1..]))),
-                    family.Any(f => evergine.Classes.TryGetValue(f, out var known) && known.Contains(m)))));
-            }
-
-            var values = microsoft.Enums.ToDictionary(e => e.Key, e => e.Value.Values.ToHashSet(), StringComparer.OrdinalIgnoreCase);
-            var others = Compare("C functions", sdk.Functions.Keys.Where(f => !f.Contains("Make")), microsoft.Functions, evergine.Functions)
-                .Concat(Compare("Constants", sdk.Constants.Keys, microsoft.Constants, evergine.Constants))
-                .Concat(Compare("Structs", sdk.Structs.Keys, microsoft.Structs.Keys, evergine.Structs.Keys))
-                .Concat(sdk.Enums.Where(e => !e.Key.StartsWith("NS", StringComparison.Ordinal)).SelectMany(e => e.Value.Select(v => (
-                    Area: "Enum values",
-                    Owner: e.Key,
-                    Name: v.Key,
-                    Microsoft: v.Value != null && values.TryGetValue(e.Key, out var known) && known.Contains(v.Value.Value),
-                    Evergine: evergine.Enums.TryGetValue(e.Key, out var members) && members.ContainsKey(v.Key)))))
-                .ToArray();
-
+            var elements = Elements(folder, platform);
             report.Append($"\n## {title}\n\n");
             report.Append("| | Apple | Both | Only .NET for iOS and macOS | Only this binding | Neither | .NET for iOS and macOS | This binding |\n|---|---|---|---|---|---|---|---|\n");
-            foreach (var group in methods.OrderBy(e => e.Area, StringComparer.Ordinal).Concat(methods.Select(e => e with { Area = "**All the methods**" })).Concat(others).GroupBy(e => e.Area))
+            foreach (var group in elements.Where(e => e.IsMethod).OrderBy(e => e.Area, StringComparer.Ordinal)
+                .Concat(elements.Where(e => e.IsMethod).Select(e => e with { Area = "**All the methods**" }))
+                .Concat(elements.Where(e => !e.IsMethod))
+                .GroupBy(e => e.Area))
             {
                 double total = group.Count();
                 report.Append(CultureInfo.InvariantCulture, $"| {group.Key} | {total:N0} | {group.Count(e => e.Microsoft && e.Evergine):N0} | {group.Count(e => e.Microsoft && !e.Evergine):N0} | {group.Count(e => !e.Microsoft && e.Evergine):N0} | {group.Count(e => !e.Microsoft && !e.Evergine):N0} | {group.Count(e => e.Microsoft) / total * 100:0.0} % | {group.Count(e => e.Evergine) / total * 100:0.0} % |\n");
             }
 
-            foreach (var (heading, missing) in new[]
+            report.Append("\n### Not in this binding\n\n");
+            foreach (var element in elements.Where(e => !e.Evergine))
             {
-                ("Not in this binding", methods.Concat(others).Where(e => !e.Evergine)),
-                ("Not in .NET for iOS and macOS", methods.Concat(others).Where(e => !e.Microsoft)),
-            })
+                report.Append($"- `{element.Name}`: {Corrections.LeftOut.GetValueOrDefault(element.Name, "missing")}.\n");
+            }
+
+            report.Append("\n### Not in .NET for iOS and macOS\n\n");
+            foreach (var owner in elements.Where(e => !e.Microsoft).GroupBy(e => e.Owner))
             {
-                report.Append($"\n### {heading}\n\n");
-                foreach (var owner in missing.GroupBy(e => e.Owner))
-                {
-                    report.Append($"- {owner.Key}: {string.Join(", ", owner.Select(e => $"`{e.Name}`"))}\n");
-                }
+                report.Append($"- {owner.Key}: {string.Join(", ", owner.Select(e => $"`{e.Name}`"))}\n");
             }
         }
 
         return report.ToString();
     }
 
+    /// <summary>
+    /// Everything that an SDK declares, and who has it. A member counts for a binding when it is in
+    /// the class or in something the class inherits from. The binding of .NET changes the names of the
+    /// values of the enums and the case of some types, so the values are compared by their number, and
+    /// the types without looking at the case.
+    /// </summary>
+    public static CoverageElement[] Elements(string folder, string platform)
+    {
+        var sdk = Sdk.Read(Path.Combine(folder, $"sdk-{platform}.json"));
+        var microsoft = Read(folder, $"microsoft-{platform}");
+        var evergine = Read(folder, "evergine");
+        var elements = new List<CoverageElement>();
+        foreach (var (name, type) in sdk.Classes.Where(c => !c.Key.StartsWith("NS", StringComparison.Ordinal)))
+        {
+            var area = name.StartsWith("CA", StringComparison.Ordinal) ? "CAMetalLayer and CAMetalDisplayLink" : name.Contains("FX") ? "MetalFX" : name.StartsWith("MTL4", StringComparison.Ordinal) ? "Metal 4" : "Metal";
+            var family = sdk.Family(name).ToArray();
+            elements.AddRange(type.Methods.Keys.Where(m => !Inherited.Contains(m[1..])).Select(m => new CoverageElement(
+                area,
+                name,
+                m,
+                family.Any(f => microsoft.Classes.TryGetValue(f, out var known) && (known.Contains(m) || known.Contains('?' + m[1..]))),
+                family.Any(f => evergine.Classes.TryGetValue(f, out var known) && known.Contains(m)))));
+        }
+
+        foreach (var (area, names, theirs, ours) in new (string, IEnumerable<string>, IEnumerable<string>, IEnumerable<string>)[]
+        {
+            ("C functions", sdk.Functions.Keys.Where(f => !f.Contains("Make")), microsoft.Functions, evergine.Functions),
+            ("Constants", sdk.Constants.Keys, microsoft.Constants, evergine.Constants),
+            ("Structs", sdk.Structs.Keys, microsoft.Structs.Keys, evergine.Structs.Keys),
+        })
+        {
+            elements.AddRange(names.Where(n => !n.StartsWith("NS", StringComparison.Ordinal))
+                .Select(n => new CoverageElement(area, area, n, theirs.Contains(n, StringComparer.OrdinalIgnoreCase), ours.Contains(n))));
+        }
+
+        var values = microsoft.Enums.ToDictionary(e => e.Key, e => e.Value.Values.ToHashSet(), StringComparer.OrdinalIgnoreCase);
+        elements.AddRange(sdk.Enums.Where(e => !e.Key.StartsWith("NS", StringComparison.Ordinal)).SelectMany(e => e.Value.Select(v => new CoverageElement(
+            "Enum values",
+            e.Key,
+            v.Key,
+            v.Value != null && values.TryGetValue(e.Key, out var known) && known.Contains(v.Value.Value),
+            evergine.Enums.TryGetValue(e.Key, out var members) && members.ContainsKey(v.Key)))));
+        return elements.ToArray();
+    }
+
     private static Binding Read(string folder, string name) =>
         JsonSerializer.Deserialize<Binding>(File.ReadAllText(Path.Combine(folder, $"{name}.json")), JsonSerializerOptions.Web)!;
-
-    private static IEnumerable<(string Area, string Owner, string Name, bool Microsoft, bool Evergine)> Compare(string area, IEnumerable<string> names, IEnumerable<string> microsoft, IEnumerable<string> evergine) =>
-        names.Where(n => !n.StartsWith("NS", StringComparison.Ordinal)).Select(n => (area, area, n, microsoft.Contains(n, StringComparer.OrdinalIgnoreCase), evergine.Contains(n)));
 
     private sealed record Binding(
         string? Version,
