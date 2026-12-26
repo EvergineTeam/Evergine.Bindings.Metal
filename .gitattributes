@@ -2,3 +2,4 @@ MetalGen/Headers/metal-cpp/** -text linguist-vendored
 *.sh text eol=lf
 Evergine.Bindings.Metal/Generated/** text eol=lf linguist-generated
 Coverage/*.json text eol=lf linguist-generated
+Coverage/COVERAGE.md text eol=lf linguist-generated

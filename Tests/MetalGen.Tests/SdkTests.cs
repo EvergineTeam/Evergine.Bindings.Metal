@@ -1,6 +1,5 @@
 #nullable enable
 using System.Text;
-using System.Text.Json;
 using Xunit;
 
 namespace MetalGen.Tests;
@@ -25,7 +24,7 @@ public class SdkTests
         foreach (var method in Headers.Classes.SelectMany(c => c.Methods))
         {
             var selector = $"{(method.IsStatic ? '+' : '-')}{method.Selector}";
-            var declarations = Sdks.Select(s => (Platform: s.Key, Encoding: Find(s.Value, method.Owner, selector))).Where(d => d.Encoding != null).ToArray();
+            var declarations = Sdks.Select(s => (Platform: s.Key, Encoding: s.Value.Family(method.Owner).Select(f => s.Value.Classes.GetValueOrDefault(f)?.Methods.GetValueOrDefault(selector)?.Encoding).FirstOrDefault(e => e != null))).Where(d => d.Encoding != null).ToArray();
             if (declarations.Length == 0 && method.Name is not ("alloc" or "init" or "layer"))
             {
                 wrong.Add($"{method.Owner} {selector} is not in any SDK");
@@ -89,19 +88,7 @@ public class SdkTests
             root = root.Parent!;
         }
 
-        return JsonSerializer.Deserialize<Sdk>(File.ReadAllText(Path.Combine(root.FullName, "Coverage", $"sdk-{platform}.json")), JsonSerializerOptions.Web)!;
-    }
-
-    private static string? Find(Sdk sdk, string type, string selector)
-    {
-        if (!sdk.Classes.TryGetValue(type, out var declaration))
-        {
-            return null;
-        }
-
-        return declaration.Methods.TryGetValue(selector, out var method)
-            ? method.Encoding
-            : declaration.Bases.Where(b => b != type).Select(b => Find(sdk, b, selector)).FirstOrDefault(e => e != null);
+        return Sdk.Read(Path.Combine(root.FullName, "Coverage", $"sdk-{platform}.json"));
     }
 
     /// <summary>
@@ -233,17 +220,4 @@ public class SdkTests
                 return type.ToString();
         }
     }
-
-    private sealed record Member(string Encoding, string? Introduced, string? Deprecated);
-
-    private sealed record Class(string[] Bases, Dictionary<string, Member> Methods);
-
-    private sealed record Struct(string Encoding, long Size);
-
-    private sealed record Sdk(
-        Dictionary<string, Class> Classes,
-        Dictionary<string, Member> Functions,
-        Dictionary<string, Member> Constants,
-        Dictionary<string, Dictionary<string, long?>> Enums,
-        Dictionary<string, Struct> Structs);
 }

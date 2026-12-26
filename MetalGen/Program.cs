@@ -51,7 +51,9 @@ internal static class Program
             File.WriteAllText(path, content);
         }
 
-        File.WriteAllText(Path.Combine(root.CreateSubdirectory("Coverage").FullName, "evergine.json"), inventory);
+        var coverage = Path.Combine(root.FullName, "Coverage");
+        File.WriteAllText(Path.Combine(coverage, "evergine.json"), inventory);
+        File.WriteAllText(Path.Combine(coverage, "COVERAGE.md"), CoverageReport.Generate(coverage));
         Console.WriteLine($"{files.Count} files written to {output}");
         return 0;
     }
