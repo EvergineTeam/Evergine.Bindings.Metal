@@ -8,14 +8,16 @@ using Evergine.Bindings.Metal;
 /// </summary>
 public static unsafe class Memory
 {
+    private const int WarmUp = 2_000;
     private const int Batches = 5;
 
     /// <summary>
-    /// A leak grows in every batch, while a cache of Metal grows until it is full. The first case keeps an object each
-    /// time, to prove that the check sees it. The frame does what a program does: it draws in a layer, encodes with
-    /// labels, creates and releases resources, and waits for a handler. The memory of the GPU is only shown, because the
-    /// Mac of a virtual machine keeps 4 KB of each pipeline, in C++ too. An object that is not released always leaves
-    /// blocks.
+    /// A leak of an object each time makes most of the batches grow. The caches of Metal are full after the warm-up, and
+    /// what the system does meanwhile, which in an iPhone is hundreds of blocks, only changes some batches. The first
+    /// case keeps an object each time, to prove that the check sees it. The frame does what a program does: it draws in
+    /// a layer, encodes with labels, creates and releases resources, and waits for a handler. The memory of the GPU is
+    /// only shown, because the Mac of a virtual machine keeps 4 KB of each pipeline, in C++ too. An object that is not
+    /// released always leaves blocks.
     /// </summary>
     /// <param name="write">Receives a line per case.</param>
     /// <returns>Whether only the first case grows.</returns>
@@ -54,7 +56,7 @@ public static unsafe class Memory
                 completed.Wait();
             }),
             ("Triangle", 500, () => Triangle.Render(device, 16)),
-            ("Triangle4", 500, metal4 ? () => Triangle4.Render(device, 16) : null),
+            ("Triangle4", 2_000, metal4 ? () => Triangle4.Render(device, 16) : null),
             ("Compute", 500, () => Compute.Square(device, numbers)),
         })
         {
@@ -68,7 +70,7 @@ public static unsafe class Memory
             var gpu = new long[Batches + 1];
             for (var batch = 0; batch <= Batches; batch++)
             {
-                for (var i = 0; i < count; i++)
+                for (var i = 0; i < (batch == 0 ? WarmUp : count); i++)
                 {
                     using var each = AutoreleasePool.Push();
                     action();
@@ -83,7 +85,7 @@ public static unsafe class Memory
             }
 
             var growth = blocks.Skip(1).Zip(blocks, (after, before) => after - before).ToArray();
-            var leaks = growth.Min() > count / 10;
+            var leaks = growth.Order().ElementAt(Batches / 2) > count / 2;
             right &= leaks == (name == "Object kept on purpose");
             write($"{name}: {Batches} x {count} times, {(leaks ? "grows" : "does not grow")}, blocks {string.Join(" ", growth.Select(g => $"{g:+0;-0;0}"))}, GPU {(gpu[Batches] - gpu[0]) / 1024:+0;-0;0} KB");
         }

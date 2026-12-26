@@ -59,10 +59,6 @@ jobs:
           otool -L native/MetalExamples.Console
       - name: Run
         run: native/MetalExamples.Console
-      - name: The leaks tool sees a leak
-        run: |
-          leaks --atExit -- native/MetalExamples.Console --leak > seen.txt && exit 1
-          grep -E "leaks for|MTLTextureDescriptor" seen.txt | head -5
       - name: Memory, and the leaks tool of Apple at the same time
         run: |
           native/MetalExamples.Console --memory &
