@@ -1,0 +1,187 @@
+# label: mac app net11.0
+# device: Apple Paravirtual device
+# runtime: .NET 11.0.1, macOS 26.7.3, Arm64
+# mono: False, jit: True
+# warmup 1
+# warmup 2
+label,pass,id,variant,operation,unit,median,p10,p90,managed_bytes
+mac app net11.0,1,A,"Microsoft binding",Length,ns/call,298.080,273.200,427.200,4472
+mac app net11.0,1,C,"Function pointer",Length,ns/call,9.660,6.200,19.760,0
+mac app net11.0,1,D,"DllImport",Length,ns/call,226.940,214.800,362.540,0
+mac app net11.0,1,E,"C wrapper",Length,ns/call,12.260,8.900,21.380,0
+mac app net11.0,1,F,"C++ with metal-cpp",Length,ns/call,4.060,3.880,4.920,0
+mac app net11.0,1,G,"Function pointer, no GC transition",Length,ns/call,8.140,6.160,10.620,0
+mac app net11.0,1,A,"Microsoft binding",SetVertexBuffer,ns/call,414.440,383.000,848.300,4472
+mac app net11.0,1,C,"Function pointer",SetVertexBuffer,ns/call,56.040,51.240,99.800,0
+mac app net11.0,1,D,"DllImport",SetVertexBuffer,ns/call,324.000,298.180,471.340,0
+mac app net11.0,1,E,"C wrapper",SetVertexBuffer,ns/call,61.540,54.220,98.220,0
+mac app net11.0,1,F,"C++ with metal-cpp",SetVertexBuffer,ns/call,57.120,51.600,93.060,0
+mac app net11.0,1,G,"Function pointer, no GC transition",SetVertexBuffer,ns/call,55.260,51.040,95.500,0
+mac app net11.0,1,A,"Microsoft binding",SetFragmentTexture,ns/call,384.540,350.720,477.020,4472
+mac app net11.0,1,C,"Function pointer",SetFragmentTexture,ns/call,46.320,43.720,82.600,0
+mac app net11.0,1,D,"DllImport",SetFragmentTexture,ns/call,297.300,267.060,434.640,0
+mac app net11.0,1,E,"C wrapper",SetFragmentTexture,ns/call,51.040,46.180,79.400,0
+mac app net11.0,1,F,"C++ with metal-cpp",SetFragmentTexture,ns/call,45.800,43.040,52.400,0
+mac app net11.0,1,G,"Function pointer, no GC transition",SetFragmentTexture,ns/call,47.060,42.980,54.340,0
+mac app net11.0,1,A,"Microsoft binding",SetViewport,ns/call,452.960,354.440,946.180,4472
+mac app net11.0,1,C,"Function pointer",SetViewport,ns/call,40.700,29.240,64.100,0
+mac app net11.0,1,D,"DllImport",SetViewport,ns/call,337.440,295.240,894.700,0
+mac app net11.0,1,E,"C wrapper",SetViewport,ns/call,38.920,31.520,73.520,0
+mac app net11.0,1,F,"C++ with metal-cpp",SetViewport,ns/call,32.240,28.260,63.580,0
+mac app net11.0,1,G,"Function pointer, no GC transition",SetViewport,ns/call,49.720,28.160,105.400,0
+mac app net11.0,1,A,"Microsoft binding",DrawIndexed,ns/call,522.360,426.540,1094.000,4472
+mac app net11.0,1,C,"Function pointer",DrawIndexed,ns/call,61.820,53.900,95.900,0
+mac app net11.0,1,D,"DllImport",DrawIndexed,ns/call,370.980,326.820,832.540,0
+mac app net11.0,1,E,"C wrapper",DrawIndexed,ns/call,60.260,55.760,99.540,0
+mac app net11.0,1,F,"C++ with metal-cpp",DrawIndexed,ns/call,58.240,53.820,94.380,0
+mac app net11.0,1,G,"Function pointer, no GC transition",DrawIndexed,ns/call,59.480,53.200,95.600,0
+mac app net11.0,1,A,"Microsoft binding",Frame5000,ms,20.071,18.011,29.123,6360
+mac app net11.0,1,C,"Function pointer",Frame5000,ms,2.407,2.192,4.561,0
+mac app net11.0,1,D,"DllImport",Frame5000,ms,15.739,13.195,24.214,0
+mac app net11.0,1,E,"C wrapper",Frame5000,ms,2.449,2.242,4.636,0
+mac app net11.0,1,F,"C++ with metal-cpp",Frame5000,ms,2.365,2.149,3.920,0
+mac app net11.0,1,G,"Function pointer, no GC transition",Frame5000,ms,2.470,2.204,3.791,0
+mac app net11.0,2,A,"Microsoft binding",Length,ns/call,288.660,259.180,316.820,4472
+mac app net11.0,2,C,"Function pointer",Length,ns/call,6.400,6.020,8.240,0
+mac app net11.0,2,D,"DllImport",Length,ns/call,223.880,197.240,256.820,0
+mac app net11.0,2,E,"C wrapper",Length,ns/call,9.300,8.600,12.560,0
+mac app net11.0,2,F,"C++ with metal-cpp",Length,ns/call,4.260,3.880,5.560,0
+mac app net11.0,2,G,"Function pointer, no GC transition",Length,ns/call,6.520,5.780,12.640,0
+mac app net11.0,2,A,"Microsoft binding",SetVertexBuffer,ns/call,402.940,375.640,690.100,4472
+mac app net11.0,2,C,"Function pointer",SetVertexBuffer,ns/call,56.340,51.620,95.300,0
+mac app net11.0,2,D,"DllImport",SetVertexBuffer,ns/call,321.740,303.040,517.700,0
+mac app net11.0,2,E,"C wrapper",SetVertexBuffer,ns/call,59.140,54.760,98.240,0
+mac app net11.0,2,F,"C++ with metal-cpp",SetVertexBuffer,ns/call,55.620,51.800,92.100,0
+mac app net11.0,2,G,"Function pointer, no GC transition",SetVertexBuffer,ns/call,55.600,51.160,92.680,0
+mac app net11.0,2,A,"Microsoft binding",SetFragmentTexture,ns/call,384.540,363.760,433.480,4472
+mac app net11.0,2,C,"Function pointer",SetFragmentTexture,ns/call,48.040,44.400,83.300,0
+mac app net11.0,2,D,"DllImport",SetFragmentTexture,ns/call,303.100,291.440,464.760,0
+mac app net11.0,2,E,"C wrapper",SetFragmentTexture,ns/call,50.260,45.920,64.800,0
+mac app net11.0,2,F,"C++ with metal-cpp",SetFragmentTexture,ns/call,47.420,43.980,83.880,0
+mac app net11.0,2,G,"Function pointer, no GC transition",SetFragmentTexture,ns/call,48.780,43.780,68.080,0
+mac app net11.0,2,A,"Microsoft binding",SetViewport,ns/call,371.500,353.820,777.800,4472
+mac app net11.0,2,C,"Function pointer",SetViewport,ns/call,31.640,28.540,61.000,0
+mac app net11.0,2,D,"DllImport",SetViewport,ns/call,308.900,291.940,516.640,0
+mac app net11.0,2,E,"C wrapper",SetViewport,ns/call,34.400,31.440,66.300,0
+mac app net11.0,2,F,"C++ with metal-cpp",SetViewport,ns/call,32.200,28.440,59.540,0
+mac app net11.0,2,G,"Function pointer, no GC transition",SetViewport,ns/call,31.840,28.500,60.060,0
+mac app net11.0,2,A,"Microsoft binding",DrawIndexed,ns/call,439.180,420.680,793.440,4472
+mac app net11.0,2,C,"Function pointer",DrawIndexed,ns/call,61.060,52.900,96.340,0
+mac app net11.0,2,D,"DllImport",DrawIndexed,ns/call,348.840,316.080,728.580,0
+mac app net11.0,2,E,"C wrapper",DrawIndexed,ns/call,61.960,55.620,98.460,0
+mac app net11.0,2,F,"C++ with metal-cpp",DrawIndexed,ns/call,59.380,53.200,95.640,0
+mac app net11.0,2,G,"Function pointer, no GC transition",DrawIndexed,ns/call,59.800,54.640,96.380,0
+mac app net11.0,2,A,"Microsoft binding",Frame5000,ms,17.977,15.861,25.750,6490
+mac app net11.0,2,C,"Function pointer",Frame5000,ms,2.234,2.014,2.933,0
+mac app net11.0,2,D,"DllImport",Frame5000,ms,13.543,12.308,20.529,0
+mac app net11.0,2,E,"C wrapper",Frame5000,ms,2.304,2.043,3.157,0
+mac app net11.0,2,F,"C++ with metal-cpp",Frame5000,ms,2.210,2.007,2.487,0
+mac app net11.0,2,G,"Function pointer, no GC transition",Frame5000,ms,2.211,1.975,2.483,0
+mac app net11.0,3,A,"Microsoft binding",Length,ns/call,267.900,247.300,288.120,4472
+mac app net11.0,3,C,"Function pointer",Length,ns/call,6.500,5.980,7.100,0
+mac app net11.0,3,D,"DllImport",Length,ns/call,210.540,196.240,229.160,0
+mac app net11.0,3,E,"C wrapper",Length,ns/call,9.380,8.620,10.180,0
+mac app net11.0,3,F,"C++ with metal-cpp",Length,ns/call,4.300,3.900,4.920,0
+mac app net11.0,3,G,"Function pointer, no GC transition",Length,ns/call,6.260,5.700,7.220,0
+mac app net11.0,3,A,"Microsoft binding",SetVertexBuffer,ns/call,389.900,370.900,425.980,4472
+mac app net11.0,3,C,"Function pointer",SetVertexBuffer,ns/call,53.100,48.480,59.700,0
+mac app net11.0,3,D,"DllImport",SetVertexBuffer,ns/call,303.060,284.780,436.840,0
+mac app net11.0,3,E,"C wrapper",SetVertexBuffer,ns/call,57.860,52.400,97.300,0
+mac app net11.0,3,F,"C++ with metal-cpp",SetVertexBuffer,ns/call,53.560,49.420,61.540,0
+mac app net11.0,3,G,"Function pointer, no GC transition",SetVertexBuffer,ns/call,53.080,48.860,60.100,0
+mac app net11.0,3,A,"Microsoft binding",SetFragmentTexture,ns/call,404.940,368.360,699.960,4472
+mac app net11.0,3,C,"Function pointer",SetFragmentTexture,ns/call,49.020,45.860,83.380,0
+mac app net11.0,3,D,"DllImport",SetFragmentTexture,ns/call,317.300,288.920,585.640,0
+mac app net11.0,3,E,"C wrapper",SetFragmentTexture,ns/call,51.340,46.240,89.200,0
+mac app net11.0,3,F,"C++ with metal-cpp",SetFragmentTexture,ns/call,46.380,43.180,81.200,0
+mac app net11.0,3,G,"Function pointer, no GC transition",SetFragmentTexture,ns/call,48.780,43.660,82.640,0
+mac app net11.0,3,A,"Microsoft binding",SetViewport,ns/call,358.740,340.340,499.580,4472
+mac app net11.0,3,C,"Function pointer",SetViewport,ns/call,31.020,28.420,62.540,0
+mac app net11.0,3,D,"DllImport",SetViewport,ns/call,294.260,281.020,404.740,0
+mac app net11.0,3,E,"C wrapper",SetViewport,ns/call,32.640,31.020,65.680,0
+mac app net11.0,3,F,"C++ with metal-cpp",SetViewport,ns/call,30.680,27.740,57.940,0
+mac app net11.0,3,G,"Function pointer, no GC transition",SetViewport,ns/call,29.500,27.520,35.600,0
+mac app net11.0,3,A,"Microsoft binding",DrawIndexed,ns/call,432.120,411.080,492.940,4472
+mac app net11.0,3,C,"Function pointer",DrawIndexed,ns/call,58.340,52.660,95.780,0
+mac app net11.0,3,D,"DllImport",DrawIndexed,ns/call,337.140,307.340,553.180,0
+mac app net11.0,3,E,"C wrapper",DrawIndexed,ns/call,60.020,55.700,97.040,0
+mac app net11.0,3,F,"C++ with metal-cpp",DrawIndexed,ns/call,58.100,53.100,94.720,0
+mac app net11.0,3,G,"Function pointer, no GC transition",DrawIndexed,ns/call,56.700,52.980,96.100,0
+mac app net11.0,3,A,"Microsoft binding",Frame5000,ms,18.218,17.038,27.525,6360
+mac app net11.0,3,C,"Function pointer",Frame5000,ms,2.314,2.139,4.375,0
+mac app net11.0,3,D,"DllImport",Frame5000,ms,13.904,12.523,19.634,0
+mac app net11.0,3,E,"C wrapper",Frame5000,ms,2.351,2.175,2.985,0
+mac app net11.0,3,F,"C++ with metal-cpp",Frame5000,ms,2.368,2.149,4.404,0
+mac app net11.0,3,G,"Function pointer, no GC transition",Frame5000,ms,2.300,2.128,3.744,0
+mac app net11.0,4,A,"Microsoft binding",Length,ns/call,284.220,257.000,382.700,4472
+mac app net11.0,4,C,"Function pointer",Length,ns/call,6.460,6.020,7.800,0
+mac app net11.0,4,D,"DllImport",Length,ns/call,223.700,202.900,237.540,0
+mac app net11.0,4,E,"C wrapper",Length,ns/call,9.300,8.760,11.920,0
+mac app net11.0,4,F,"C++ with metal-cpp",Length,ns/call,4.300,3.880,4.960,0
+mac app net11.0,4,G,"Function pointer, no GC transition",Length,ns/call,6.300,5.760,7.260,0
+mac app net11.0,4,A,"Microsoft binding",SetVertexBuffer,ns/call,397.840,342.600,626.660,4472
+mac app net11.0,4,C,"Function pointer",SetVertexBuffer,ns/call,54.020,49.460,94.180,0
+mac app net11.0,4,D,"DllImport",SetVertexBuffer,ns/call,312.840,288.820,396.880,0
+mac app net11.0,4,E,"C wrapper",SetVertexBuffer,ns/call,58.140,53.640,97.100,0
+mac app net11.0,4,F,"C++ with metal-cpp",SetVertexBuffer,ns/call,53.540,50.440,61.440,0
+mac app net11.0,4,G,"Function pointer, no GC transition",SetVertexBuffer,ns/call,53.500,49.400,82.540,0
+mac app net11.0,4,A,"Microsoft binding",SetFragmentTexture,ns/call,381.200,339.440,622.480,4472
+mac app net11.0,4,C,"Function pointer",SetFragmentTexture,ns/call,47.740,43.200,84.540,0
+mac app net11.0,4,D,"DllImport",SetFragmentTexture,ns/call,301.280,272.500,666.720,0
+mac app net11.0,4,E,"C wrapper",SetFragmentTexture,ns/call,48.460,44.180,87.060,0
+mac app net11.0,4,F,"C++ with metal-cpp",SetFragmentTexture,ns/call,44.900,42.560,81.960,0
+mac app net11.0,4,G,"Function pointer, no GC transition",SetFragmentTexture,ns/call,45.360,43.020,52.200,0
+mac app net11.0,4,A,"Microsoft binding",SetViewport,ns/call,358.080,330.060,440.480,4472
+mac app net11.0,4,C,"Function pointer",SetViewport,ns/call,30.120,27.640,33.640,0
+mac app net11.0,4,D,"DllImport",SetViewport,ns/call,292.120,277.060,351.300,0
+mac app net11.0,4,E,"C wrapper",SetViewport,ns/call,32.560,30.700,37.800,0
+mac app net11.0,4,F,"C++ with metal-cpp",SetViewport,ns/call,28.900,27.240,33.940,0
+mac app net11.0,4,G,"Function pointer, no GC transition",SetViewport,ns/call,29.040,27.280,33.300,0
+mac app net11.0,4,A,"Microsoft binding",DrawIndexed,ns/call,432.460,383.560,606.500,4472
+mac app net11.0,4,C,"Function pointer",DrawIndexed,ns/call,54.900,52.260,92.940,0
+mac app net11.0,4,D,"DllImport",DrawIndexed,ns/call,319.800,288.520,435.600,0
+mac app net11.0,4,E,"C wrapper",DrawIndexed,ns/call,58.040,53.540,65.060,0
+mac app net11.0,4,F,"C++ with metal-cpp",DrawIndexed,ns/call,54.540,51.220,71.920,0
+mac app net11.0,4,G,"Function pointer, no GC transition",DrawIndexed,ns/call,55.600,50.540,96.680,0
+mac app net11.0,4,A,"Microsoft binding",Frame5000,ms,21.655,17.122,29.134,6360
+mac app net11.0,4,C,"Function pointer",Frame5000,ms,2.347,2.195,4.236,0
+mac app net11.0,4,D,"DllImport",Frame5000,ms,15.660,13.199,22.490,0
+mac app net11.0,4,E,"C wrapper",Frame5000,ms,2.602,2.322,4.436,0
+mac app net11.0,4,F,"C++ with metal-cpp",Frame5000,ms,2.311,2.160,3.852,0
+mac app net11.0,4,G,"Function pointer, no GC transition",Frame5000,ms,2.370,2.145,4.343,0
+mac app net11.0,5,A,"Microsoft binding",Length,ns/call,297.120,284.080,512.300,4472
+mac app net11.0,5,C,"Function pointer",Length,ns/call,7.000,6.140,13.920,0
+mac app net11.0,5,D,"DllImport",Length,ns/call,237.900,220.500,583.180,0
+mac app net11.0,5,E,"C wrapper",Length,ns/call,10.840,8.920,16.040,0
+mac app net11.0,5,F,"C++ with metal-cpp",Length,ns/call,4.580,4.000,11.680,0
+mac app net11.0,5,G,"Function pointer, no GC transition",Length,ns/call,6.240,5.720,12.900,0
+mac app net11.0,5,A,"Microsoft binding",SetVertexBuffer,ns/call,386.280,344.300,500.180,4472
+mac app net11.0,5,C,"Function pointer",SetVertexBuffer,ns/call,52.440,48.760,63.440,0
+mac app net11.0,5,D,"DllImport",SetVertexBuffer,ns/call,302.320,272.420,336.640,0
+mac app net11.0,5,E,"C wrapper",SetVertexBuffer,ns/call,56.260,50.340,70.560,0
+mac app net11.0,5,F,"C++ with metal-cpp",SetVertexBuffer,ns/call,51.520,47.740,91.540,0
+mac app net11.0,5,G,"Function pointer, no GC transition",SetVertexBuffer,ns/call,52.400,47.380,85.760,0
+mac app net11.0,5,A,"Microsoft binding",SetFragmentTexture,ns/call,392.260,364.660,524.440,4472
+mac app net11.0,5,C,"Function pointer",SetFragmentTexture,ns/call,48.340,43.960,53.140,0
+mac app net11.0,5,D,"DllImport",SetFragmentTexture,ns/call,306.380,285.500,682.200,0
+mac app net11.0,5,E,"C wrapper",SetFragmentTexture,ns/call,49.480,46.140,86.940,0
+mac app net11.0,5,F,"C++ with metal-cpp",SetFragmentTexture,ns/call,47.880,43.380,67.600,0
+mac app net11.0,5,G,"Function pointer, no GC transition",SetFragmentTexture,ns/call,47.540,43.260,81.540,0
+mac app net11.0,5,A,"Microsoft binding",SetViewport,ns/call,375.960,357.900,781.940,4472
+mac app net11.0,5,C,"Function pointer",SetViewport,ns/call,31.240,28.420,61.280,0
+mac app net11.0,5,D,"DllImport",SetViewport,ns/call,320.060,289.240,542.940,0
+mac app net11.0,5,E,"C wrapper",SetViewport,ns/call,35.520,31.900,65.660,0
+mac app net11.0,5,F,"C++ with metal-cpp",SetViewport,ns/call,32.520,29.800,58.880,0
+mac app net11.0,5,G,"Function pointer, no GC transition",SetViewport,ns/call,31.040,27.960,58.440,0
+mac app net11.0,5,A,"Microsoft binding",DrawIndexed,ns/call,460.100,399.440,931.180,4472
+mac app net11.0,5,C,"Function pointer",DrawIndexed,ns/call,58.940,52.580,96.060,0
+mac app net11.0,5,D,"DllImport",DrawIndexed,ns/call,342.580,295.980,824.220,0
+mac app net11.0,5,E,"C wrapper",DrawIndexed,ns/call,59.880,54.940,98.220,0
+mac app net11.0,5,F,"C++ with metal-cpp",DrawIndexed,ns/call,57.920,53.000,98.660,0
+mac app net11.0,5,G,"Function pointer, no GC transition",DrawIndexed,ns/call,58.900,53.080,96.200,0
+mac app net11.0,5,A,"Microsoft binding",Frame5000,ms,20.460,16.594,27.588,6490
+mac app net11.0,5,C,"Function pointer",Frame5000,ms,2.284,2.137,3.543,0
+mac app net11.0,5,D,"DllImport",Frame5000,ms,15.452,13.157,22.311,0
+mac app net11.0,5,E,"C wrapper",Frame5000,ms,2.451,2.226,3.969,0
+mac app net11.0,5,F,"C++ with metal-cpp",Frame5000,ms,2.242,2.118,3.800,0
+mac app net11.0,5,G,"Function pointer, no GC transition",Frame5000,ms,2.277,2.168,3.760,0

@@ -1,0 +1,157 @@
+# label: console net10.0
+# device: Apple Paravirtual device
+# runtime: .NET 10.0.16, macOS 26.7.3, Arm64
+# mono: False, jit: True
+# warmup 1
+# warmup 2
+label,pass,id,variant,operation,unit,median,p10,p90,managed_bytes
+console net10.0,1,C,"Function pointer",Length,ns/call,10.440,6.240,25.080,0
+console net10.0,1,D,"DllImport",Length,ns/call,20.940,14.500,39.120,0
+console net10.0,1,E,"C wrapper",Length,ns/call,10.800,5.680,27.380,0
+console net10.0,1,F,"C++ with metal-cpp",Length,ns/call,4.760,3.820,13.120,0
+console net10.0,1,G,"Function pointer, no GC transition",Length,ns/call,11.100,5.860,26.840,0
+console net10.0,1,C,"Function pointer",SetVertexBuffer,ns/call,60.800,52.640,102.640,0
+console net10.0,1,D,"DllImport",SetVertexBuffer,ns/call,72.460,62.840,122.780,0
+console net10.0,1,E,"C wrapper",SetVertexBuffer,ns/call,64.460,55.780,103.920,0
+console net10.0,1,F,"C++ with metal-cpp",SetVertexBuffer,ns/call,61.760,53.500,98.220,0
+console net10.0,1,G,"Function pointer, no GC transition",SetVertexBuffer,ns/call,63.560,53.540,99.460,0
+console net10.0,1,C,"Function pointer",SetFragmentTexture,ns/call,53.200,44.860,87.640,0
+console net10.0,1,D,"DllImport",SetFragmentTexture,ns/call,59.700,54.120,100.680,0
+console net10.0,1,E,"C wrapper",SetFragmentTexture,ns/call,52.400,46.500,89.720,0
+console net10.0,1,F,"C++ with metal-cpp",SetFragmentTexture,ns/call,51.260,44.500,81.960,0
+console net10.0,1,G,"Function pointer, no GC transition",SetFragmentTexture,ns/call,66.960,44.040,86.920,0
+console net10.0,1,C,"Function pointer",SetViewport,ns/call,41.320,28.240,63.020,0
+console net10.0,1,D,"DllImport",SetViewport,ns/call,47.980,37.600,85.900,0
+console net10.0,1,E,"C wrapper",SetViewport,ns/call,37.940,29.300,66.100,0
+console net10.0,1,F,"C++ with metal-cpp",SetViewport,ns/call,36.060,27.900,60.600,0
+console net10.0,1,G,"Function pointer, no GC transition",SetViewport,ns/call,33.780,27.800,66.040,0
+console net10.0,1,C,"Function pointer",DrawIndexed,ns/call,74.200,54.400,98.000,0
+console net10.0,1,D,"DllImport",DrawIndexed,ns/call,73.480,64.260,112.420,0
+console net10.0,1,E,"C wrapper",DrawIndexed,ns/call,94.720,54.920,102.980,0
+console net10.0,1,F,"C++ with metal-cpp",DrawIndexed,ns/call,61.820,53.440,95.180,0
+console net10.0,1,G,"Function pointer, no GC transition",DrawIndexed,ns/call,62.900,53.600,96.100,0
+console net10.0,1,C,"Function pointer",Frame5000,ms,2.736,2.174,4.229,0
+console net10.0,1,D,"DllImport",Frame5000,ms,3.102,2.582,4.505,0
+console net10.0,1,E,"C wrapper",Frame5000,ms,2.961,2.230,4.106,0
+console net10.0,1,F,"C++ with metal-cpp",Frame5000,ms,2.699,2.181,3.789,0
+console net10.0,1,G,"Function pointer, no GC transition",Frame5000,ms,2.773,2.319,4.263,0
+console net10.0,2,C,"Function pointer",Length,ns/call,7.280,6.020,13.320,0
+console net10.0,2,D,"DllImport",Length,ns/call,15.020,13.800,28.740,0
+console net10.0,2,E,"C wrapper",Length,ns/call,5.580,5.020,14.900,0
+console net10.0,2,F,"C++ with metal-cpp",Length,ns/call,4.340,3.840,11.500,0
+console net10.0,2,G,"Function pointer, no GC transition",Length,ns/call,6.520,5.740,12.860,0
+console net10.0,2,C,"Function pointer",SetVertexBuffer,ns/call,57.100,52.420,97.000,0
+console net10.0,2,D,"DllImport",SetVertexBuffer,ns/call,66.360,61.500,115.900,0
+console net10.0,2,E,"C wrapper",SetVertexBuffer,ns/call,57.840,54.460,87.600,0
+console net10.0,2,F,"C++ with metal-cpp",SetVertexBuffer,ns/call,56.540,52.200,90.120,0
+console net10.0,2,G,"Function pointer, no GC transition",SetVertexBuffer,ns/call,55.420,51.540,93.000,0
+console net10.0,2,C,"Function pointer",SetFragmentTexture,ns/call,51.900,44.960,85.820,0
+console net10.0,2,D,"DllImport",SetFragmentTexture,ns/call,60.260,52.480,79.860,0
+console net10.0,2,E,"C wrapper",SetFragmentTexture,ns/call,50.500,45.700,88.300,0
+console net10.0,2,F,"C++ with metal-cpp",SetFragmentTexture,ns/call,52.380,43.700,80.500,0
+console net10.0,2,G,"Function pointer, no GC transition",SetFragmentTexture,ns/call,48.960,43.580,72.840,0
+console net10.0,2,C,"Function pointer",SetViewport,ns/call,31.700,28.080,62.120,0
+console net10.0,2,D,"DllImport",SetViewport,ns/call,39.400,36.420,65.520,0
+console net10.0,2,E,"C wrapper",SetViewport,ns/call,33.940,28.960,73.120,0
+console net10.0,2,F,"C++ with metal-cpp",SetViewport,ns/call,33.780,27.360,62.700,0
+console net10.0,2,G,"Function pointer, no GC transition",SetViewport,ns/call,38.220,27.600,68.940,0
+console net10.0,2,C,"Function pointer",DrawIndexed,ns/call,58.080,54.040,72.940,0
+console net10.0,2,D,"DllImport",DrawIndexed,ns/call,67.660,60.340,108.260,0
+console net10.0,2,E,"C wrapper",DrawIndexed,ns/call,59.040,54.280,91.580,0
+console net10.0,2,F,"C++ with metal-cpp",DrawIndexed,ns/call,57.640,53.320,91.400,0
+console net10.0,2,G,"Function pointer, no GC transition",DrawIndexed,ns/call,61.300,53.300,92.980,0
+console net10.0,2,C,"Function pointer",Frame5000,ms,2.546,2.142,3.580,0
+console net10.0,2,D,"DllImport",Frame5000,ms,2.953,2.638,4.387,0
+console net10.0,2,E,"C wrapper",Frame5000,ms,2.510,2.162,3.810,0
+console net10.0,2,F,"C++ with metal-cpp",Frame5000,ms,2.491,2.116,2.894,0
+console net10.0,2,G,"Function pointer, no GC transition",Frame5000,ms,2.496,2.170,3.587,0
+console net10.0,3,C,"Function pointer",Length,ns/call,6.060,5.960,7.500,0
+console net10.0,3,D,"DllImport",Length,ns/call,14.060,13.400,15.860,0
+console net10.0,3,E,"C wrapper",Length,ns/call,5.460,4.800,6.060,0
+console net10.0,3,F,"C++ with metal-cpp",Length,ns/call,4.240,3.740,4.820,0
+console net10.0,3,G,"Function pointer, no GC transition",Length,ns/call,5.900,5.600,7.040,0
+console net10.0,3,C,"Function pointer",SetVertexBuffer,ns/call,54.440,51.040,62.800,0
+console net10.0,3,D,"DllImport",SetVertexBuffer,ns/call,61.600,59.380,81.000,0
+console net10.0,3,E,"C wrapper",SetVertexBuffer,ns/call,54.420,52.500,66.400,0
+console net10.0,3,F,"C++ with metal-cpp",SetVertexBuffer,ns/call,53.800,50.760,64.220,0
+console net10.0,3,G,"Function pointer, no GC transition",SetVertexBuffer,ns/call,52.500,50.840,63.440,0
+console net10.0,3,C,"Function pointer",SetFragmentTexture,ns/call,46.020,43.840,53.080,0
+console net10.0,3,D,"DllImport",SetFragmentTexture,ns/call,55.840,51.580,68.400,0
+console net10.0,3,E,"C wrapper",SetFragmentTexture,ns/call,48.200,45.200,54.440,0
+console net10.0,3,F,"C++ with metal-cpp",SetFragmentTexture,ns/call,44.840,43.260,56.960,0
+console net10.0,3,G,"Function pointer, no GC transition",SetFragmentTexture,ns/call,45.040,43.320,53.520,0
+console net10.0,3,C,"Function pointer",SetViewport,ns/call,36.220,27.460,60.940,0
+console net10.0,3,D,"DllImport",SetViewport,ns/call,43.520,37.180,75.080,0
+console net10.0,3,E,"C wrapper",SetViewport,ns/call,37.260,29.080,65.100,0
+console net10.0,3,F,"C++ with metal-cpp",SetViewport,ns/call,32.620,27.240,56.620,0
+console net10.0,3,G,"Function pointer, no GC transition",SetViewport,ns/call,34.240,27.240,61.620,0
+console net10.0,3,C,"Function pointer",DrawIndexed,ns/call,60.440,53.300,93.620,0
+console net10.0,3,D,"DllImport",DrawIndexed,ns/call,71.900,60.340,113.440,0
+console net10.0,3,E,"C wrapper",DrawIndexed,ns/call,62.440,54.940,99.860,0
+console net10.0,3,F,"C++ with metal-cpp",DrawIndexed,ns/call,63.540,53.860,92.160,0
+console net10.0,3,G,"Function pointer, no GC transition",DrawIndexed,ns/call,57.080,52.240,93.520,0
+console net10.0,3,C,"Function pointer",Frame5000,ms,2.412,2.174,4.069,0
+console net10.0,3,D,"DllImport",Frame5000,ms,2.935,2.505,4.873,0
+console net10.0,3,E,"C wrapper",Frame5000,ms,2.439,2.170,3.916,0
+console net10.0,3,F,"C++ with metal-cpp",Frame5000,ms,2.701,2.122,3.621,0
+console net10.0,3,G,"Function pointer, no GC transition",Frame5000,ms,2.575,2.140,4.106,0
+console net10.0,4,C,"Function pointer",Length,ns/call,7.120,6.060,14.300,0
+console net10.0,4,D,"DllImport",Length,ns/call,14.900,13.640,31.320,0
+console net10.0,4,E,"C wrapper",Length,ns/call,6.040,4.980,15.020,0
+console net10.0,4,F,"C++ with metal-cpp",Length,ns/call,4.500,3.840,11.580,0
+console net10.0,4,G,"Function pointer, no GC transition",Length,ns/call,6.760,5.680,12.860,0
+console net10.0,4,C,"Function pointer",SetVertexBuffer,ns/call,61.440,51.840,98.540,0
+console net10.0,4,D,"DllImport",SetVertexBuffer,ns/call,69.260,60.240,126.740,0
+console net10.0,4,E,"C wrapper",SetVertexBuffer,ns/call,58.700,53.440,114.180,0
+console net10.0,4,F,"C++ with metal-cpp",SetVertexBuffer,ns/call,58.740,51.800,98.220,0
+console net10.0,4,G,"Function pointer, no GC transition",SetVertexBuffer,ns/call,55.700,51.280,101.500,0
+console net10.0,4,C,"Function pointer",SetFragmentTexture,ns/call,46.060,43.840,55.900,0
+console net10.0,4,D,"DllImport",SetFragmentTexture,ns/call,54.800,51.760,99.260,0
+console net10.0,4,E,"C wrapper",SetFragmentTexture,ns/call,47.960,45.040,87.340,0
+console net10.0,4,F,"C++ with metal-cpp",SetFragmentTexture,ns/call,45.600,43.100,73.600,0
+console net10.0,4,G,"Function pointer, no GC transition",SetFragmentTexture,ns/call,46.740,43.740,56.780,0
+console net10.0,4,C,"Function pointer",SetViewport,ns/call,27.900,26.440,33.820,0
+console net10.0,4,D,"DllImport",SetViewport,ns/call,36.860,35.140,43.340,0
+console net10.0,4,E,"C wrapper",SetViewport,ns/call,28.660,27.780,34.440,0
+console net10.0,4,F,"C++ with metal-cpp",SetViewport,ns/call,27.500,26.240,30.740,0
+console net10.0,4,G,"Function pointer, no GC transition",SetViewport,ns/call,27.300,25.980,32.680,0
+console net10.0,4,C,"Function pointer",DrawIndexed,ns/call,53.700,51.840,73.600,0
+console net10.0,4,D,"DllImport",DrawIndexed,ns/call,61.800,59.500,105.920,0
+console net10.0,4,E,"C wrapper",DrawIndexed,ns/call,54.720,52.420,75.440,0
+console net10.0,4,F,"C++ with metal-cpp",DrawIndexed,ns/call,53.240,51.540,83.920,0
+console net10.0,4,G,"Function pointer, no GC transition",DrawIndexed,ns/call,53.480,51.000,80.320,0
+console net10.0,4,C,"Function pointer",Frame5000,ms,2.242,2.065,2.926,0
+console net10.0,4,D,"DllImport",Frame5000,ms,2.553,2.362,3.824,0
+console net10.0,4,E,"C wrapper",Frame5000,ms,2.279,2.102,2.808,0
+console net10.0,4,F,"C++ with metal-cpp",Frame5000,ms,2.214,2.021,3.136,0
+console net10.0,4,G,"Function pointer, no GC transition",Frame5000,ms,2.333,2.053,3.294,0
+console net10.0,5,C,"Function pointer",Length,ns/call,7.320,6.040,13.760,0
+console net10.0,5,D,"DllImport",Length,ns/call,15.920,13.800,29.540,0
+console net10.0,5,E,"C wrapper",Length,ns/call,5.840,5.060,15.220,0
+console net10.0,5,F,"C++ with metal-cpp",Length,ns/call,4.700,3.920,11.900,0
+console net10.0,5,G,"Function pointer, no GC transition",Length,ns/call,6.980,5.740,13.160,0
+console net10.0,5,C,"Function pointer",SetVertexBuffer,ns/call,69.140,52.960,105.620,0
+console net10.0,5,D,"DllImport",SetVertexBuffer,ns/call,66.940,62.260,123.320,0
+console net10.0,5,E,"C wrapper",SetVertexBuffer,ns/call,70.160,54.780,104.980,0
+console net10.0,5,F,"C++ with metal-cpp",SetVertexBuffer,ns/call,57.060,52.980,95.480,0
+console net10.0,5,G,"Function pointer, no GC transition",SetVertexBuffer,ns/call,61.520,53.300,98.200,0
+console net10.0,5,C,"Function pointer",SetFragmentTexture,ns/call,51.440,43.780,86.140,0
+console net10.0,5,D,"DllImport",SetFragmentTexture,ns/call,59.200,52.980,104.000,0
+console net10.0,5,E,"C wrapper",SetFragmentTexture,ns/call,51.160,45.220,89.600,0
+console net10.0,5,F,"C++ with metal-cpp",SetFragmentTexture,ns/call,50.540,43.880,81.840,0
+console net10.0,5,G,"Function pointer, no GC transition",SetFragmentTexture,ns/call,48.100,43.920,84.100,0
+console net10.0,5,C,"Function pointer",SetViewport,ns/call,30.480,27.520,59.400,0
+console net10.0,5,D,"DllImport",SetViewport,ns/call,48.420,36.580,84.180,0
+console net10.0,5,E,"C wrapper",SetViewport,ns/call,38.840,28.920,66.520,0
+console net10.0,5,F,"C++ with metal-cpp",SetViewport,ns/call,31.180,27.500,56.280,0
+console net10.0,5,G,"Function pointer, no GC transition",SetViewport,ns/call,34.980,27.500,57.880,0
+console net10.0,5,C,"Function pointer",DrawIndexed,ns/call,57.240,51.740,96.560,0
+console net10.0,5,D,"DllImport",DrawIndexed,ns/call,71.160,60.060,113.420,0
+console net10.0,5,E,"C wrapper",DrawIndexed,ns/call,58.140,54.040,97.800,0
+console net10.0,5,F,"C++ with metal-cpp",DrawIndexed,ns/call,61.200,52.100,96.900,0
+console net10.0,5,G,"Function pointer, no GC transition",DrawIndexed,ns/call,59.320,51.800,96.200,0
+console net10.0,5,C,"Function pointer",Frame5000,ms,2.502,2.201,3.996,0
+console net10.0,5,D,"DllImport",Frame5000,ms,2.861,2.441,4.606,0
+console net10.0,5,E,"C wrapper",Frame5000,ms,2.520,2.201,3.638,0
+console net10.0,5,F,"C++ with metal-cpp",Frame5000,ms,2.350,2.140,3.896,0
+console net10.0,5,G,"Function pointer, no GC transition",Frame5000,ms,2.525,2.152,3.766,0

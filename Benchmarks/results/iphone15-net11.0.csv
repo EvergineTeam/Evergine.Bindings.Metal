@@ -1,0 +1,189 @@
+# hardware: iPhone 15, iOS 17
+# label: iOS 11.0.1
+# device: Apple A16 GPU
+# runtime: .NET 11.0.1, iOS 17.5.1, Arm64
+# mono: False, jit: False
+# warmup 1
+# warmup 2
+label,pass,id,variant,operation,unit,median,p10,p90,managed_bytes
+iOS 11.0.1,1,A,"Microsoft binding",Length,ns/call,534.440,420.560,673.820,4312
+iOS 11.0.1,1,C,"Function pointer",Length,ns/call,18.980,16.140,31.380,0
+iOS 11.0.1,1,D,"DllImport",Length,ns/call,416.200,278.240,606.700,0
+iOS 11.0.1,1,E,"C wrapper",Length,ns/call,13.120,11.260,22.040,0
+iOS 11.0.1,1,F,"C++ with metal-cpp",Length,ns/call,4.260,4.220,6.540,0
+iOS 11.0.1,1,G,"Function pointer, no GC transition",Length,ns/call,11.240,10.540,15.740,0
+iOS 11.0.1,1,A,"Microsoft binding",SetVertexBuffer,ns/call,514.660,475.300,589.580,4312
+iOS 11.0.1,1,C,"Function pointer",SetVertexBuffer,ns/call,21.120,20.400,24.020,0
+iOS 11.0.1,1,D,"DllImport",SetVertexBuffer,ns/call,359.800,327.040,412.300,0
+iOS 11.0.1,1,E,"C wrapper",SetVertexBuffer,ns/call,21.060,20.400,23.980,0
+iOS 11.0.1,1,F,"C++ with metal-cpp",SetVertexBuffer,ns/call,15.820,15.140,17.980,0
+iOS 11.0.1,1,G,"Function pointer, no GC transition",SetVertexBuffer,ns/call,16.220,16.160,19.160,0
+iOS 11.0.1,1,A,"Microsoft binding",SetFragmentTexture,ns/call,454.680,446.460,458.220,4312
+iOS 11.0.1,1,C,"Function pointer",SetFragmentTexture,ns/call,23.840,23.100,27.120,0
+iOS 11.0.1,1,D,"DllImport",SetFragmentTexture,ns/call,316.220,296.180,321.740,0
+iOS 11.0.1,1,E,"C wrapper",SetFragmentTexture,ns/call,20.900,20.200,24.240,0
+iOS 11.0.1,1,F,"C++ with metal-cpp",SetFragmentTexture,ns/call,15.800,15.740,17.860,0
+iOS 11.0.1,1,G,"Function pointer, no GC transition",SetFragmentTexture,ns/call,19.140,18.340,19.900,0
+iOS 11.0.1,1,A,"Microsoft binding",SetViewport,ns/call,462.600,454.940,505.540,4312
+iOS 11.0.1,1,C,"Function pointer",SetViewport,ns/call,31.960,30.140,33.600,0
+iOS 11.0.1,1,D,"DllImport",SetViewport,ns/call,375.720,373.120,410.040,0
+iOS 11.0.1,1,E,"C wrapper",SetViewport,ns/call,31.280,29.620,34.480,0
+iOS 11.0.1,1,F,"C++ with metal-cpp",SetViewport,ns/call,25.720,25.040,29.460,0
+iOS 11.0.1,1,G,"Function pointer, no GC transition",SetViewport,ns/call,27.300,26.580,29.760,0
+iOS 11.0.1,1,A,"Microsoft binding",DrawIndexed,ns/call,685.960,577.320,808.200,4312
+iOS 11.0.1,1,C,"Function pointer",DrawIndexed,ns/call,51.480,39.980,67.860,0
+iOS 11.0.1,1,D,"DllImport",DrawIndexed,ns/call,454.820,372.640,551.260,0
+iOS 11.0.1,1,E,"C wrapper",DrawIndexed,ns/call,54.400,38.060,64.480,0
+iOS 11.0.1,1,F,"C++ with metal-cpp",DrawIndexed,ns/call,48.700,36.800,57.440,0
+iOS 11.0.1,1,G,"Function pointer, no GC transition",DrawIndexed,ns/call,57.680,50.260,68.180,0
+iOS 11.0.1,1,A,"Microsoft binding",Frame5000,ms,13.467,13.339,14.916,6353
+iOS 11.0.1,1,C,"Function pointer",Frame5000,ms,1.092,1.083,1.177,0
+iOS 11.0.1,1,D,"DllImport",Frame5000,ms,9.941,9.857,10.604,0
+iOS 11.0.1,1,E,"C wrapper",Frame5000,ms,1.077,1.068,1.121,0
+iOS 11.0.1,1,F,"C++ with metal-cpp",Frame5000,ms,0.938,0.918,1.004,0
+iOS 11.0.1,1,G,"Function pointer, no GC transition",Frame5000,ms,1.003,0.994,1.065,0
+iOS 11.0.1,2,A,"Microsoft binding",Length,ns/call,227.180,204.320,271.880,4312
+iOS 11.0.1,2,C,"Function pointer",Length,ns/call,8.760,7.260,17.980,0
+iOS 11.0.1,2,D,"DllImport",Length,ns/call,172.640,152.200,204.480,0
+iOS 11.0.1,2,E,"C wrapper",Length,ns/call,6.100,5.260,14.720,0
+iOS 11.0.1,2,F,"C++ with metal-cpp",Length,ns/call,2.080,1.820,7.320,0
+iOS 11.0.1,2,G,"Function pointer, no GC transition",Length,ns/call,5.700,4.740,14.040,0
+iOS 11.0.1,2,A,"Microsoft binding",SetVertexBuffer,ns/call,456.140,428.500,472.500,4312
+iOS 11.0.1,2,C,"Function pointer",SetVertexBuffer,ns/call,18.620,17.200,21.420,0
+iOS 11.0.1,2,D,"DllImport",SetVertexBuffer,ns/call,306.560,302.120,332.500,0
+iOS 11.0.1,2,E,"C wrapper",SetVertexBuffer,ns/call,18.640,17.160,20.820,0
+iOS 11.0.1,2,F,"C++ with metal-cpp",SetVertexBuffer,ns/call,13.860,12.760,15.500,0
+iOS 11.0.1,2,G,"Function pointer, no GC transition",SetVertexBuffer,ns/call,14.800,13.640,15.480,0
+iOS 11.0.1,2,A,"Microsoft binding",SetFragmentTexture,ns/call,419.300,415.640,452.680,4312
+iOS 11.0.1,2,C,"Function pointer",SetFragmentTexture,ns/call,23.160,21.340,25.800,0
+iOS 11.0.1,2,D,"DllImport",SetFragmentTexture,ns/call,292.340,290.320,316.360,0
+iOS 11.0.1,2,E,"C wrapper",SetFragmentTexture,ns/call,20.760,19.140,23.720,0
+iOS 11.0.1,2,F,"C++ with metal-cpp",SetFragmentTexture,ns/call,15.740,14.500,18.540,0
+iOS 11.0.1,2,G,"Function pointer, no GC transition",SetFragmentTexture,ns/call,18.340,17.560,19.520,0
+iOS 11.0.1,2,A,"Microsoft binding",SetViewport,ns/call,427.100,422.920,459.620,4312
+iOS 11.0.1,2,C,"Function pointer",SetViewport,ns/call,29.320,27.720,32.860,0
+iOS 11.0.1,2,D,"DllImport",SetViewport,ns/call,345.580,343.940,376.180,0
+iOS 11.0.1,2,E,"C wrapper",SetViewport,ns/call,28.840,28.160,32.900,0
+iOS 11.0.1,2,F,"C++ with metal-cpp",SetViewport,ns/call,23.740,23.080,27.660,0
+iOS 11.0.1,2,G,"Function pointer, no GC transition",SetViewport,ns/call,25.180,24.520,28.500,0
+iOS 11.0.1,2,A,"Microsoft binding",DrawIndexed,ns/call,747.760,593.640,804.760,4312
+iOS 11.0.1,2,C,"Function pointer",DrawIndexed,ns/call,67.520,50.960,68.380,0
+iOS 11.0.1,2,D,"DllImport",DrawIndexed,ns/call,526.100,408.580,559.800,0
+iOS 11.0.1,2,E,"C wrapper",DrawIndexed,ns/call,64.020,45.440,65.160,0
+iOS 11.0.1,2,F,"C++ with metal-cpp",DrawIndexed,ns/call,57.000,40.820,57.700,0
+iOS 11.0.1,2,G,"Function pointer, no GC transition",DrawIndexed,ns/call,67.520,46.700,68.900,0
+iOS 11.0.1,2,A,"Microsoft binding",Frame5000,ms,13.413,13.311,13.668,6072
+iOS 11.0.1,2,C,"Function pointer",Frame5000,ms,1.097,1.089,1.165,0
+iOS 11.0.1,2,D,"DllImport",Frame5000,ms,9.921,9.876,10.179,0
+iOS 11.0.1,2,E,"C wrapper",Frame5000,ms,1.082,1.072,1.103,0
+iOS 11.0.1,2,F,"C++ with metal-cpp",Frame5000,ms,0.940,0.929,0.973,0
+iOS 11.0.1,2,G,"Function pointer, no GC transition",Frame5000,ms,1.007,0.997,1.046,0
+iOS 11.0.1,3,A,"Microsoft binding",Length,ns/call,237.580,202.640,272.040,4312
+iOS 11.0.1,3,C,"Function pointer",Length,ns/call,8.740,7.260,17.300,0
+iOS 11.0.1,3,D,"DllImport",Length,ns/call,177.160,151.580,204.120,0
+iOS 11.0.1,3,E,"C wrapper",Length,ns/call,6.100,5.060,14.220,0
+iOS 11.0.1,3,F,"C++ with metal-cpp",Length,ns/call,2.060,1.800,8.100,0
+iOS 11.0.1,3,G,"Function pointer, no GC transition",Length,ns/call,5.700,4.580,9.700,0
+iOS 11.0.1,3,A,"Microsoft binding",SetVertexBuffer,ns/call,464.720,430.060,472.120,4312
+iOS 11.0.1,3,C,"Function pointer",SetVertexBuffer,ns/call,18.640,17.200,20.960,0
+iOS 11.0.1,3,D,"DllImport",SetVertexBuffer,ns/call,327.460,303.020,336.540,0
+iOS 11.0.1,3,E,"C wrapper",SetVertexBuffer,ns/call,19.320,17.160,21.240,0
+iOS 11.0.1,3,F,"C++ with metal-cpp",SetVertexBuffer,ns/call,13.880,12.740,16.980,0
+iOS 11.0.1,3,G,"Function pointer, no GC transition",SetVertexBuffer,ns/call,14.800,13.700,16.440,0
+iOS 11.0.1,3,A,"Microsoft binding",SetFragmentTexture,ns/call,452.280,416.840,491.980,4312
+iOS 11.0.1,3,C,"Function pointer",SetFragmentTexture,ns/call,24.380,23.180,26.060,0
+iOS 11.0.1,3,D,"DllImport",SetFragmentTexture,ns/call,316.220,295.780,333.400,0
+iOS 11.0.1,3,E,"C wrapper",SetFragmentTexture,ns/call,22.260,19.800,24.900,0
+iOS 11.0.1,3,F,"C++ with metal-cpp",SetFragmentTexture,ns/call,15.940,14.560,18.040,0
+iOS 11.0.1,3,G,"Function pointer, no GC transition",SetFragmentTexture,ns/call,19.760,17.640,21.840,0
+iOS 11.0.1,3,A,"Microsoft binding",SetViewport,ns/call,502.400,458.700,511.520,4312
+iOS 11.0.1,3,C,"Function pointer",SetViewport,ns/call,33.580,30.640,34.460,0
+iOS 11.0.1,3,D,"DllImport",SetViewport,ns/call,410.260,377.080,415.620,0
+iOS 11.0.1,3,E,"C wrapper",SetViewport,ns/call,34.120,31.320,35.000,0
+iOS 11.0.1,3,F,"C++ with metal-cpp",SetViewport,ns/call,28.060,25.720,30.100,0
+iOS 11.0.1,3,G,"Function pointer, no GC transition",SetViewport,ns/call,29.760,27.300,30.640,0
+iOS 11.0.1,3,A,"Microsoft binding",DrawIndexed,ns/call,679.500,589.020,780.820,4312
+iOS 11.0.1,3,C,"Function pointer",DrawIndexed,ns/call,58.100,53.180,62.440,0
+iOS 11.0.1,3,D,"DllImport",DrawIndexed,ns/call,468.160,406.960,525.440,0
+iOS 11.0.1,3,E,"C wrapper",DrawIndexed,ns/call,55.100,54.380,59.200,0
+iOS 11.0.1,3,F,"C++ with metal-cpp",DrawIndexed,ns/call,49.140,48.420,57.660,0
+iOS 11.0.1,3,G,"Function pointer, no GC transition",DrawIndexed,ns/call,58.100,57.400,67.540,0
+iOS 11.0.1,3,A,"Microsoft binding",Frame5000,ms,13.406,13.312,13.667,6072
+iOS 11.0.1,3,C,"Function pointer",Frame5000,ms,1.099,1.087,1.204,0
+iOS 11.0.1,3,D,"DllImport",Frame5000,ms,9.922,9.858,10.274,0
+iOS 11.0.1,3,E,"C wrapper",Frame5000,ms,1.077,1.066,1.121,0
+iOS 11.0.1,3,F,"C++ with metal-cpp",Frame5000,ms,0.938,0.917,0.984,0
+iOS 11.0.1,3,G,"Function pointer, no GC transition",Frame5000,ms,1.015,0.997,1.080,0
+iOS 11.0.1,4,A,"Microsoft binding",Length,ns/call,227.840,201.960,272.440,4312
+iOS 11.0.1,4,C,"Function pointer",Length,ns/call,8.720,7.240,15.840,0
+iOS 11.0.1,4,D,"DllImport",Length,ns/call,170.820,154.840,204.340,0
+iOS 11.0.1,4,E,"C wrapper",Length,ns/call,6.100,4.900,12.860,0
+iOS 11.0.1,4,F,"C++ with metal-cpp",Length,ns/call,2.160,1.860,9.760,0
+iOS 11.0.1,4,G,"Function pointer, no GC transition",Length,ns/call,5.360,4.560,11.580,0
+iOS 11.0.1,4,A,"Microsoft binding",SetVertexBuffer,ns/call,429.240,427.440,436.700,4312
+iOS 11.0.1,4,C,"Function pointer",SetVertexBuffer,ns/call,17.740,17.160,22.500,0
+iOS 11.0.1,4,D,"DllImport",SetVertexBuffer,ns/call,303.320,283.000,311.640,0
+iOS 11.0.1,4,E,"C wrapper",SetVertexBuffer,ns/call,17.580,17.160,21.780,0
+iOS 11.0.1,4,F,"C++ with metal-cpp",SetVertexBuffer,ns/call,13.440,12.740,15.120,0
+iOS 11.0.1,4,G,"Function pointer, no GC transition",SetVertexBuffer,ns/call,14.300,13.620,14.440,0
+iOS 11.0.1,4,A,"Microsoft binding",SetFragmentTexture,ns/call,453.420,449.700,494.300,4312
+iOS 11.0.1,4,C,"Function pointer",SetFragmentTexture,ns/call,23.880,23.160,26.020,0
+iOS 11.0.1,4,D,"DllImport",SetFragmentTexture,ns/call,316.560,296.000,345.640,0
+iOS 11.0.1,4,E,"C wrapper",SetFragmentTexture,ns/call,21.480,20.760,23.400,0
+iOS 11.0.1,4,F,"C++ with metal-cpp",SetFragmentTexture,ns/call,15.820,15.740,18.640,0
+iOS 11.0.1,4,G,"Function pointer, no GC transition",SetFragmentTexture,ns/call,19.460,19.080,21.560,0
+iOS 11.0.1,4,A,"Microsoft binding",SetViewport,ns/call,459.720,423.480,502.600,4312
+iOS 11.0.1,4,C,"Function pointer",SetViewport,ns/call,30.860,28.240,34.140,0
+iOS 11.0.1,4,D,"DllImport",SetViewport,ns/call,375.060,345.340,410.140,0
+iOS 11.0.1,4,E,"C wrapper",SetViewport,ns/call,32.200,28.840,34.200,0
+iOS 11.0.1,4,F,"C++ with metal-cpp",SetViewport,ns/call,25.080,23.060,28.560,0
+iOS 11.0.1,4,G,"Function pointer, no GC transition",SetViewport,ns/call,27.260,25.180,30.160,0
+iOS 11.0.1,4,A,"Microsoft binding",DrawIndexed,ns/call,704.300,594.520,806.020,4312
+iOS 11.0.1,4,C,"Function pointer",DrawIndexed,ns/call,58.100,50.940,68.240,0
+iOS 11.0.1,4,D,"DllImport",DrawIndexed,ns/call,476.800,397.960,552.780,0
+iOS 11.0.1,4,E,"C wrapper",DrawIndexed,ns/call,55.100,48.340,64.700,0
+iOS 11.0.1,4,F,"C++ with metal-cpp",DrawIndexed,ns/call,52.120,42.440,57.700,0
+iOS 11.0.1,4,G,"Function pointer, no GC transition",DrawIndexed,ns/call,67.660,50.220,68.500,0
+iOS 11.0.1,4,A,"Microsoft binding",Frame5000,ms,13.460,13.335,13.740,6202
+iOS 11.0.1,4,C,"Function pointer",Frame5000,ms,1.095,1.090,1.150,0
+iOS 11.0.1,4,D,"DllImport",Frame5000,ms,9.944,9.862,10.235,0
+iOS 11.0.1,4,E,"C wrapper",Frame5000,ms,1.080,1.068,1.130,0
+iOS 11.0.1,4,F,"C++ with metal-cpp",Frame5000,ms,0.940,0.931,0.995,0
+iOS 11.0.1,4,G,"Function pointer, no GC transition",Frame5000,ms,1.007,0.996,1.048,0
+iOS 11.0.1,5,A,"Microsoft binding",Length,ns/call,229.560,201.440,271.260,4312
+iOS 11.0.1,5,C,"Function pointer",Length,ns/call,8.760,7.000,15.900,0
+iOS 11.0.1,5,D,"DllImport",Length,ns/call,177.280,152.100,203.740,0
+iOS 11.0.1,5,E,"C wrapper",Length,ns/call,6.100,4.900,15.340,0
+iOS 11.0.1,5,F,"C++ with metal-cpp",Length,ns/call,2.120,1.860,4.740,0
+iOS 11.0.1,5,G,"Function pointer, no GC transition",Length,ns/call,5.340,4.540,11.980,0
+iOS 11.0.1,5,A,"Microsoft binding",SetVertexBuffer,ns/call,457.920,429.000,504.180,4312
+iOS 11.0.1,5,C,"Function pointer",SetVertexBuffer,ns/call,19.340,17.220,21.140,0
+iOS 11.0.1,5,D,"DllImport",SetVertexBuffer,ns/call,325.020,303.460,359.800,0
+iOS 11.0.1,5,E,"C wrapper",SetVertexBuffer,ns/call,18.660,17.160,21.280,0
+iOS 11.0.1,5,F,"C++ with metal-cpp",SetVertexBuffer,ns/call,13.840,12.760,16.080,0
+iOS 11.0.1,5,G,"Function pointer, no GC transition",SetVertexBuffer,ns/call,14.800,13.640,16.440,0
+iOS 11.0.1,5,A,"Microsoft binding",SetFragmentTexture,ns/call,451.600,421.640,461.700,4312
+iOS 11.0.1,5,C,"Function pointer",SetFragmentTexture,ns/call,23.860,23.160,26.620,0
+iOS 11.0.1,5,D,"DllImport",SetFragmentTexture,ns/call,316.980,314.300,326.400,0
+iOS 11.0.1,5,E,"C wrapper",SetFragmentTexture,ns/call,21.460,20.760,23.260,0
+iOS 11.0.1,5,F,"C++ with metal-cpp",SetFragmentTexture,ns/call,16.420,15.200,18.260,0
+iOS 11.0.1,5,G,"Function pointer, no GC transition",SetFragmentTexture,ns/call,19.140,19.080,21.580,0
+iOS 11.0.1,5,A,"Microsoft binding",SetViewport,ns/call,426.860,422.720,458.980,4312
+iOS 11.0.1,5,C,"Function pointer",SetViewport,ns/call,28.420,28.400,32.760,0
+iOS 11.0.1,5,D,"DllImport",SetViewport,ns/call,345.220,343.720,354.000,0
+iOS 11.0.1,5,E,"C wrapper",SetViewport,ns/call,28.840,28.160,32.020,0
+iOS 11.0.1,5,F,"C++ with metal-cpp",SetViewport,ns/call,23.740,23.060,28.180,0
+iOS 11.0.1,5,G,"Function pointer, no GC transition",SetViewport,ns/call,25.180,24.540,29.460,0
+iOS 11.0.1,5,A,"Microsoft binding",DrawIndexed,ns/call,678.100,550.140,798.080,4312
+iOS 11.0.1,5,C,"Function pointer",DrawIndexed,ns/call,57.560,47.920,63.180,0
+iOS 11.0.1,5,D,"DllImport",DrawIndexed,ns/call,467.700,375.220,552.140,0
+iOS 11.0.1,5,E,"C wrapper",DrawIndexed,ns/call,54.920,45.080,64.020,0
+iOS 11.0.1,5,F,"C++ with metal-cpp",DrawIndexed,ns/call,49.140,39.240,57.700,0
+iOS 11.0.1,5,G,"Function pointer, no GC transition",DrawIndexed,ns/call,57.700,46.320,68.200,0
+iOS 11.0.1,5,A,"Microsoft binding",Frame5000,ms,13.429,13.274,13.662,6072
+iOS 11.0.1,5,C,"Function pointer",Frame5000,ms,1.093,1.085,1.143,0
+iOS 11.0.1,5,D,"DllImport",Frame5000,ms,9.924,9.863,10.351,0
+iOS 11.0.1,5,E,"C wrapper",Frame5000,ms,1.081,1.069,1.119,0
+iOS 11.0.1,5,F,"C++ with metal-cpp",Frame5000,ms,0.938,0.930,0.975,0
+iOS 11.0.1,5,G,"Function pointer, no GC transition",Frame5000,ms,1.004,0.993,1.110,0
+

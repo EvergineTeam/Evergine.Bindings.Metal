@@ -16,7 +16,7 @@ metal-cpp is header-only: each function is an inlined `objc_msgSend`, so there i
 
 | Part | State |
 |---|---|
-| `Benchmarks/` | In progress: the cost of a call compared with C++ and with the binding of .NET for iOS and macOS |
+| `Benchmarks/` | Done: see [the results](Benchmarks/RESULTS.md) |
 | Generator and package | Not started |
 
 ## Layout

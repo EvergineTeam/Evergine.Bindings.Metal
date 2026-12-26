@@ -1,0 +1,157 @@
+# label: console net11.0 NativeAOT
+# device: Apple Paravirtual device
+# runtime: .NET 11.0.1, macOS 26.7.3, Arm64
+# mono: False, jit: False
+# warmup 1
+# warmup 2
+label,pass,id,variant,operation,unit,median,p10,p90,managed_bytes
+console net11.0 NativeAOT,1,C,"Function pointer",Length,ns/call,10.200,9.640,14.400,0
+console net11.0 NativeAOT,1,D,"DllImport",Length,ns/call,18.220,17.280,20.180,0
+console net11.0 NativeAOT,1,E,"C wrapper",Length,ns/call,11.840,11.280,19.460,0
+console net11.0 NativeAOT,1,F,"C++ with metal-cpp",Length,ns/call,4.320,3.800,4.780,0
+console net11.0 NativeAOT,1,G,"Function pointer, no GC transition",Length,ns/call,7.420,6.680,14.980,0
+console net11.0 NativeAOT,1,C,"Function pointer",SetVertexBuffer,ns/call,62.760,56.760,102.600,0
+console net11.0 NativeAOT,1,D,"DllImport",SetVertexBuffer,ns/call,68.220,64.600,122.100,0
+console net11.0 NativeAOT,1,E,"C wrapper",SetVertexBuffer,ns/call,63.240,58.280,111.220,0
+console net11.0 NativeAOT,1,F,"C++ with metal-cpp",SetVertexBuffer,ns/call,56.320,53.060,94.860,0
+console net11.0 NativeAOT,1,G,"Function pointer, no GC transition",SetVertexBuffer,ns/call,57.520,52.940,86.560,0
+console net11.0 NativeAOT,1,C,"Function pointer",SetFragmentTexture,ns/call,68.680,49.980,96.220,0
+console net11.0 NativeAOT,1,D,"DllImport",SetFragmentTexture,ns/call,63.360,55.120,128.500,0
+console net11.0 NativeAOT,1,E,"C wrapper",SetFragmentTexture,ns/call,91.840,53.100,114.320,0
+console net11.0 NativeAOT,1,F,"C++ with metal-cpp",SetFragmentTexture,ns/call,51.080,45.000,98.020,0
+console net11.0 NativeAOT,1,G,"Function pointer, no GC transition",SetFragmentTexture,ns/call,69.200,49.400,92.400,0
+console net11.0 NativeAOT,1,C,"Function pointer",SetViewport,ns/call,36.420,31.960,64.700,0
+console net11.0 NativeAOT,1,D,"DllImport",SetViewport,ns/call,48.440,39.820,87.360,0
+console net11.0 NativeAOT,1,E,"C wrapper",SetViewport,ns/call,40.760,33.960,80.620,0
+console net11.0 NativeAOT,1,F,"C++ with metal-cpp",SetViewport,ns/call,33.100,27.400,56.440,0
+console net11.0 NativeAOT,1,G,"Function pointer, no GC transition",SetViewport,ns/call,33.040,27.840,61.560,0
+console net11.0 NativeAOT,1,C,"Function pointer",DrawIndexed,ns/call,67.900,57.200,102.980,0
+console net11.0 NativeAOT,1,D,"DllImport",DrawIndexed,ns/call,78.400,63.840,118.240,0
+console net11.0 NativeAOT,1,E,"C wrapper",DrawIndexed,ns/call,63.200,58.920,115.700,0
+console net11.0 NativeAOT,1,F,"C++ with metal-cpp",DrawIndexed,ns/call,60.580,52.840,95.560,0
+console net11.0 NativeAOT,1,G,"Function pointer, no GC transition",DrawIndexed,ns/call,65.760,57.220,109.440,0
+console net11.0 NativeAOT,1,C,"Function pointer",Frame5000,ms,2.716,2.327,4.243,0
+console net11.0 NativeAOT,1,D,"DllImport",Frame5000,ms,3.276,2.655,4.767,0
+console net11.0 NativeAOT,1,E,"C wrapper",Frame5000,ms,2.954,2.493,4.880,0
+console net11.0 NativeAOT,1,F,"C++ with metal-cpp",Frame5000,ms,2.429,2.122,3.574,0
+console net11.0 NativeAOT,1,G,"Function pointer, no GC transition",Frame5000,ms,2.675,2.186,4.313,0
+console net11.0 NativeAOT,2,C,"Function pointer",Length,ns/call,10.340,9.620,11.600,0
+console net11.0 NativeAOT,2,D,"DllImport",Length,ns/call,18.880,16.980,22.360,0
+console net11.0 NativeAOT,2,E,"C wrapper",Length,ns/call,12.100,11.280,22.480,0
+console net11.0 NativeAOT,2,F,"C++ with metal-cpp",Length,ns/call,4.380,3.820,5.000,0
+console net11.0 NativeAOT,2,G,"Function pointer, no GC transition",Length,ns/call,7.260,6.640,13.660,0
+console net11.0 NativeAOT,2,C,"Function pointer",SetVertexBuffer,ns/call,59.800,56.920,71.860,0
+console net11.0 NativeAOT,2,D,"DllImport",SetVertexBuffer,ns/call,67.160,62.620,80.840,0
+console net11.0 NativeAOT,2,E,"C wrapper",SetVertexBuffer,ns/call,61.800,58.100,81.740,0
+console net11.0 NativeAOT,2,F,"C++ with metal-cpp",SetVertexBuffer,ns/call,55.440,51.560,90.200,0
+console net11.0 NativeAOT,2,G,"Function pointer, no GC transition",SetVertexBuffer,ns/call,56.140,51.760,70.360,0
+console net11.0 NativeAOT,2,C,"Function pointer",SetFragmentTexture,ns/call,51.640,49.600,66.900,0
+console net11.0 NativeAOT,2,D,"DllImport",SetFragmentTexture,ns/call,58.200,55.960,71.440,0
+console net11.0 NativeAOT,2,E,"C wrapper",SetFragmentTexture,ns/call,53.500,50.480,64.400,0
+console net11.0 NativeAOT,2,F,"C++ with metal-cpp",SetFragmentTexture,ns/call,45.540,43.240,52.180,0
+console net11.0 NativeAOT,2,G,"Function pointer, no GC transition",SetFragmentTexture,ns/call,48.160,46.300,58.700,0
+console net11.0 NativeAOT,2,C,"Function pointer",SetViewport,ns/call,31.520,30.180,39.900,0
+console net11.0 NativeAOT,2,D,"DllImport",SetViewport,ns/call,39.920,37.700,64.900,0
+console net11.0 NativeAOT,2,E,"C wrapper",SetViewport,ns/call,34.800,33.380,43.100,0
+console net11.0 NativeAOT,2,F,"C++ with metal-cpp",SetViewport,ns/call,28.500,26.400,36.000,0
+console net11.0 NativeAOT,2,G,"Function pointer, no GC transition",SetViewport,ns/call,28.400,26.320,35.620,0
+console net11.0 NativeAOT,2,C,"Function pointer",DrawIndexed,ns/call,66.380,56.100,104.380,0
+console net11.0 NativeAOT,2,D,"DllImport",DrawIndexed,ns/call,71.320,64.040,116.260,0
+console net11.0 NativeAOT,2,E,"C wrapper",DrawIndexed,ns/call,73.320,57.460,111.320,0
+console net11.0 NativeAOT,2,F,"C++ with metal-cpp",DrawIndexed,ns/call,58.020,51.480,97.480,0
+console net11.0 NativeAOT,2,G,"Function pointer, no GC transition",DrawIndexed,ns/call,70.180,56.140,108.440,0
+console net11.0 NativeAOT,2,C,"Function pointer",Frame5000,ms,2.330,2.221,4.642,0
+console net11.0 NativeAOT,2,D,"DllImport",Frame5000,ms,2.737,2.508,4.801,0
+console net11.0 NativeAOT,2,E,"C wrapper",Frame5000,ms,3.301,2.337,4.898,0
+console net11.0 NativeAOT,2,F,"C++ with metal-cpp",Frame5000,ms,2.291,2.053,3.841,0
+console net11.0 NativeAOT,2,G,"Function pointer, no GC transition",Frame5000,ms,2.960,2.123,4.369,0
+console net11.0 NativeAOT,3,C,"Function pointer",Length,ns/call,10.380,9.540,21.820,0
+console net11.0 NativeAOT,3,D,"DllImport",Length,ns/call,17.900,16.960,34.480,0
+console net11.0 NativeAOT,3,E,"C wrapper",Length,ns/call,11.640,11.260,22.680,0
+console net11.0 NativeAOT,3,F,"C++ with metal-cpp",Length,ns/call,4.040,3.800,11.400,0
+console net11.0 NativeAOT,3,G,"Function pointer, no GC transition",Length,ns/call,7.220,6.640,14.940,0
+console net11.0 NativeAOT,3,C,"Function pointer",SetVertexBuffer,ns/call,58.960,56.040,99.960,0
+console net11.0 NativeAOT,3,D,"DllImport",SetVertexBuffer,ns/call,66.300,62.400,120.720,0
+console net11.0 NativeAOT,3,E,"C wrapper",SetVertexBuffer,ns/call,62.740,58.440,109.140,0
+console net11.0 NativeAOT,3,F,"C++ with metal-cpp",SetVertexBuffer,ns/call,55.960,51.580,92.060,0
+console net11.0 NativeAOT,3,G,"Function pointer, no GC transition",SetVertexBuffer,ns/call,55.600,51.480,93.540,0
+console net11.0 NativeAOT,3,C,"Function pointer",SetFragmentTexture,ns/call,50.300,47.800,63.960,0
+console net11.0 NativeAOT,3,D,"DllImport",SetFragmentTexture,ns/call,58.120,54.040,67.540,0
+console net11.0 NativeAOT,3,E,"C wrapper",SetFragmentTexture,ns/call,53.420,49.320,59.820,0
+console net11.0 NativeAOT,3,F,"C++ with metal-cpp",SetFragmentTexture,ns/call,45.380,43.240,58.200,0
+console net11.0 NativeAOT,3,G,"Function pointer, no GC transition",SetFragmentTexture,ns/call,47.000,44.360,57.980,0
+console net11.0 NativeAOT,3,C,"Function pointer",SetViewport,ns/call,33.420,30.940,64.060,0
+console net11.0 NativeAOT,3,D,"DllImport",SetViewport,ns/call,49.360,38.500,81.500,0
+console net11.0 NativeAOT,3,E,"C wrapper",SetViewport,ns/call,38.760,34.140,70.900,0
+console net11.0 NativeAOT,3,F,"C++ with metal-cpp",SetViewport,ns/call,37.840,27.600,62.020,0
+console net11.0 NativeAOT,3,G,"Function pointer, no GC transition",SetViewport,ns/call,32.440,27.240,62.280,0
+console net11.0 NativeAOT,3,C,"Function pointer",DrawIndexed,ns/call,62.720,56.200,104.100,0
+console net11.0 NativeAOT,3,D,"DllImport",DrawIndexed,ns/call,70.380,64.200,115.700,0
+console net11.0 NativeAOT,3,E,"C wrapper",DrawIndexed,ns/call,64.560,56.760,102.320,0
+console net11.0 NativeAOT,3,F,"C++ with metal-cpp",DrawIndexed,ns/call,59.840,51.840,103.500,0
+console net11.0 NativeAOT,3,G,"Function pointer, no GC transition",DrawIndexed,ns/call,60.940,55.820,105.540,0
+console net11.0 NativeAOT,3,C,"Function pointer",Frame5000,ms,2.565,2.241,4.452,0
+console net11.0 NativeAOT,3,D,"DllImport",Frame5000,ms,2.877,2.589,4.014,0
+console net11.0 NativeAOT,3,E,"C wrapper",Frame5000,ms,2.668,2.371,4.781,0
+console net11.0 NativeAOT,3,F,"C++ with metal-cpp",Frame5000,ms,2.482,2.100,3.582,0
+console net11.0 NativeAOT,3,G,"Function pointer, no GC transition",Frame5000,ms,2.399,2.162,3.733,0
+console net11.0 NativeAOT,4,C,"Function pointer",Length,ns/call,13.240,9.700,25.140,0
+console net11.0 NativeAOT,4,D,"DllImport",Length,ns/call,25.560,17.500,39.000,0
+console net11.0 NativeAOT,4,E,"C wrapper",Length,ns/call,22.500,11.640,23.620,0
+console net11.0 NativeAOT,4,F,"C++ with metal-cpp",Length,ns/call,5.040,3.940,12.100,0
+console net11.0 NativeAOT,4,G,"Function pointer, no GC transition",Length,ns/call,9.120,6.760,19.800,0
+console net11.0 NativeAOT,4,C,"Function pointer",SetVertexBuffer,ns/call,59.840,56.040,100.380,0
+console net11.0 NativeAOT,4,D,"DllImport",SetVertexBuffer,ns/call,70.040,63.200,124.300,0
+console net11.0 NativeAOT,4,E,"C wrapper",SetVertexBuffer,ns/call,63.680,58.140,120.280,0
+console net11.0 NativeAOT,4,F,"C++ with metal-cpp",SetVertexBuffer,ns/call,56.640,51.880,93.580,0
+console net11.0 NativeAOT,4,G,"Function pointer, no GC transition",SetVertexBuffer,ns/call,60.820,52.820,94.280,0
+console net11.0 NativeAOT,4,C,"Function pointer",SetFragmentTexture,ns/call,53.960,48.600,92.640,0
+console net11.0 NativeAOT,4,D,"DllImport",SetFragmentTexture,ns/call,62.240,56.140,112.060,0
+console net11.0 NativeAOT,4,E,"C wrapper",SetFragmentTexture,ns/call,56.440,51.180,94.840,0
+console net11.0 NativeAOT,4,F,"C++ with metal-cpp",SetFragmentTexture,ns/call,47.000,43.580,80.220,0
+console net11.0 NativeAOT,4,G,"Function pointer, no GC transition",SetFragmentTexture,ns/call,49.600,45.480,86.940,0
+console net11.0 NativeAOT,4,C,"Function pointer",SetViewport,ns/call,32.660,30.600,47.200,0
+console net11.0 NativeAOT,4,D,"DllImport",SetViewport,ns/call,39.880,38.080,53.720,0
+console net11.0 NativeAOT,4,E,"C wrapper",SetViewport,ns/call,34.840,33.200,52.040,0
+console net11.0 NativeAOT,4,F,"C++ with metal-cpp",SetViewport,ns/call,28.900,27.000,38.980,0
+console net11.0 NativeAOT,4,G,"Function pointer, no GC transition",SetViewport,ns/call,28.360,26.660,56.780,0
+console net11.0 NativeAOT,4,C,"Function pointer",DrawIndexed,ns/call,60.160,55.740,83.920,0
+console net11.0 NativeAOT,4,D,"DllImport",DrawIndexed,ns/call,65.500,63.320,82.580,0
+console net11.0 NativeAOT,4,E,"C wrapper",DrawIndexed,ns/call,60.860,57.520,75.520,0
+console net11.0 NativeAOT,4,F,"C++ with metal-cpp",DrawIndexed,ns/call,55.680,51.540,64.860,0
+console net11.0 NativeAOT,4,G,"Function pointer, no GC transition",DrawIndexed,ns/call,60.020,56.140,79.580,0
+console net11.0 NativeAOT,4,C,"Function pointer",Frame5000,ms,2.503,2.296,4.413,0
+console net11.0 NativeAOT,4,D,"DllImport",Frame5000,ms,2.876,2.705,4.570,0
+console net11.0 NativeAOT,4,E,"C wrapper",Frame5000,ms,2.628,2.373,3.639,0
+console net11.0 NativeAOT,4,F,"C++ with metal-cpp",Frame5000,ms,2.364,2.185,3.752,0
+console net11.0 NativeAOT,4,G,"Function pointer, no GC transition",Frame5000,ms,2.431,2.258,4.252,0
+console net11.0 NativeAOT,5,C,"Function pointer",Length,ns/call,10.200,9.600,22.160,0
+console net11.0 NativeAOT,5,D,"DllImport",Length,ns/call,18.880,17.720,34.400,0
+console net11.0 NativeAOT,5,E,"C wrapper",Length,ns/call,12.000,11.320,22.660,0
+console net11.0 NativeAOT,5,F,"C++ with metal-cpp",Length,ns/call,4.440,3.860,7.340,0
+console net11.0 NativeAOT,5,G,"Function pointer, no GC transition",Length,ns/call,7.000,6.660,8.160,0
+console net11.0 NativeAOT,5,C,"Function pointer",SetVertexBuffer,ns/call,59.820,56.360,70.140,0
+console net11.0 NativeAOT,5,D,"DllImport",SetVertexBuffer,ns/call,67.960,64.160,85.540,0
+console net11.0 NativeAOT,5,E,"C wrapper",SetVertexBuffer,ns/call,62.200,58.960,69.880,0
+console net11.0 NativeAOT,5,F,"C++ with metal-cpp",SetVertexBuffer,ns/call,54.300,51.600,67.760,0
+console net11.0 NativeAOT,5,G,"Function pointer, no GC transition",SetVertexBuffer,ns/call,55.320,51.260,64.280,0
+console net11.0 NativeAOT,5,C,"Function pointer",SetFragmentTexture,ns/call,51.940,49.580,57.860,0
+console net11.0 NativeAOT,5,D,"DllImport",SetFragmentTexture,ns/call,58.000,55.360,72.540,0
+console net11.0 NativeAOT,5,E,"C wrapper",SetFragmentTexture,ns/call,53.060,51.180,66.540,0
+console net11.0 NativeAOT,5,F,"C++ with metal-cpp",SetFragmentTexture,ns/call,45.240,43.000,55.480,0
+console net11.0 NativeAOT,5,G,"Function pointer, no GC transition",SetFragmentTexture,ns/call,47.840,44.740,61.900,0
+console net11.0 NativeAOT,5,C,"Function pointer",SetViewport,ns/call,35.480,31.100,66.820,0
+console net11.0 NativeAOT,5,D,"DllImport",SetViewport,ns/call,40.900,38.280,79.840,0
+console net11.0 NativeAOT,5,E,"C wrapper",SetViewport,ns/call,35.920,33.740,69.740,0
+console net11.0 NativeAOT,5,F,"C++ with metal-cpp",SetViewport,ns/call,31.240,26.840,58.140,0
+console net11.0 NativeAOT,5,G,"Function pointer, no GC transition",SetViewport,ns/call,35.820,27.060,58.140,0
+console net11.0 NativeAOT,5,C,"Function pointer",DrawIndexed,ns/call,58.960,55.740,94.240,0
+console net11.0 NativeAOT,5,D,"DllImport",DrawIndexed,ns/call,67.320,62.480,80.360,0
+console net11.0 NativeAOT,5,E,"C wrapper",DrawIndexed,ns/call,61.140,57.900,101.920,0
+console net11.0 NativeAOT,5,F,"C++ with metal-cpp",DrawIndexed,ns/call,54.660,51.740,66.500,0
+console net11.0 NativeAOT,5,G,"Function pointer, no GC transition",DrawIndexed,ns/call,60.040,56.640,91.060,0
+console net11.0 NativeAOT,5,C,"Function pointer",Frame5000,ms,2.524,2.290,4.008,0
+console net11.0 NativeAOT,5,D,"DllImport",Frame5000,ms,2.929,2.631,4.506,0
+console net11.0 NativeAOT,5,E,"C wrapper",Frame5000,ms,2.674,2.406,3.961,0
+console net11.0 NativeAOT,5,F,"C++ with metal-cpp",Frame5000,ms,2.308,2.151,3.112,0
+console net11.0 NativeAOT,5,G,"Function pointer, no GC transition",Frame5000,ms,2.392,2.247,4.063,0
