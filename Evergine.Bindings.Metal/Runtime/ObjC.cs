@@ -13,6 +13,11 @@ namespace Evergine.Bindings.Metal;
 /// </summary>
 public static unsafe class ObjC
 {
+    internal const string MetalLibrary = "/System/Library/Frameworks/Metal.framework/Metal";
+
+    internal static readonly nint Foundation;
+    internal static readonly nint Metal;
+
     private const string Library = "/usr/lib/libobjc.dylib";
 
     /// <summary>
@@ -40,8 +45,8 @@ public static unsafe class ObjC
         MsgSend = NativeLibrary.GetExport(library, "objc_msgSend");
         MsgSendStret = NativeLibrary.TryGetExport(library, "objc_msgSend_stret", out var stret) ? stret : MsgSend;
 
-        NativeLibrary.Load("/System/Library/Frameworks/Foundation.framework/Foundation");
-        NativeLibrary.Load("/System/Library/Frameworks/Metal.framework/Metal");
+        Foundation = NativeLibrary.Load("/System/Library/Frameworks/Foundation.framework/Foundation");
+        Metal = NativeLibrary.Load(MetalLibrary);
         NativeLibrary.Load("/System/Library/Frameworks/QuartzCore.framework/QuartzCore");
 
         respondsToSelector = Selector("respondsToSelector:"u8);
@@ -84,6 +89,12 @@ public static unsafe class ObjC
     public static bool RespondsTo(nint self, nint selector) =>
         ((delegate* unmanaged<nint, nint, nint, byte>)MsgSend)(self, respondsToSelector, selector) != 0
         || ((delegate* unmanaged<nint, nint, nint, nint>)MsgSend)(self, methodSignatureForSelector, selector) != 0;
+
+    /// <summary>
+    /// The value of a symbol of a framework, or zero when this version of the system does not have it.
+    /// </summary>
+    internal static T Constant<T>(nint library, string name)
+        where T : unmanaged => NativeLibrary.TryGetExport(library, name, out var address) ? *(T*)address : default;
 
     public static nint Retain(nint self) => objc_retain(self);
 

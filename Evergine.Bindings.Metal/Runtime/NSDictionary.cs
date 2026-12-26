@@ -3,7 +3,7 @@ namespace Evergine.Bindings.Metal;
 /// <summary>
 /// The members that are templates in metal-cpp, which are not generated.
 /// </summary>
-public readonly unsafe partial record struct NSDictionary
+public readonly unsafe partial struct NSDictionary
 {
     private static readonly nint keyEnumerator = ObjC.Selector("keyEnumerator"u8);
     private static readonly nint objectForKey_ = ObjC.Selector("objectForKey:"u8);

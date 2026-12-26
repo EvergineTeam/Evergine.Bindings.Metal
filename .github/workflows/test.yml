@@ -41,3 +41,14 @@ jobs:
           git diff --exit-code
           test -z "$(git status --porcelain)"
       - run: dotnet test Tests/MetalGen.Tests
+
+  # The binding against the Metal of a real system.
+  metal:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet test Tests/Metal.Tests --logger "console;verbosity=detailed"

@@ -24,6 +24,7 @@ public sealed unsafe partial class MetalHeaders
     private readonly List<MetalEnum> enums = [];
     private readonly List<MetalStruct> structs = [];
     private readonly List<MetalConstant> constants = [];
+    private readonly List<MetalFunction> functions = [];
     private readonly List<MetalClass> classes = [];
     private readonly HashSet<string> flags = [];
     private readonly Dictionary<string, string> selectors = [];
@@ -77,9 +78,10 @@ public sealed unsafe partial class MetalHeaders
 
             foreach (var space in Children(unit.Cursor).Where(c => c.Kind == CXCursorKind.CXCursor_Namespace && Namespaces.Contains(c.Spelling.ToString())))
             {
-                foreach (var declaration in Children(space))
+                // The symbols of the frameworks are declared one by one inside extern "C".
+                foreach (var declaration in Children(space).SelectMany(c => c.Kind == CXCursorKind.CXCursor_LinkageSpec ? Children(c) : [c]))
                 {
-                    this.Read(declaration);
+                    this.Read(space.Spelling.ToString(), declaration);
                 }
             }
         }
@@ -94,6 +96,8 @@ public sealed unsafe partial class MetalHeaders
     public IEnumerable<MetalStruct> Structs => this.structs.OrderBy(s => s.Name, StringComparer.Ordinal);
 
     public IEnumerable<MetalConstant> Constants => this.constants.OrderBy(c => c.Namespace, StringComparer.Ordinal).ThenBy(c => c.Name, StringComparer.Ordinal);
+
+    public IEnumerable<MetalFunction> Functions => this.functions.OrderBy(f => f.Namespace, StringComparer.Ordinal).ThenBy(f => f.Name, StringComparer.Ordinal);
 
     public IEnumerable<MetalClass> Classes => this.classes.OrderBy(c => c.Name, StringComparer.Ordinal);
 
@@ -119,7 +123,7 @@ public sealed unsafe partial class MetalHeaders
         return (parent.Kind == CXCursorKind.CXCursor_Namespace ? parent.Spelling.ToString() : string.Empty) + declaration.Spelling;
     }
 
-    private void Read(CXCursor declaration)
+    private void Read(string space, CXCursor declaration)
     {
         switch (declaration.Kind)
         {
@@ -129,7 +133,7 @@ public sealed unsafe partial class MetalHeaders
                 var isFlags = declaration.IsAnonymous;
                 var name = isFlags ? Name(Desugar(type).Declaration) : Name(declaration);
                 var underlying = this.Value(type) switch { "nuint" => "ulong", "nint" => "long", var other => other };
-                this.enums.Add(new MetalEnum(declaration.SemanticParent.Spelling.ToString(), name, underlying, isFlags, Children(declaration)
+                this.enums.Add(new MetalEnum(space, name, underlying, isFlags, Children(declaration)
                     .Where(c => c.Kind == CXCursorKind.CXCursor_EnumConstantDecl)
                     .Select(c => (c.Spelling.ToString(), (long)c.EnumConstantDeclValue))
                     .ToArray()));
@@ -148,10 +152,24 @@ public sealed unsafe partial class MetalHeaders
             case CXCursorKind.CXCursor_VarDecl:
                 using (var value = declaration.Evaluate)
                 {
-                    if (value.Kind == CXEvalResultKind.CXEval_Int)
-                    {
-                        this.constants.Add(new MetalConstant(declaration.SemanticParent.Spelling.ToString(), declaration.Spelling.ToString(), this.Value(declaration.Type), value.AsLongLong));
-                    }
+                    this.constants.Add(new MetalConstant(
+                        space,
+                        declaration.Spelling.ToString(),
+                        this.Translate(declaration.Type).Type,
+                        value.Kind == CXEvalResultKind.CXEval_Int ? value.AsLongLong : null));
+                }
+
+                break;
+            case CXCursorKind.CXCursor_FunctionDecl when space != "NS":
+                // Those of NS are shortcuts to NSBundle.
+                var parameters = Enumerable.Range(0, declaration.NumArguments).Select(i => declaration.GetArgument((uint)i)).ToArray();
+                if (!parameters.Any(p => IsFunction(p.Type)))
+                {
+                    this.functions.Add(new MetalFunction(
+                        space,
+                        declaration.Spelling.ToString(),
+                        this.Translate(declaration.ResultType),
+                        parameters.Select((p, i) => (this.Translate(p.Type), Names.Parameter(p.Spelling.ToString(), i))).ToArray()));
                 }
 
                 break;
@@ -179,7 +197,7 @@ public sealed unsafe partial class MetalHeaders
             if (selector == null)
             {
                 // The versions with a std::function repeat another one with a block.
-                if (!parameters.Any(p => p.Type.CanonicalType.Spelling.ToString().Contains("std::function")))
+                if (!parameters.Any(p => IsFunction(p.Type)))
                 {
                     throw new GenerationException($"{name}.{method.Spelling} has no selector.");
                 }
@@ -293,7 +311,7 @@ public sealed unsafe partial class MetalHeaders
             case CXTypeKind.CXType_Record when canonical.SizeOf < 0:
                 return new("nint", Passing.Plain);
             default:
-                return new($"{this.Value(type)}*", Passing.Plain);
+                return new($"{this.Value(type)}*", Passing.Plain, !type.IsConstQualified);
         }
     }
 
@@ -325,6 +343,8 @@ public sealed unsafe partial class MetalHeaders
             _ => throw new GenerationException($"Cannot translate the type {type} ({type.kind})."),
         };
     }
+
+    private static bool IsFunction(CXType type) => type.CanonicalType.Spelling.ToString().Contains("std::function");
 
     /// <summary>
     /// Removes the namespace a type was written with, but not its alias.

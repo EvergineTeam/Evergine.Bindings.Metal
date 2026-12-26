@@ -4,15 +4,66 @@ namespace Evergine.Bindings.Metal;
 public static unsafe partial class MTL
 {
     public static nuint AttributeStrideStatic => unchecked((nuint)(-1));
+    public static NSString BinaryArchiveDomain => ObjC.Constant<NSString>(ObjC.Metal, "MTLBinaryArchiveDomain");
     public static nuint BufferLayoutStrideDynamic => unchecked((nuint)(-1));
+    public static NSString CommandBufferEncoderInfoErrorKey => ObjC.Constant<NSString>(ObjC.Metal, "MTLCommandBufferEncoderInfoErrorKey");
+    public static NSString CommonCounterClipperInvocations => ObjC.Constant<NSString>(ObjC.Metal, "MTLCommonCounterClipperInvocations");
+    public static NSString CommonCounterClipperPrimitivesOut => ObjC.Constant<NSString>(ObjC.Metal, "MTLCommonCounterClipperPrimitivesOut");
+    public static NSString CommonCounterComputeKernelInvocations => ObjC.Constant<NSString>(ObjC.Metal, "MTLCommonCounterComputeKernelInvocations");
+    public static NSString CommonCounterFragmentCycles => ObjC.Constant<NSString>(ObjC.Metal, "MTLCommonCounterFragmentCycles");
+    public static NSString CommonCounterFragmentInvocations => ObjC.Constant<NSString>(ObjC.Metal, "MTLCommonCounterFragmentInvocations");
+    public static NSString CommonCounterFragmentsPassed => ObjC.Constant<NSString>(ObjC.Metal, "MTLCommonCounterFragmentsPassed");
+    public static NSString CommonCounterPostTessellationVertexCycles => ObjC.Constant<NSString>(ObjC.Metal, "MTLCommonCounterPostTessellationVertexCycles");
+    public static NSString CommonCounterPostTessellationVertexInvocations => ObjC.Constant<NSString>(ObjC.Metal, "MTLCommonCounterPostTessellationVertexInvocations");
+    public static NSString CommonCounterRenderTargetWriteCycles => ObjC.Constant<NSString>(ObjC.Metal, "MTLCommonCounterRenderTargetWriteCycles");
+    public static NSString CommonCounterSetStageUtilization => ObjC.Constant<NSString>(ObjC.Metal, "MTLCommonCounterSetStageUtilization");
+    public static NSString CommonCounterSetStatistic => ObjC.Constant<NSString>(ObjC.Metal, "MTLCommonCounterSetStatistic");
+    public static NSString CommonCounterSetTimestamp => ObjC.Constant<NSString>(ObjC.Metal, "MTLCommonCounterSetTimestamp");
+    public static NSString CommonCounterTessellationCycles => ObjC.Constant<NSString>(ObjC.Metal, "MTLCommonCounterTessellationCycles");
+    public static NSString CommonCounterTessellationInputPatches => ObjC.Constant<NSString>(ObjC.Metal, "MTLCommonCounterTessellationInputPatches");
+    public static NSString CommonCounterTimestamp => ObjC.Constant<NSString>(ObjC.Metal, "MTLCommonCounterTimestamp");
+    public static NSString CommonCounterTotalCycles => ObjC.Constant<NSString>(ObjC.Metal, "MTLCommonCounterTotalCycles");
+    public static NSString CommonCounterVertexCycles => ObjC.Constant<NSString>(ObjC.Metal, "MTLCommonCounterVertexCycles");
+    public static NSString CommonCounterVertexInvocations => ObjC.Constant<NSString>(ObjC.Metal, "MTLCommonCounterVertexInvocations");
     public static nuint CounterDontSample => unchecked((nuint)(-1));
+    public static NSString CounterErrorDomain => ObjC.Constant<NSString>(ObjC.Metal, "MTLCounterErrorDomain");
     public static nuint CounterErrorValue => unchecked((nuint)(-1));
+    public static NSString DeviceRemovalRequestedNotification => ObjC.Constant<NSString>(ObjC.Metal, "MTLDeviceRemovalRequestedNotification");
+    public static NSString DeviceWasAddedNotification => ObjC.Constant<NSString>(ObjC.Metal, "MTLDeviceWasAddedNotification");
+    public static NSString DeviceWasRemovedNotification => ObjC.Constant<NSString>(ObjC.Metal, "MTLDeviceWasRemovedNotification");
+    public static NSString IOErrorDomain => ObjC.Constant<NSString>(ObjC.Metal, "MTLIOErrorDomain");
+    public static NSString LogStateErrorDomain => ObjC.Constant<NSString>(ObjC.Metal, "MTLLogStateErrorDomain");
+    public static NSString TensorDomain => ObjC.Constant<NSString>(ObjC.Metal, "MTLTensorDomain");
 }
 
 public static unsafe partial class NS
 {
+    public static NSString BundleDidLoadNotification => ObjC.Constant<NSString>(ObjC.Foundation, "NSBundleDidLoadNotification");
+    public static NSString BundleResourceRequestLowDiskSpaceNotification => ObjC.Constant<NSString>(ObjC.Foundation, "NSBundleResourceRequestLowDiskSpaceNotification");
+    public static NSString CocoaErrorDomain => ObjC.Constant<NSString>(ObjC.Foundation, "NSCocoaErrorDomain");
+    public static NSString DebugDescriptionErrorKey => ObjC.Constant<NSString>(ObjC.Foundation, "NSDebugDescriptionErrorKey");
+    public static nint DeviceCertificationiPhonePerformanceGaming => ObjC.Constant<nint>(ObjC.Foundation, "NSDeviceCertificationiPhonePerformanceGaming");
+    public static NSString FilePathErrorKey => ObjC.Constant<NSString>(ObjC.Foundation, "NSFilePathErrorKey");
+    public static NSString HelpAnchorErrorKey => ObjC.Constant<NSString>(ObjC.Foundation, "NSHelpAnchorErrorKey");
     public static nint IntegerMax => unchecked((nint)(9223372036854775807));
     public static nint IntegerMin => unchecked((nint)(-9223372036854775808));
+    public static NSString LocalizedDescriptionKey => ObjC.Constant<NSString>(ObjC.Foundation, "NSLocalizedDescriptionKey");
+    public static NSString LocalizedFailureErrorKey => ObjC.Constant<NSString>(ObjC.Foundation, "NSLocalizedFailureErrorKey");
+    public static NSString LocalizedFailureReasonErrorKey => ObjC.Constant<NSString>(ObjC.Foundation, "NSLocalizedFailureReasonErrorKey");
+    public static NSString LocalizedRecoveryOptionsErrorKey => ObjC.Constant<NSString>(ObjC.Foundation, "NSLocalizedRecoveryOptionsErrorKey");
+    public static NSString LocalizedRecoverySuggestionErrorKey => ObjC.Constant<NSString>(ObjC.Foundation, "NSLocalizedRecoverySuggestionErrorKey");
+    public static NSString MachErrorDomain => ObjC.Constant<NSString>(ObjC.Foundation, "NSMachErrorDomain");
     public static nint NotFound => unchecked((nint)(9223372036854775807));
+    public static NSString OSStatusErrorDomain => ObjC.Constant<NSString>(ObjC.Foundation, "NSOSStatusErrorDomain");
+    public static NSString POSIXErrorDomain => ObjC.Constant<NSString>(ObjC.Foundation, "NSPOSIXErrorDomain");
+    public static NSString ProcessInfoPerformanceProfileDidChangeNotification => ObjC.Constant<NSString>(ObjC.Foundation, "NSProcessInfoPerformanceProfileDidChangeNotification");
+    public static NSString ProcessInfoPowerStateDidChangeNotification => ObjC.Constant<NSString>(ObjC.Foundation, "NSProcessInfoPowerStateDidChangeNotification");
+    public static NSString ProcessInfoThermalStateDidChangeNotification => ObjC.Constant<NSString>(ObjC.Foundation, "NSProcessInfoThermalStateDidChangeNotification");
+    public static nint ProcessPerformanceProfileDefault => ObjC.Constant<nint>(ObjC.Foundation, "NSProcessPerformanceProfileDefault");
+    public static nint ProcessPerformanceProfileSustained => ObjC.Constant<nint>(ObjC.Foundation, "NSProcessPerformanceProfileSustained");
+    public static NSString RecoveryAttempterErrorKey => ObjC.Constant<NSString>(ObjC.Foundation, "NSRecoveryAttempterErrorKey");
+    public static NSString StringEncodingErrorKey => ObjC.Constant<NSString>(ObjC.Foundation, "NSStringEncodingErrorKey");
     public static nuint UIntegerMax => unchecked((nuint)(-1));
+    public static NSString URLErrorKey => ObjC.Constant<NSString>(ObjC.Foundation, "NSURLErrorKey");
+    public static NSString UnderlyingErrorKey => ObjC.Constant<NSString>(ObjC.Foundation, "NSUnderlyingErrorKey");
 }

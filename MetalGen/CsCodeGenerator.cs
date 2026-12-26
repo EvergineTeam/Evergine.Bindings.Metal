@@ -35,6 +35,7 @@ public static class CsCodeGenerator
         {
             ["Constants.cs"] = Constants(headers.Constants),
             ["Enums.cs"] = Enums(headers.Enums),
+            ["Functions.cs"] = Functions(headers.Functions),
             ["Structs.cs"] = Structs(headers.Structs),
         };
 
@@ -47,6 +48,16 @@ public static class CsCodeGenerator
         return files;
     }
 
+    /// <summary>
+    /// The framework of each namespace that has functions or symbols, as the ObjC class calls it.
+    /// </summary>
+    private static string Framework(string space) => space switch
+    {
+        "NS" => "Foundation",
+        "MTL" => "Metal",
+        _ => throw new GenerationException($"There is no framework for the symbols of {space}."),
+    };
+
     private static string Constants(IEnumerable<MetalConstant> constants)
     {
         var code = new StringBuilder(Header).Append("namespace Evergine.Bindings.Metal;\n");
@@ -55,10 +66,32 @@ public static class CsCodeGenerator
             code.Append($"\npublic static unsafe partial class {group.Key}\n{{\n");
             foreach (var constant in group)
             {
-                code.Append($"    public static {constant.Type} {constant.Name} => unchecked(({constant.Type})({constant.Value}));\n");
+                code.Append($"    public static {constant.Type} {constant.Name} => ").Append(constant.Value == null
+                    ? $"ObjC.Constant<{constant.Type}>(ObjC.{Framework(group.Key)}, \"{group.Key}{constant.Name}\");\n"
+                    : $"unchecked(({constant.Type})({constant.Value}));\n");
             }
 
             code.Append("}\n");
+        }
+
+        return code.ToString();
+    }
+
+    private static string Functions(IEnumerable<MetalFunction> functions)
+    {
+        var code = new StringBuilder(Header).Append("using System.Runtime.InteropServices;\n\nnamespace Evergine.Bindings.Metal;\n");
+        foreach (var group in functions.GroupBy(f => f.Namespace))
+        {
+            code.Append($"\npublic static unsafe partial class {group.Key}\n{{\n");
+            foreach (var function in group)
+            {
+                code.Append(Method(function.Name, true, function.Parameters, function.Result, $"Native.{group.Key}{function.Name}({string.Join(", ", function.Parameters.Select(Argument))})")).Append('\n');
+            }
+
+            code.Append("    private static class Native\n    {\n");
+            code.AppendJoin('\n', group.Select(f =>
+                $"        [DllImport(ObjC.{Framework(group.Key)}Library)]\n        public static extern {f.Result.Native} {group.Key}{f.Name}({string.Join(", ", f.Parameters.Select(p => $"{p.Type.Native} {p.Name}"))});\n"));
+            code.Append("    }\n}\n");
         }
 
         return code.ToString();
@@ -131,12 +164,20 @@ public static class CsCodeGenerator
 
     /// <summary>
     /// A class: a struct that holds the pointer to the object, with one member per message. The
-    /// members of the base classes are repeated, since structs do not inherit.
+    /// members of the base classes are repeated, since structs do not inherit. It is not a record,
+    /// because the ToString of a record reads every property, and here each one is a message.
     /// </summary>
     private static string Class(MetalClass type, Dictionary<string, MetalClass> classes)
     {
-        var code = new StringBuilder(Header).Append($"namespace Evergine.Bindings.Metal;\n\npublic readonly unsafe partial record struct {type.Name}(nint Handle)\n{{\n");
-        code.Append("    public bool IsNull => Handle == 0;\n");
+        var code = new StringBuilder(Header).Append($"using System;\n\nnamespace Evergine.Bindings.Metal;\n\npublic readonly unsafe partial struct {type.Name}(nint handle) : IEquatable<{type.Name}>\n{{\n");
+        code.Append("    public nint Handle { get; } = handle;\n");
+        code.Append("\n    public bool IsNull => Handle == 0;\n");
+        code.Append($"\n    public static bool operator ==({type.Name} left, {type.Name} right) => left.Handle == right.Handle;\n");
+        code.Append($"\n    public static bool operator !=({type.Name} left, {type.Name} right) => left.Handle != right.Handle;\n");
+        code.Append($"\n    public bool Equals({type.Name} other) => Handle == other.Handle;\n");
+        code.Append($"\n    public override bool Equals(object obj) => obj is {type.Name} other && Equals(other);\n");
+        code.Append("\n    public override int GetHashCode() => Handle.GetHashCode();\n");
+        code.Append($"\n    public override string ToString() => $\"{type.Name} 0x{{Handle:X}}\";\n");
 
         var members = new SortedDictionary<string, string>(StringComparer.Ordinal)
         {
@@ -240,13 +281,30 @@ public static class CsCodeGenerator
 
         foreach (var method in methods)
         {
-            yield return ($"{Names.Pascal(method.Name)}({string.Join(", ", method.Parameters.Select(p => p.Type.Type))})", Method(method));
+            var name = Names.Pascal(method.Name);
+            var call = Call(method, method.IsStatic ? "Sel.Class" : "Handle");
+            yield return ($"{name}({string.Join(", ", method.Parameters.Select(p => p.Type.Type))})", method.IsSafe && method.Result.Type == "void"
+                ? $"    public void {name}({string.Join(", ", method.Parameters.Select(Declaration))})\n    {{\n        if (ObjC.RespondsTo(Handle, Sel.{Names.Selector(method.Selector)}))\n        {{\n            {call};\n        }}\n    }}\n"
+                : Method(name, method.IsStatic, method.Parameters, method.Result, Guard(method, call)));
+
+            // An array and its length, or several with the same one, also come as spans.
+            var end = Array.FindIndex(method.Parameters, p => p.Type.Type == "NSRange" || (p.Type.Type == "nuint" && p.Name is "count" or "numRegions"));
+            var start = end;
+            while (start > 0 && method.Parameters[start - 1].Type.Type.EndsWith('*') && method.Parameters[start - 1].Type.Type != "void*")
+            {
+                start--;
+            }
+
+            if (start < end)
+            {
+                yield return Spans(name, method, start, end);
+            }
         }
     }
 
     private static string Property(string declaration, MetalMethod getter, MetalMethod setter, (Translation Type, string Name)[] setterParameters)
     {
-        var read = getter.Result.Passing == Passing.Matrix ? $"ObjC.GetMatrix(Handle, Sel.{Names.Selector(getter.Selector)})" : Result(getter, Call(getter, "Handle"));
+        var read = getter.Result.Passing == Passing.Matrix ? $"ObjC.GetMatrix(Handle, Sel.{Names.Selector(getter.Selector)})" : Result(getter.Result, Guard(getter, Call(getter, "Handle")));
         if (setter == null)
         {
             return $"    public {declaration} => {read};\n";
@@ -256,60 +314,89 @@ public static class CsCodeGenerator
         return $"    public {declaration}\n    {{\n        get => {read};\n        set => {write};\n    }}\n";
     }
 
-    private static string Method(MetalMethod method)
+    /// <summary>
+    /// The version of a method that takes its arrays as spans. A range becomes the index where it
+    /// starts.
+    /// </summary>
+    private static (string Key, string Code) Spans(string name, MetalMethod method, int start, int end)
     {
-        var outs = method.Parameters.Where(p => p.Type.Passing == Passing.Out).Select(p => p.Name).ToArray();
-        var parameters = string.Join(", ", method.Parameters.Select(p => $"{(p.Type.Passing == Passing.Out ? "out " : string.Empty)}{p.Type.Type} {p.Name}"));
-        var signature = $"    public {(method.IsStatic ? "static " : string.Empty)}{method.Result.Type} {Names.Pascal(method.Name)}({parameters})";
-        var call = Call(method, method.IsStatic ? "Sel.Class" : "Handle");
-        if (method.IsSafe && method.Result.Type == "void")
+        var arrays = method.Parameters[start..end];
+        var length = $"(nuint){arrays[0].Name}.Length";
+        var isRange = method.Parameters[end].Type.Type == "NSRange";
+        var declarations = method.Parameters.Select((p, i) =>
+            i >= start && i < end ? $"{(p.Type.IsWritable ? "Span" : "ReadOnlySpan")}<{p.Type.Type[..^1]}> {p.Name}"
+            : i != end ? Declaration(p)
+            : isRange ? "nuint index" : null).Where(d => d != null).ToArray();
+        var arguments = method.Parameters.Select((p, i) =>
+            i >= start && i < end ? $"{p.Name}Pointer"
+            : i != end ? p.Name
+            : isRange ? $"new NSRange {{ Location = index, Length = {length} }}" : length);
+
+        var code = new StringBuilder($"    public {(method.IsStatic ? "static " : string.Empty)}{method.Result.Type} {name}({string.Join(", ", declarations)})\n    {{\n");
+        foreach (var other in arrays.Skip(1))
         {
-            return $"{signature}\n    {{\n        if (ObjC.RespondsTo(Handle, Sel.{Names.Selector(method.Selector)}))\n        {{\n            {call};\n        }}\n    }}\n";
+            code.Append($"        ArgumentOutOfRangeException.ThrowIfNotEqual({other.Name}.Length, {arrays[0].Name}.Length);\n");
         }
 
+        foreach (var array in arrays)
+        {
+            code.Append($"        fixed ({array.Type.Type} {array.Name}Pointer = {array.Name})\n");
+        }
+
+        code.Append($"        {{\n            {(method.Result.Type == "void" ? string.Empty : "return ")}{name}({string.Join(", ", arguments)});\n        }}\n    }}\n");
+        return ($"{name}({string.Join(", ", declarations.Select(d => d[..d.LastIndexOf(' ')]))})", code.ToString());
+    }
+
+    /// <summary>
+    /// A method of the binding, given the native call it makes.
+    /// </summary>
+    private static string Method(string name, bool isStatic, (Translation Type, string Name)[] parameters, Translation result, string call)
+    {
+        var signature = $"    public {(isStatic ? "static " : string.Empty)}{result.Type} {name}({string.Join(", ", parameters.Select(Declaration))})";
+        var value = Result(result, call);
+        var outs = parameters.Where(p => p.Type.Passing == Passing.Out).ToArray();
         if (outs.Length == 0)
         {
-            return $"{signature} => {Result(method, call)};\n";
+            return $"{signature} => {value};\n";
         }
 
-        var code = new StringBuilder($"{signature}\n    {{\n");
-        foreach (var name in outs)
-        {
-            code.Append($"        {name} = default;\n");
-        }
-
-        foreach (var name in outs)
-        {
-            code.Append($"        fixed ({method.Parameters.First(p => p.Name == name).Type.Native} {name}Pointer = &{name})\n");
-        }
-
-        return code.Append($"        {{\n            {(method.Result.Type == "void" ? string.Empty : "return ")}{Result(method, call)};\n        }}\n    }}\n").ToString();
+        return new StringBuilder($"{signature}\n    {{\n")
+            .AppendJoin(string.Empty, outs.Select(p => $"        {p.Name} = default;\n"))
+            .AppendJoin(string.Empty, outs.Select(p => $"        fixed ({p.Type.Native} {p.Name}Pointer = &{p.Name})\n"))
+            .Append($"        {{\n            {(result.Type == "void" ? string.Empty : "return ")}{value};\n        }}\n    }}\n")
+            .ToString();
     }
 
-    private static string Result(MetalMethod method, string call)
+    private static string Declaration((Translation Type, string Name) parameter) =>
+        $"{(parameter.Type.Passing == Passing.Out ? "out " : string.Empty)}{parameter.Type.Type} {parameter.Name}";
+
+    private static string Argument((Translation Type, string Name) parameter) => parameter.Type.Passing switch
     {
-        var result = method.Result.Passing switch
-        {
-            Passing.Handle => $"new({call})",
-            Passing.Bool => $"{call} != 0",
-            _ => call,
-        };
+        Passing.Plain => parameter.Name,
+        Passing.Handle => $"{parameter.Name}.Handle",
+        Passing.Bool => $"(byte)({parameter.Name} ? 1 : 0)",
+        Passing.Out => $"{parameter.Name}Pointer",
+        _ => throw new GenerationException($"The parameter {parameter.Name} is a matrix and does not belong to a property."),
+    };
 
-        return method.IsSafe ? $"ObjC.RespondsTo({(method.IsStatic ? "Sel.Class" : "Handle")}, Sel.{Names.Selector(method.Selector)}) ? {result} : default" : result;
-    }
+    private static string Result(Translation type, string call) => type.Passing switch
+    {
+        Passing.Handle => $"new({call})",
+        Passing.Bool => $"{call} != 0",
+        _ => call,
+    };
+
+    /// <summary>
+    /// Sends nothing, and results in zero, when the object does not understand the message.
+    /// </summary>
+    private static string Guard(MetalMethod method, string call) => method.IsSafe
+        ? $"(ObjC.RespondsTo({(method.IsStatic ? "Sel.Class" : "Handle")}, Sel.{Names.Selector(method.Selector)}) ? {call} : default)"
+        : call;
 
     private static string Call(MetalMethod method, string self)
     {
         var types = method.Parameters.Select(p => p.Type.Native).Append(method.Result.Native);
-        var arguments = method.Parameters.Select(p => p.Type.Passing switch
-        {
-            Passing.Plain => p.Name,
-            Passing.Handle => $"{p.Name}.Handle",
-            Passing.Bool => $"(byte)({p.Name} ? 1 : 0)",
-            Passing.Out => $"{p.Name}Pointer",
-            _ => throw new GenerationException($"{method.Owner}.{method.Name} takes a matrix and is not a property."),
-        }).Prepend($"Sel.{Names.Selector(method.Selector)}").Prepend(self);
-
+        var arguments = method.Parameters.Select(Argument).Prepend($"Sel.{Names.Selector(method.Selector)}").Prepend(self);
         var convention = IsHot(method) ? "[SuppressGCTransition]" : string.Empty;
         var function = method.ResultSize > 16 ? "MsgSendStret" : "MsgSend";
         return $"((delegate* unmanaged{convention}<nint, nint, {string.Join(", ", types)}>)ObjC.{function})({string.Join(", ", arguments)})";

@@ -22,9 +22,10 @@ public enum Passing
 }
 
 /// <summary>
-/// A type of a method: the one the user of the binding sees and how it is passed.
+/// A type of a method: the one the user of the binding sees and how it is passed. IsWritable is set
+/// for the pointers to something that is not constant.
 /// </summary>
-public sealed record Translation(string Type, Passing Passing)
+public sealed record Translation(string Type, Passing Passing, bool IsWritable = false)
 {
     /// <summary>
     /// The type in the signature of the native call.

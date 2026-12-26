@@ -13,9 +13,14 @@ public sealed record MetalStruct(string Name, long Size, MetalField[] Fields);
 public sealed record MetalField(string Name, string Type, long Count);
 
 /// <summary>
-/// A constant with a value in the headers.
+/// A constant. It has no value in the headers when it is a symbol of the framework.
 /// </summary>
-public sealed record MetalConstant(string Namespace, string Name, string Type, long Value);
+public sealed record MetalConstant(string Namespace, string Name, string Type, long? Value);
+
+/// <summary>
+/// A C function of a framework.
+/// </summary>
+public sealed record MetalFunction(string Namespace, string Name, Translation Result, (Translation Type, string Name)[] Parameters);
 
 /// <summary>
 /// A class or a protocol. Class is the name to look up, when something in it needs the class.

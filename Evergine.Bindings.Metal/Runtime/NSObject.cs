@@ -1,11 +1,27 @@
+using System;
+
 namespace Evergine.Bindings.Metal;
 
 /// <summary>
 /// Any Objective-C object. Every handle converts to it, and back with a cast that is not checked.
 /// </summary>
-public readonly unsafe partial record struct NSObject(nint Handle)
+public readonly unsafe partial struct NSObject(nint handle) : IEquatable<NSObject>
 {
+    public nint Handle { get; } = handle;
+
     public bool IsNull => Handle == 0;
+
+    public static bool operator ==(NSObject left, NSObject right) => left.Handle == right.Handle;
+
+    public static bool operator !=(NSObject left, NSObject right) => left.Handle != right.Handle;
+
+    public bool Equals(NSObject other) => Handle == other.Handle;
+
+    public override bool Equals(object obj) => obj is NSObject other && Equals(other);
+
+    public override int GetHashCode() => Handle.GetHashCode();
+
+    public override string ToString() => $"NSObject 0x{Handle:X}";
 
     public nuint Hash => ((delegate* unmanaged<nint, nint, nuint>)ObjC.MsgSend)(Handle, Sel.hash);
 

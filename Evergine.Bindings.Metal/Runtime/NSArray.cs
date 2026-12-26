@@ -3,7 +3,7 @@ namespace Evergine.Bindings.Metal;
 /// <summary>
 /// The members that are templates in metal-cpp, which are not generated.
 /// </summary>
-public readonly unsafe partial record struct NSArray
+public readonly unsafe partial struct NSArray
 {
     private static readonly nint objectAtIndex_ = ObjC.Selector("objectAtIndex:"u8);
 
