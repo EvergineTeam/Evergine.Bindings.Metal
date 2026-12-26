@@ -14,10 +14,11 @@ int main()
 {
     auto outer = NS::AutoreleasePool::alloc()->init();
     auto device = MTL::CreateSystemDefaultDevice();
-    auto kept = device->newLibrary(NS::String::string(Shader, NS::UTF8StringEncoding), nullptr, (NS::Error**)nullptr);
-    auto keptFunction = kept->newFunction(NS::String::string("square", NS::UTF8StringEncoding));
-    const char* names[] = { "library", "library and function", "pipeline of the same function", "library, function and pipeline" };
-    for (int mode = 0; mode < 4; mode++)
+    auto keptLibrary = device->newLibrary(NS::String::string(Shader, NS::UTF8StringEncoding), nullptr, (NS::Error**)nullptr);
+    auto keptPipeline = device->newComputePipelineState(keptLibrary->newFunction(NS::String::string("square", NS::UTF8StringEncoding)), (NS::Error**)nullptr);
+    auto keptQueue = device->newCommandQueue();
+    const char* names[] = { "same pipeline, same queue", "same pipeline, new queue", "new pipeline, same queue", "new pipeline, new queue", "new pipeline, new queue, not dispatched" };
+    for (int mode = 0; mode < 5; mode++)
     {
         printf("C++ %s:", names[mode]);
         for (int batch = 0; batch < 5; batch++)
@@ -25,27 +26,34 @@ int main()
             for (int i = 0; i < 300; i++)
             {
                 auto pool = NS::AutoreleasePool::alloc()->init();
-                if (mode == 2)
+                auto pipeline = keptPipeline->retain();
+                if (mode >= 2)
                 {
-                    device->newComputePipelineState(keptFunction, (NS::Error**)nullptr)->release();
-                }
-                else
-                {
+                    pipeline->release();
                     auto library = device->newLibrary(NS::String::string(Shader, NS::UTF8StringEncoding), nullptr, (NS::Error**)nullptr);
-                    auto function = mode == 0 ? nullptr : library->newFunction(NS::String::string("square", NS::UTF8StringEncoding));
-                    if (mode == 3)
-                    {
-                        device->newComputePipelineState(function, (NS::Error**)nullptr)->release();
-                    }
-
-                    if (function)
-                    {
-                        function->release();
-                    }
-
+                    auto function = library->newFunction(NS::String::string("square", NS::UTF8StringEncoding));
+                    pipeline = device->newComputePipelineState(function, (NS::Error**)nullptr);
+                    function->release();
                     library->release();
                 }
 
+                auto buffer = device->newBuffer(256, MTL::ResourceStorageModeShared);
+                auto queue = mode == 0 || mode == 2 ? keptQueue->retain() : device->newCommandQueue();
+                auto commands = queue->commandBuffer();
+                auto encoder = commands->computeCommandEncoder();
+                encoder->setComputePipelineState(pipeline);
+                encoder->setBuffer(buffer, 0, 0);
+                if (mode != 4)
+                {
+                    encoder->dispatchThreadgroups(MTL::Size(1, 1, 1), MTL::Size(64, 1, 1));
+                }
+
+                encoder->endEncoding();
+                commands->commit();
+                commands->waitUntilCompleted();
+                queue->release();
+                buffer->release();
+                pipeline->release();
                 pool->release();
             }
 

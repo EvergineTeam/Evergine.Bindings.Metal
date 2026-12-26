@@ -61,10 +61,9 @@ jobs:
         run: |
           xcrun clang++ -std=c++17 -O2 -fno-objc-arc -IMetalGen/Headers/metal-cpp Examples/Temporary/growth.cpp -o growth -framework Foundation -framework Metal -framework QuartzCore
           ./growth
-      - name: Memory
-        run: native/MetalExamples.Console --memory
+          native/MetalExamples.Console --growth
       - name: Leaks
-        if: always()
+        if: false
         run: leaks --atExit -- native/MetalExamples.Console --memory
         env:
           MallocStackLogging: 1

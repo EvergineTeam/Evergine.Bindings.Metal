@@ -4,46 +4,59 @@ using Evergine.Bindings.Metal;
 
 public static unsafe class Growth
 {
+    private const string Shader = """
+        #include <metal_stdlib>
+        using namespace metal;
+        kernel void square(device float* values [[buffer(0)]], uint id [[thread_position_in_grid]]) { values[id] *= values[id]; }
+        """;
+
     public static bool Run(Action<string> write)
     {
         using var pool = AutoreleasePool.Push();
         var device = MTL.CreateSystemDefaultDevice();
-        var numbers = new float[64];
-        var shared = device.NewCommandQueue();
-        foreach (var (name, action) in new (string, Action)[]
+        var keptPipeline = device.NewComputePipelineState(device.NewLibrary(Shader, default, out _).NewFunction("square"), out _);
+        var keptQueue = device.NewCommandQueue();
+        string[] names = ["same pipeline, same queue", "same pipeline, new queue", "new pipeline, same queue", "new pipeline, new queue", "new pipeline, new queue, not dispatched"];
+        for (var mode = 0; mode < 5; mode++)
         {
-            ("queue only", () => device.NewCommandQueue().Release()),
-            ("queue and empty commands", () =>
+            var line = $"C# {names[mode]}:";
+            for (var batch = 0; batch < 5; batch++)
             {
-                var queue = device.NewCommandQueue();
-                var commands = queue.CommandBuffer();
-                commands.Commit();
-                commands.WaitUntilCompleted();
-                queue.Release();
-            }),
-            ("empty commands, same queue", () =>
-            {
-                var commands = shared.CommandBuffer();
-                commands.Commit();
-                commands.WaitUntilCompleted();
-            }),
-            ("buffer only", () => device.NewBuffer(256, MTLResourceOptions.StorageModeShared).Release()),
-            ("compute", () => Compute.Square(device, numbers)),
-            ("triangle", () => Triangle.Render(device, 16)),
-        })
-        {
-            var line = name + ":";
-            for (var batch = 0; batch < 9; batch++)
-            {
-                var clock = System.Diagnostics.Stopwatch.StartNew();
-                Memory.Repeat(action, batch == 8 ? 0 : 500);
-                if (batch == 8)
-                {
-                    Thread.Sleep(1500);
-                }
+                Memory.Repeat(
+                    () =>
+                    {
+                        var pipeline = keptPipeline.Retain();
+                        if (mode >= 2)
+                        {
+                            pipeline.Release();
+                            var library = device.NewLibrary(Shader, default, out _);
+                            var function = library.NewFunction("square");
+                            pipeline = device.NewComputePipelineState(function, out _);
+                            function.Release();
+                            library.Release();
+                        }
 
-                var (blocks, footprint, gpu) = Memory.Measure(device);
-                line += $"  {gpu / 1024}K/{blocks}/{footprint / 1024}K/{clock.ElapsedMilliseconds}ms";
+                        var buffer = device.NewBuffer(256, MTLResourceOptions.StorageModeShared);
+                        var queue = mode is 0 or 2 ? keptQueue.Retain() : device.NewCommandQueue();
+                        var commands = queue.CommandBuffer();
+                        var encoder = commands.ComputeCommandEncoder();
+                        encoder.SetComputePipelineState(pipeline);
+                        encoder.SetBuffer(buffer, 0, 0);
+                        if (mode != 4)
+                        {
+                            encoder.DispatchThreadgroups(new MTLSize { Width = 1, Height = 1, Depth = 1 }, new MTLSize { Width = 64, Height = 1, Depth = 1 });
+                        }
+
+                        encoder.EndEncoding();
+                        commands.Commit();
+                        commands.WaitUntilCompleted();
+                        queue.Release();
+                        buffer.Release();
+                        pipeline.Release();
+                    },
+                    300);
+                var (blocks, _, gpu) = Memory.Measure(device);
+                line += $"  {gpu / 1024}K/{blocks}";
             }
 
             write(line);
