@@ -1,4 +1,5 @@
 using System.Reflection;
+using System.Runtime.InteropServices;
 using System.Text;
 using Evergine.Bindings.Metal;
 using Xunit;
@@ -9,7 +10,7 @@ namespace Metal.Tests;
 /// <summary>
 /// These tests need a Mac with Metal.
 /// </summary>
-public unsafe class PropertyTests(ITestOutputHelper output)
+public class PropertyTests(ITestOutputHelper output)
 {
     private const string Shader = """
         #include <metal_stdlib>
@@ -22,7 +23,8 @@ public unsafe class PropertyTests(ITestOutputHelper output)
     /// <summary>
     /// Reads every property of every object that can be created here, and of the ones that they lead
     /// to, and writes back what can be written. A wrong selector or signature ends the process. The
-    /// properties that this version of the system does not have are left out.
+    /// properties that this version of the system does not have are left out, and so are the ones that
+    /// the driver declares and then rejects, as the virtual machines of the CI do.
     /// </summary>
     [Fact]
     public void EveryPropertyCanBeReadAndWritten()
@@ -34,7 +36,8 @@ public unsafe class PropertyTests(ITestOutputHelper output)
             .Where(m => m != null)
             .Select(m => m!.Invoke(null, null)!)));
         var visited = new HashSet<Type>();
-        var skipped = new List<string>();
+        var missing = new List<string>();
+        var failed = new List<string>();
         var count = 0;
         while (pending.TryDequeue(out var item))
         {
@@ -58,21 +61,14 @@ public unsafe class PropertyTests(ITestOutputHelper output)
                 }
 
                 var name = char.ToLowerInvariant(property.Name[0]) + property.Name[1..];
-                var names = new[] { name, property.Name, "is" + property.Name }.Select(n => ObjC.Selector(Encoding.UTF8.GetBytes(n + '\0'))).ToArray();
-                var strict = names.Any(n => Responds(handle, n));
-                if (!strict && names.Any(n => ObjC.RespondsTo(handle, n)))
+                var selector = new[] { name, property.Name, "is" + property.Name }.Select(n => ObjC.Selector(Encoding.UTF8.GetBytes(n + '\0'))).FirstOrDefault(s => ObjC.RespondsTo(handle, s));
+                if (selector == 0 || Throws(handle, selector) != 0)
                 {
-                    output.WriteLine($"ONLY SIGNATURE {type.Name}.{property.Name}");
-                }
-
-                if (!strict)
-                {
-                    skipped.Add($"{type.Name}.{property.Name}");
+                    (selector == 0 ? missing : failed).Add($"{type.Name}.{property.Name}");
                     continue;
                 }
 
                 count++;
-                output.WriteLine($"{type.Name}.{property.Name}");
                 var value = property.GetValue(item)!;
                 var isObject = property.PropertyType.GetProperty("Handle") != null;
                 if (property.CanWrite && !property.PropertyType.IsPointer)
@@ -91,12 +87,12 @@ public unsafe class PropertyTests(ITestOutputHelper output)
             }
         }
 
-        output.WriteLine($"{visited.Count} types, {count} properties, {skipped.Count} skipped: {string.Join(' ', skipped)}");
+        output.WriteLine($"{visited.Count} types, {count} properties. Not in this system: {string.Join(' ', missing)}. Not in this device: {string.Join(' ', failed)}");
         Assert.NotEmpty(visited);
     }
 
-    private static bool Responds(nint self, nint selector) =>
-        ((delegate* unmanaged<nint, nint, nint, byte>)ObjC.MsgSend)(self, ObjC.Selector("respondsToSelector:"u8), selector) != 0;
+    [DllImport("libEcho.dylib")]
+    private static extern byte Throws(nint target, nint selector);
 
     private static object[] Create()
     {

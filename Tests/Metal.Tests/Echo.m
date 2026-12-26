@@ -15,3 +15,19 @@
 }
 
 @end
+
+/// Whether an object raises an exception when somebody reads a property.
+BOOL Throws(id target, SEL selector)
+{
+    @try
+    {
+        NSInvocation *invocation = [NSInvocation invocationWithMethodSignature:[target methodSignatureForSelector:selector]];
+        invocation.selector = selector;
+        [invocation invokeWithTarget:target];
+        return NO;
+    }
+    @catch (NSException *exception)
+    {
+        return YES;
+    }
+}
