@@ -10,12 +10,18 @@ using namespace metal;
 kernel void square(device float* values [[buffer(0)]], uint id [[thread_position_in_grid]]) { values[id] *= values[id]; }
 )";
 
+static const char* Other = R"(
+#include <metal_stdlib>
+using namespace metal;
+kernel void cube(device float* values [[buffer(0)]], uint id [[thread_position_in_grid]]) { values[id] *= values[id] * values[id]; }
+)";
+
 int main()
 {
     auto outer = NS::AutoreleasePool::alloc()->init();
     auto device = MTL::CreateSystemDefaultDevice();
-    auto keptLibrary = device->newLibrary(NS::String::string(Shader, NS::UTF8StringEncoding), nullptr, (NS::Error**)nullptr);
-    auto keptPipeline = device->newComputePipelineState(keptLibrary->newFunction(NS::String::string("square", NS::UTF8StringEncoding)), (NS::Error**)nullptr);
+    auto keptLibrary = device->newLibrary(NS::String::string(Other, NS::UTF8StringEncoding), nullptr, (NS::Error**)nullptr);
+    auto keptPipeline = device->newComputePipelineState(keptLibrary->newFunction(NS::String::string("cube", NS::UTF8StringEncoding)), (NS::Error**)nullptr);
     auto keptQueue = device->newCommandQueue();
     const char* names[] = { "same pipeline, same queue", "same pipeline, new queue", "new pipeline, same queue", "new pipeline, new queue", "new pipeline, new queue, not dispatched" };
     for (int mode = 0; mode < 5; mode++)

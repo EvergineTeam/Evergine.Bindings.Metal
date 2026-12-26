@@ -10,11 +10,17 @@ public static unsafe class Growth
         kernel void square(device float* values [[buffer(0)]], uint id [[thread_position_in_grid]]) { values[id] *= values[id]; }
         """;
 
+    private const string Other = """
+        #include <metal_stdlib>
+        using namespace metal;
+        kernel void cube(device float* values [[buffer(0)]], uint id [[thread_position_in_grid]]) { values[id] *= values[id] * values[id]; }
+        """;
+
     public static bool Run(Action<string> write)
     {
         using var pool = AutoreleasePool.Push();
         var device = MTL.CreateSystemDefaultDevice();
-        var keptPipeline = device.NewComputePipelineState(device.NewLibrary(Shader, default, out _).NewFunction("square"), out _);
+        var keptPipeline = device.NewComputePipelineState(device.NewLibrary(Other, default, out _).NewFunction("cube"), out _);
         var keptQueue = device.NewCommandQueue();
         string[] names = ["same pipeline, same queue", "same pipeline, new queue", "new pipeline, same queue", "new pipeline, new queue", "new pipeline, new queue, not dispatched"];
         for (var mode = 0; mode < 5; mode++)
@@ -61,6 +67,17 @@ public static unsafe class Growth
 
             write(line);
         }
+
+        var example = "C# example:";
+        var numbers = new float[64];
+        for (var batch = 0; batch < 5; batch++)
+        {
+            Memory.Repeat(() => Compute.Square(device, numbers), 300);
+            var (blocks, _, gpu) = Memory.Measure(device);
+            example += $"  {gpu / 1024}K/{blocks}";
+        }
+
+        write(example);
 
         return true;
     }
