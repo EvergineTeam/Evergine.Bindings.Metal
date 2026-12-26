@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
-  <!-- Plain .NET: no Apple workload and no application bundle. -->
+  <!-- Plain .NET: no Apple workload and no application bundle. With -p:Package=version it uses the package. -->
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <TargetFramework>net10.0</TargetFramework>
@@ -16,7 +16,8 @@
 
   <ItemGroup>
     <Compile Include="../Shared/*.cs" Link="Shared/%(Filename)%(Extension)" />
-    <ProjectReference Include="../../Evergine.Bindings.Metal/Evergine.Bindings.Metal.csproj" />
+    <ProjectReference Include="../../Evergine.Bindings.Metal/Evergine.Bindings.Metal.csproj" Condition="'$(Package)' == ''" />
+    <PackageReference Include="Evergine.Bindings.Metal" Version="$(Package)" Condition="'$(Package)' != ''" />
   </ItemGroup>
 
 </Project>

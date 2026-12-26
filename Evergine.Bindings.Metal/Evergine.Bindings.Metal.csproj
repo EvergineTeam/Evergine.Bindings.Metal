@@ -12,6 +12,14 @@
 		<RepositoryUrl>https://github.com/EvergineTeam/Evergine.Bindings.Metal</RepositoryUrl>
 		<PackageLicenseExpression>MIT</PackageLicenseExpression>
 		<PackageTags>metal;metal4;metalfx;graphics;gpu;bindings;evergine</PackageTags>
+		<PackageIcon>icon.png</PackageIcon>
+		<PackageReadmeFile>README.md</PackageReadmeFile>
 	</PropertyGroup>
+
+	<ItemGroup>
+		<None Include="..\icon.png" Pack="true" PackagePath="\" Visible="false" />
+		<None Include="..\README.md" Pack="true" PackagePath="\" Visible="false" />
+		<None Include="..\THIRD-PARTY-LICENSE-metal-cpp.txt" Pack="true" PackagePath="\" Visible="false" />
+	</ItemGroup>
 
 </Project>

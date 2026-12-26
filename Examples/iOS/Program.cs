@@ -65,7 +65,7 @@ public class SceneDelegate : UIResponder, IUIWindowSceneDelegate
         });
         this.memory = Task.Run(() => this.Run(() =>
         {
-            if (!Growth.Run(line => this.results.AppendLine(line)))
+            if (!Memory.Check(line => this.results.AppendLine(line)))
             {
                 this.status = "ERROR";
             }
@@ -76,7 +76,7 @@ public class SceneDelegate : UIResponder, IUIWindowSceneDelegate
 
     private void Draw()
     {
-        if (this.status == "DONE" && this.memory!.IsCompleted)
+        if (this.status == "DONE")
         {
             this.Run(this.triangle!.Draw);
         }

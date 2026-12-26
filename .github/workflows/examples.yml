@@ -37,6 +37,11 @@ jobs:
           MTL_DEBUG_LAYER: 1
       - name: Memory
         run: dotnet run --project Examples/Console --no-build -- --memory
+      - name: Run the examples with the package
+        run: |
+          dotnet pack Evergine.Bindings.Metal -c Release -p:Version=1.0.0-local -o packages
+          dotnet run --project Examples/Console -p:Package=1.0.0-local -p:RestoreAdditionalProjectSources=$PWD/packages
+          grep '"Evergine.Bindings.Metal/1.0.0-local"' Examples/Console/bin/Debug/net10.0/MetalExamples.Console.deps.json
       - uses: actions/upload-artifact@v6
         with:
           name: images
@@ -91,10 +96,6 @@ jobs:
       - name: Install the workload
         run: dotnet workload install ios ${{ matrix.workloads }}
       # The workload is newer than the Xcode of the image, so its version is not checked and the registrar is dynamic.
-      - name: Temporary
-        run: |
-          xcrun -sdk iphoneos clang++ -std=c++17 -O2 -fno-objc-arc -fvisibility=hidden -IMetalGen/Headers/metal-cpp -target arm64-apple-ios15.0 -c Examples/Temporary/step.cpp -o step.o
-          xcrun -sdk iphoneos ar rcs Examples/Temporary/libstep.a step.o
       - name: Build
         run: dotnet build Examples/iOS/iOS.csproj -c Release -p:DotNet=${{ matrix.dotnet }} -p:ValidateXcodeVersion=false -p:EnableCodeSigning=false -p:Registrar=dynamic
       - name: Pack
