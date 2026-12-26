@@ -7,7 +7,8 @@ namespace MetalBench;
 
 /// <summary>
 /// Variant A: the Metal binding of .NET for iOS and macOS. It drains its own autorelease pool in CommandBuffer(), so
-/// the wrapper holds the only reference and must outlive the wait for the GPU.
+/// the wrapper holds the only reference and must outlive the wait for the GPU. SetVertexBuffers is not here because it
+/// passes an NSArray where Metal expects a C array, and that ends the process.
 /// </summary>
 public sealed unsafe class MicrosoftVariant : Variant
 {
@@ -18,7 +19,6 @@ public sealed unsafe class MicrosoftVariant : Variant
     private readonly IMTLRenderPipelineState pipeline1;
     private readonly IMTLBuffer buffer0;
     private readonly IMTLBuffer buffer1;
-    private readonly IMTLBuffer[] buffers;
     private readonly IMTLBuffer indices;
     private readonly IMTLTexture texture0;
     private readonly IMTLTexture texture1;
@@ -46,7 +46,6 @@ public sealed unsafe class MicrosoftVariant : Variant
         this.pipeline1 = Runtime.GetINativeObject<IMTLRenderPipelineState>(scene.Pipeline1.Handle, false)!;
         this.buffer0 = Runtime.GetINativeObject<IMTLBuffer>(scene.Buffer0.Handle, false)!;
         this.buffer1 = Runtime.GetINativeObject<IMTLBuffer>(scene.Buffer1.Handle, false)!;
-        this.buffers = [this.buffer0, this.buffer1];
         this.indices = Runtime.GetINativeObject<IMTLBuffer>(scene.Indices.Handle, false)!;
         this.texture0 = Runtime.GetINativeObject<IMTLTexture>(scene.Texture0.Handle, false)!;
         this.texture1 = Runtime.GetINativeObject<IMTLTexture>(scene.Texture1.Handle, false)!;
@@ -83,15 +82,6 @@ public sealed unsafe class MicrosoftVariant : Variant
             for (int i = 0; i < n; i++)
             {
                 this.render!.SetVertexBytes((nint)bytes, 16, 1);
-            }
-        };
-        this.Loops["SetVertexBuffers"] = n =>
-        {
-            nuint* offsets = stackalloc nuint[2];
-            for (int i = 0; i < n; i++)
-            {
-                offsets[1] = (nuint)(i & 1023) * 256;
-                this.render!.SetVertexBuffers(this.buffers, (nint)offsets, new NSRange(0, 2));
             }
         };
         this.Loops["SetFragmentBuffer"] = n =>

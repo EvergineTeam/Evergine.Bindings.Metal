@@ -57,14 +57,16 @@ public static unsafe class Runner
 
     /// <summary>
     /// Measures every call and a frame. The time of a call includes draining the autorelease pool, so what it leaves
-    /// there is paid by whoever left it. The Metal 4 commands are encoded but not committed.
+    /// there is paid by whoever left it. The Metal 4 commands are encoded but not committed. A variant without a call
+    /// is left out of it.
     /// </summary>
-    private static void Measure(Scene scene, Variant[] variants, int pass, Action<string>? write)
+    private static void Measure(Scene scene, Variant[] all, int pass, Action<string>? write)
     {
-        double[][] samples = new double[variants.Length][];
-        long[] allocated = new long[variants.Length];
+        double[][] samples = new double[all.Length][];
+        long[] allocated = new long[all.Length];
         foreach (Call call in Call.All.Where(c => c.Scope != Scope.Render4 || !scene.Arguments.IsNull))
         {
+            Variant[] variants = all.Where(v => v.Loops.ContainsKey(call.Name)).ToArray();
             Reset(samples, allocated);
             for (int round = 0; round < Rounds; round++)
             {
@@ -141,21 +143,21 @@ public static unsafe class Runner
         Reset(samples, allocated);
         for (int round = 0; round < Rounds; round++)
         {
-            for (int turn = 0; turn < variants.Length; turn++)
+            for (int turn = 0; turn < all.Length; turn++)
             {
-                int v = (turn + round) % variants.Length;
+                int v = (turn + round) % all.Length;
                 using AutoreleasePool pool = AutoreleasePool.Push();
                 long before = GC.GetAllocatedBytesForCurrentThread();
                 long start = Stopwatch.GetTimestamp();
-                nint commandBuffer = variants[v].Frame(DrawsPerFrame);
+                nint commandBuffer = all[v].Frame(DrawsPerFrame);
                 samples[v][round] = Stopwatch.GetElapsedTime(start).TotalMilliseconds;
                 allocated[v] += GC.GetAllocatedBytesForCurrentThread() - before;
-                Wait(new(commandBuffer), variants[v], "Frame");
-                variants[v].ReleaseFrame();
+                Wait(new(commandBuffer), all[v], "Frame");
+                all[v].ReleaseFrame();
             }
         }
 
-        Report(variants, samples, allocated, pass, $"Frame,Frame{DrawsPerFrame},ms", write);
+        Report(all, samples, allocated, pass, $"Frame,Frame{DrawsPerFrame},ms", write);
     }
 
     private static void Wait(MTLCommandBuffer commandBuffer, Variant variant, string call)
