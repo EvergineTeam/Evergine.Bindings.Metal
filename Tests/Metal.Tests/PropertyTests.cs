@@ -80,6 +80,13 @@ public class PropertyTests(ITestOutputHelper output)
                     continue;
                 }
 
+                if (excluded.Contains($"{type.Name}.{property.Name}"))
+                {
+                    continue;
+                }
+
+                Console.WriteLine($"> {type.Name}.{property.Name}");
+                Console.Out.Flush();
                 var name = char.ToLowerInvariant(property.Name[0]) + property.Name[1..];
                 var selector = new[] { name, property.Name, "is" + property.Name }.Select(n => ObjC.Selector(Encoding.UTF8.GetBytes(n + '\0'))).FirstOrDefault(s => ObjC.RespondsTo(handle, s));
                 if (selector == 0 || excluded.Contains($"{type.Name}.{property.Name}") || Throws(handle, selector) != 0)
@@ -88,13 +95,6 @@ public class PropertyTests(ITestOutputHelper output)
                     continue;
                 }
 
-                if (excluded.Contains($"{type.Name}.{property.Name}"))
-                {
-                    continue;
-                }
-
-                Console.WriteLine($"> {type.Name}.{property.Name}");
-                Console.Out.Flush();
                 count++;
                 var value = property.GetValue(item)!;
                 var isObject = property.PropertyType.GetProperty("Handle") != null;
