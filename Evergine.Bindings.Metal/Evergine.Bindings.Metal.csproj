@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+		<IsAotCompatible>True</IsAotCompatible>
+		<TreatWarningsAsErrors>True</TreatWarningsAsErrors>
+		<Copyright>Copyright (c) Evergine 2026</Copyright>
+		<Authors>Evergine Team</Authors>
+		<Company>Plain Concepts</Company>
+		<Description>Low-level bindings for Metal used in Evergine</Description>
+		<RepositoryUrl>https://github.com/EvergineTeam/Evergine.Bindings.Metal</RepositoryUrl>
+		<PackageLicenseExpression>MIT</PackageLicenseExpression>
+		<PackageTags>metal;metal4;metalfx;graphics;gpu;bindings;evergine</PackageTags>
+	</PropertyGroup>
+
+</Project>
