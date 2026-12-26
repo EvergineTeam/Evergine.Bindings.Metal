@@ -96,6 +96,14 @@ public static unsafe class ObjC
     internal static T Constant<T>(string name)
         where T : unmanaged => NativeLibrary.TryGetExport(metal, name, out var address) ? *(T*)address : default;
 
+    /// <summary>
+    /// Makes an exception of Objective-C, such as a message that an object does not understand, end the
+    /// process with its reason and the managed stack. The process ends anyway, because only native code
+    /// can catch these exceptions, but by default nothing says which line of C# was to blame. It
+    /// replaces the handler of the application, if there is one, so it is meant for debugging.
+    /// </summary>
+    public static void ReportExceptions() => NSSetUncaughtExceptionHandler(&FailFast);
+
     public static nint Retain(nint self) => objc_retain(self);
 
     public static void Release(nint self) => objc_release(self);
@@ -135,11 +143,22 @@ public static unsafe class ObjC
         }
     }
 
+    [UnmanagedCallersOnly]
+    private static void FailFast(nint exception)
+    {
+        var name = new NSString(((delegate* unmanaged<nint, nint, nint>)MsgSend)(exception, Selector("name"u8)));
+        var reason = new NSString(((delegate* unmanaged<nint, nint, nint>)MsgSend)(exception, Selector("reason"u8)));
+        Environment.FailFast($"{name}: {reason}");
+    }
+
     [DllImport(Library)]
     internal static extern nint objc_autoreleasePoolPush();
 
     [DllImport(Library)]
     internal static extern void objc_autoreleasePoolPop(nint token);
+
+    [DllImport("/System/Library/Frameworks/Foundation.framework/Foundation")]
+    private static extern void NSSetUncaughtExceptionHandler(delegate* unmanaged<nint, void> handler);
 
     [DllImport(Library)]
     private static extern nint sel_registerName(byte* name);
