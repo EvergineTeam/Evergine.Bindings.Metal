@@ -35,6 +35,11 @@ public abstract class Variant(string id, string name)
     /// Encodes and commits a frame. The command buffer is only valid while the autorelease pool is.
     /// </summary>
     public abstract nint Frame(int draws);
+
+    /// <summary>
+    /// Releases the frame once the GPU has finished with it.
+    /// </summary>
+    public abstract void ReleaseFrame();
 }
 
 /// <summary>
@@ -86,6 +91,8 @@ public sealed class ManagedVariant<T>(string id, string name, T commands) : Vari
 
         return commandBuffer;
     }
+
+    public override void ReleaseFrame() => this.commands.ReleaseFrame();
 
     [MethodImpl(MethodImplOptions.NoInlining)]
     private void Length(int n)
@@ -170,6 +177,10 @@ public sealed unsafe class NativeVariant(Scene scene) : Variant("F", "C++ with m
             return Native.native_frame(pointer, draws);
         }
     }
+
+    public override void ReleaseFrame()
+    {
+    }
 }
 
 /// <summary>
@@ -179,7 +190,7 @@ public static class Runner
 {
     private const int CallsPerSample = 5000;
     private const int DrawsPerFrame = 5000;
-    private const int Rounds = 60;
+    private const int Rounds = 40;
 
     /// <summary>
     /// Runs the benchmark. The variants take turns inside each round, so a slow moment of the machine reaches them all.
@@ -208,7 +219,7 @@ public static class Runner
             new ManagedVariant<NoTransitionCommands>("G", "Function pointer, no GC transition", new NoTransitionCommands(scene)),
         ];
 
-        for (int warmup = 0; warmup < 3; warmup++)
+        for (int warmup = 0; warmup < 2; warmup++)
         {
             Measure(scene, variants, 0, null);
             write($"# warmup {warmup + 1}");
@@ -279,6 +290,7 @@ public static class Runner
                     throw new InvalidOperationException($"Variant {variants[v].Id}: {ObjC.ReadString(ObjC.Send(ObjC.Send(commandBuffer, "error"u8), "localizedDescription"u8))}");
                 }
 
+                variants[v].ReleaseFrame();
                 ObjC.objc_autoreleasePoolPop(pool);
             }
         }

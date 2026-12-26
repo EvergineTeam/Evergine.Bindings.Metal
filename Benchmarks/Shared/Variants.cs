@@ -17,6 +17,11 @@ public interface ICommands
 
     void EndFrame();
 
+    /// <summary>
+    /// Releases what the frame kept alive, once the GPU has finished with it.
+    /// </summary>
+    void ReleaseFrame();
+
     void SetPipeline(int pipeline);
 
     void SetVertexBuffer(int buffer, nuint offset, nuint index);
@@ -61,6 +66,10 @@ public unsafe struct FunctionPointerCommands(Scene scene) : ICommands
     {
         ((delegate* unmanaged<nint, nint, void>)ObjC.MsgSend)(this.encoder, Selectors.EndEncoding);
         ((delegate* unmanaged<nint, nint, void>)ObjC.MsgSend)(this.commandBuffer, Selectors.Commit);
+    }
+
+    public void ReleaseFrame()
+    {
     }
 
     public void SetPipeline(int pipeline) =>
@@ -114,6 +123,10 @@ public unsafe struct NoTransitionCommands(Scene scene) : ICommands
 
     public void EndFrame() => this.regular.EndFrame();
 
+    public void ReleaseFrame()
+    {
+    }
+
     public void SetPipeline(int pipeline) =>
         ((delegate* unmanaged[SuppressGCTransition]<nint, nint, nint, void>)ObjC.MsgSend)(this.encoder, Selectors.SetRenderPipelineState, pipeline == 0 ? scene.Pipeline0 : scene.Pipeline1);
 
@@ -163,6 +176,10 @@ public struct ImportCommands(Scene scene) : ICommands
         Imports.Send(this.commandBuffer, Selectors.Commit);
     }
 
+    public void ReleaseFrame()
+    {
+    }
+
     public void SetPipeline(int pipeline) => Imports.Send(this.encoder, Selectors.SetRenderPipelineState, pipeline == 0 ? scene.Pipeline0 : scene.Pipeline1);
 
     public void SetVertexBuffer(int buffer, nuint offset, nuint index) => Imports.Send(this.encoder, Selectors.SetVertexBuffer, buffer == 0 ? scene.Buffer0 : scene.Buffer1, offset, index);
@@ -204,6 +221,10 @@ public struct WrapperCommands(Scene scene) : ICommands
     {
         Native.wrap_end_encoding(this.encoder);
         Native.wrap_commit(this.commandBuffer);
+    }
+
+    public void ReleaseFrame()
+    {
     }
 
     public void SetPipeline(int pipeline) => Native.wrap_set_pipeline(this.encoder, pipeline == 0 ? scene.Pipeline0 : scene.Pipeline1);

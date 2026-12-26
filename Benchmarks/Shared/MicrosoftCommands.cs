@@ -5,7 +5,8 @@ using Metal;
 namespace MetalBench;
 
 /// <summary>
-/// Variant A: the Metal binding of .NET for iOS and macOS.
+/// Variant A: the Metal binding of .NET for iOS and macOS. It drains its own autorelease pool in CommandBuffer(), so
+/// the wrapper holds the only reference and must outlive the wait for the GPU.
 /// </summary>
 public struct MicrosoftCommands : ICommands
 {
@@ -54,8 +55,12 @@ public struct MicrosoftCommands : ICommands
     {
         this.encoder!.EndEncoding();
         this.commandBuffer!.Commit();
-        this.encoder.Dispose();
-        this.commandBuffer.Dispose();
+    }
+
+    public void ReleaseFrame()
+    {
+        this.encoder!.Dispose();
+        this.commandBuffer!.Dispose();
     }
 
     public void SetPipeline(int pipeline) => this.encoder!.SetRenderPipelineState(pipeline == 0 ? this.pipeline0 : this.pipeline1);
