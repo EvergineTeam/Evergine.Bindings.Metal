@@ -1,4 +1,4 @@
-"""Prints the tables of RESULTS.md from the CSV files of results/: the median of the five passes."""
+"""Prints the tables of RESULTS.md from the CSV files of results/design/: the median of the five passes."""
 import collections
 import csv
 import glob
@@ -12,7 +12,7 @@ ENVIRONMENTS = [
     ("iphone15-net10.0", "iPhone 15, .NET 10"), ("iphone17-net10.0", "iPhone 17, .NET 10"),
     ("iphone12-net11.0", "iPhone 12, .NET 11"), ("iphone15-net11.0", "iPhone 15, .NET 11"), ("iphone17-net11.0", "iPhone 17, .NET 11"),
 ]
-root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "results")
+root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "results", "design")
 values = collections.defaultdict(list)
 for path in glob.glob(os.path.join(root, "*.csv")):
     with open(path, encoding="utf-8-sig") as file:

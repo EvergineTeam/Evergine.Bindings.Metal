@@ -15,6 +15,7 @@
 
   <ItemGroup>
     <Compile Include="../Shared/*.cs" Link="Shared/%(Filename)%(Extension)" />
+    <ProjectReference Include="../../Evergine.Bindings.Metal/Evergine.Bindings.Metal.csproj" />
     <None Condition="!$([MSBuild]::IsOSPlatform('Windows'))" Include="../Native/bin/libmetalbench.dylib" Link="libmetalbench.dylib" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 

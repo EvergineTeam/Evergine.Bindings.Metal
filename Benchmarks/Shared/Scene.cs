@@ -2,23 +2,34 @@ using System.Runtime.InteropServices;
 
 namespace MetalBench;
 
+using Evergine.Bindings.Metal;
+
 /// <summary>
-/// The Metal objects every variant draws with. The layout matches the struct of bench.cpp.
+/// The Metal objects that every variant uses, created with the generated binding. A handle is a pointer, so the layout
+/// matches the struct of bench.cpp. The last ones are null where the device does not have Metal 4.
 /// </summary>
 [StructLayout(LayoutKind.Sequential)]
 public unsafe struct Scene
 {
-    public nint Device;
-    public nint Queue;
-    public nint Pass;
-    public nint Indices;
-    public nint Sampler;
-    public nint Pipeline0;
-    public nint Pipeline1;
-    public nint Buffer0;
-    public nint Buffer1;
-    public nint Texture0;
-    public nint Texture1;
+    public MTLDevice Device;
+    public MTLCommandQueue Queue;
+    public MTLRenderPassDescriptor Pass;
+    public MTLBuffer Indices;
+    public MTLSamplerState Sampler;
+    public MTLRenderPipelineState Pipeline0;
+    public MTLRenderPipelineState Pipeline1;
+    public MTLBuffer Buffer0;
+    public MTLBuffer Buffer1;
+    public MTLTexture Texture0;
+    public MTLTexture Texture1;
+    public MTLComputePipelineState Compute0;
+    public MTLComputePipelineState Compute1;
+    public MTLTextureDescriptor TextureDescriptor;
+    public NSURL Missing;
+    public MTL4ArgumentTable Arguments;
+    public MTL4CommandAllocator Allocator;
+    public MTL4CommandBuffer CommandBuffer4;
+    public MTL4RenderPassDescriptor Pass4;
 
     private const string Shader = """
         #include <metal_stdlib>
@@ -39,6 +50,14 @@ public unsafe struct Scene
         {
             return t.sample(s, in.uv) * color;
         }
+        kernel void cs0(device float4* output [[buffer(0)]], constant float4& value [[buffer(1)]], texture2d<float> t [[texture(0)]])
+        {
+            output[0] = value + t.read(uint2(0));
+        }
+        kernel void cs1(device float4* output [[buffer(0)]], constant float4& value [[buffer(1)]], texture2d<float> t [[texture(0)]])
+        {
+            output[0] = value * t.read(uint2(0));
+        }
         """;
 
     /// <summary>
@@ -46,78 +65,80 @@ public unsafe struct Scene
     /// </summary>
     public static Scene Create()
     {
-        nint metal = NativeLibrary.Load("/System/Library/Frameworks/Metal.framework/Metal");
         Scene scene = default;
-        scene.Device = ((delegate* unmanaged<nint>)NativeLibrary.GetExport(metal, "MTLCreateSystemDefaultDevice"))();
-        if (scene.Device == 0)
+        scene.Device = MTL.CreateSystemDefaultDevice();
+        if (scene.Device.IsNull)
         {
             throw new InvalidOperationException("Metal has no device here.");
         }
 
-        scene.Queue = ObjC.Send(scene.Device, "newCommandQueue"u8);
+        scene.Queue = scene.Device.NewCommandQueue();
+        MTLLibrary library = scene.Device.NewLibrary(Shader, default, out NSError error);
+        Check(library.IsNull, error);
 
-        nint error = 0;
-        nint library = ((delegate* unmanaged<nint, nint, nint, nint, nint*, nint>)ObjC.MsgSend)(
-            scene.Device, ObjC.Selector("newLibraryWithSource:options:error:"u8), ObjC.String(Shader), 0, &error);
-        if (library == 0)
+        MTLRenderPipelineDescriptor pipeline = MTLRenderPipelineDescriptor.New();
+        pipeline.VertexFunction = library.NewFunction("vs");
+        pipeline.FragmentFunction = library.NewFunction("fs0");
+        MTLRenderPipelineColorAttachmentDescriptor color = pipeline.ColorAttachments[0];
+        color.PixelFormat = MTLPixelFormat.RGBA8Unorm;
+        scene.Pipeline0 = scene.Device.NewRenderPipelineState(pipeline, out error);
+        Check(scene.Pipeline0.IsNull, error);
+        pipeline.FragmentFunction = library.NewFunction("fs1");
+        scene.Pipeline1 = scene.Device.NewRenderPipelineState(pipeline, out error);
+        Check(scene.Pipeline1.IsNull, error);
+        scene.Compute0 = scene.Device.NewComputePipelineState(library.NewFunction("cs0"), out error);
+        Check(scene.Compute0.IsNull, error);
+        scene.Compute1 = scene.Device.NewComputePipelineState(library.NewFunction("cs1"), out error);
+        Check(scene.Compute1.IsNull, error);
+
+        scene.Buffer0 = scene.Device.NewBuffer(1024 * 256, MTLResourceOptions.CPUCacheModeDefaultCache);
+        scene.Buffer1 = scene.Device.NewBuffer(1024 * 256, MTLResourceOptions.CPUCacheModeDefaultCache);
+        scene.Indices = scene.Device.NewBuffer(1024 * 256, MTLResourceOptions.CPUCacheModeDefaultCache);
+        scene.Buffer0.Label = "Positions";
+        scene.Buffer1.Label = "Constants";
+        new ReadOnlySpan<float>([-0.5f, -0.5f, 0, 0, 0.5f, -0.5f, 1, 0, 0, 0.5f, 0, 1]).CopyTo(new Span<float>(scene.Buffer0.Contents(), 12));
+        new ReadOnlySpan<ushort>([0, 1, 2]).CopyTo(new Span<ushort>(scene.Indices.Contents(), 3));
+
+        scene.TextureDescriptor = MTLTextureDescriptor.Texture2DDescriptor(MTLPixelFormat.RGBA8Unorm, 64, 64, false).Retain();
+        MTLTextureDescriptor descriptor = scene.TextureDescriptor;
+        descriptor.Usage = MTLTextureUsage.ShaderRead | MTLTextureUsage.RenderTarget;
+        scene.Texture0 = scene.Device.NewTexture(scene.TextureDescriptor);
+        scene.Texture1 = scene.Device.NewTexture(scene.TextureDescriptor);
+        scene.Sampler = scene.Device.NewSamplerState(MTLSamplerDescriptor.New());
+        scene.Missing = NSURL.FileURLWithPath("/missing.metallib").Retain();
+
+        MTLTexture target = scene.Device.NewTexture(scene.TextureDescriptor);
+        scene.Pass = MTLRenderPassDescriptor.New();
+        MTLRenderPassColorAttachmentDescriptor attachment = scene.Pass.ColorAttachments[0];
+        attachment.Texture = target;
+        attachment.LoadAction = MTLLoadAction.Clear;
+        attachment.StoreAction = MTLStoreAction.Store;
+
+        if (scene.Device.SupportsFamily(MTLGPUFamily.Metal4))
         {
-            throw new InvalidOperationException(ObjC.ReadString(ObjC.Send(error, "localizedDescription"u8)));
+            scene.Allocator = scene.Device.NewCommandAllocator();
+            scene.CommandBuffer4 = scene.Device.NewCommandBuffer();
+            scene.Pass4 = MTL4RenderPassDescriptor.New();
+            attachment = scene.Pass4.ColorAttachments[0];
+            attachment.Texture = target;
+            attachment.LoadAction = MTLLoadAction.Clear;
+            attachment.StoreAction = MTLStoreAction.Store;
+
+            MTL4ArgumentTableDescriptor table = MTL4ArgumentTableDescriptor.New();
+            table.MaxBufferBindCount = 2;
+            table.MaxTextureBindCount = 1;
+            scene.Arguments = scene.Device.NewArgumentTable(table, out error);
+            Check(scene.Arguments.IsNull, error);
         }
-
-        scene.Pipeline0 = CreatePipeline(scene.Device, library, "fs0");
-        scene.Pipeline1 = CreatePipeline(scene.Device, library, "fs1");
-        scene.Buffer0 = CreateBuffer(scene.Device);
-        scene.Buffer1 = CreateBuffer(scene.Device);
-        scene.Indices = CreateBuffer(scene.Device);
-
-        nint contents = ObjC.Send(scene.Buffer0, "contents"u8);
-        float[] positions = [-0.5f, -0.5f, 0, 0, 0.5f, -0.5f, 1, 0, 0, 0.5f, 0, 1];
-        Marshal.Copy(positions, 0, contents, positions.Length);
-        Marshal.Copy(new short[] { 0, 1, 2 }, 0, ObjC.Send(scene.Indices, "contents"u8), 3);
-
-        scene.Texture0 = CreateTexture(scene.Device);
-        scene.Texture1 = CreateTexture(scene.Device);
-
-        nint samplerDescriptor = ObjC.Send(ObjC.Class("MTLSamplerDescriptor"u8), "new"u8);
-        scene.Sampler = ObjC.Send(scene.Device, "newSamplerStateWithDescriptor:"u8, samplerDescriptor);
-
-        scene.Pass = ObjC.Send(ObjC.Class("MTLRenderPassDescriptor"u8), "new"u8);
-        nint attachment = ObjC.Send(ObjC.Send(scene.Pass, "colorAttachments"u8), "objectAtIndexedSubscript:"u8, 0);
-        ObjC.Send(attachment, "setTexture:"u8, CreateTexture(scene.Device));
-        ObjC.Send(attachment, "setLoadAction:"u8, 2);
-        ObjC.Send(attachment, "setStoreAction:"u8, 1);
 
         return scene;
     }
 
-    private static nint CreatePipeline(nint device, nint library, string fragment)
+    private static void Check(bool failed, NSError error)
     {
-        nint descriptor = ObjC.Send(ObjC.Class("MTLRenderPipelineDescriptor"u8), "new"u8);
-        ObjC.Send(descriptor, "setVertexFunction:"u8, ObjC.Send(library, "newFunctionWithName:"u8, ObjC.String("vs")));
-        ObjC.Send(descriptor, "setFragmentFunction:"u8, ObjC.Send(library, "newFunctionWithName:"u8, ObjC.String(fragment)));
-        nint attachment = ObjC.Send(ObjC.Send(descriptor, "colorAttachments"u8), "objectAtIndexedSubscript:"u8, 0);
-        ObjC.Send(attachment, "setPixelFormat:"u8, 70);
-
-        nint error = 0;
-        nint pipeline = ((delegate* unmanaged<nint, nint, nint, nint*, nint>)ObjC.MsgSend)(
-            device, ObjC.Selector("newRenderPipelineStateWithDescriptor:error:"u8), descriptor, &error);
-        if (pipeline == 0)
+        if (failed)
         {
-            throw new InvalidOperationException(ObjC.ReadString(ObjC.Send(error, "localizedDescription"u8)));
+            throw new InvalidOperationException(error.ToString());
         }
-
-        return pipeline;
-    }
-
-    private static nint CreateBuffer(nint device) =>
-        ((delegate* unmanaged<nint, nint, nuint, nuint, nint>)ObjC.MsgSend)(device, ObjC.Selector("newBufferWithLength:options:"u8), 1024 * 256, 0);
-
-    private static nint CreateTexture(nint device)
-    {
-        nint descriptor = ((delegate* unmanaged<nint, nint, nuint, nuint, nuint, byte, nint>)ObjC.MsgSend)(
-            ObjC.Class("MTLTextureDescriptor"u8), ObjC.Selector("texture2DDescriptorWithPixelFormat:width:height:mipmapped:"u8), 70, 64, 64, 0);
-        ObjC.Send(descriptor, "setUsage:"u8, 5);
-
-        return ObjC.Send(device, "newTextureWithDescriptor:"u8, descriptor);
     }
 }

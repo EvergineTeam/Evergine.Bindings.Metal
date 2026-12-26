@@ -1,6 +1,6 @@
 # What a Metal call costs from .NET
 
-Measured on 26 December 2026. Raw data in `results/`; the tables come from `python Benchmarks/summarize.py`.
+Measured on 26 December 2026. Raw data in `results/design/`; the tables come from `python Benchmarks/summarize.py`.
 
 ## Variants
 
@@ -63,4 +63,4 @@ Nanoseconds, including what Metal does.
 - Only CPU time is measured. A game that is limited by the GPU will not notice it.
 - 5,000 draws with 8 calls each is a heavy frame, chosen to make the difference visible.
 - Calls made through a function pointer do not turn Objective-C exceptions into .NET ones: an invalid call ends the process.
-- The applications are built with the dynamic registrar, because the image has Xcode 26. Repeating it with Xcode 27 and the default registrar gives the same result: on the iPhone 15, A takes 8.1 ms with .NET 10 and 13.4 ms with .NET 11 (`results/default-registrar/`).
+- The applications are built with the dynamic registrar, because the image has Xcode 26. Repeating it with Xcode 27 and the default registrar gives the same result: on the iPhone 15, A takes 8.1 ms with .NET 10 and 13.4 ms with .NET 11 (`results/design/default-registrar/`).
