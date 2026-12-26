@@ -2,14 +2,13 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using Evergine.Bindings.Metal;
 using Xunit;
-using Xunit.Abstractions;
 
 namespace Metal.Tests;
 
 /// <summary>
 /// These tests need a Mac with Metal.
 /// </summary>
-public unsafe class LayerTests(ITestOutputHelper output)
+public unsafe class LayerTests
 {
     [Fact]
     public void TheLayerKeepsWhatItIsGiven()
@@ -24,7 +23,7 @@ public unsafe class LayerTests(ITestOutputHelper output)
         Assert.True(layer.PresentsWithTransaction);
         Assert.Equal("default", ((NSString)layer.DeveloperHUDProperties[(NSString)"mode"]).ToString());
         Assert.True(layer.EDRMetadata.IsNull);
-        output.WriteLine($"preferred device {layer.PreferredDevice}");
+        Assert.False(layer.PreferredDevice.IsNull);
     }
 
     [Fact]
@@ -42,28 +41,33 @@ public unsafe class LayerTests(ITestOutputHelper output)
     }
 
     [Fact]
-    public void Experiment()
+    public void TheDisplayLinkAsksForFrames()
     {
         using var pool = AutoreleasePool.Push();
         var layer = CAMetalLayer.Layer();
         layer.Device = MTL.CreateSystemDefaultDevice();
-        layer.PixelFormat = MTLPixelFormat.BGRA8Unorm;
         layer.DrawableSize = new CGSize(64, 32);
+        var frames = new List<(CAMetalDisplayLink Link, double Target, double Presentation, nuint Width)>();
+        var target = CAMetalDisplayLinkDelegate.New((sender, update) => frames.Add((sender, update.TargetTimestamp, update.TargetPresentationTimestamp, update.Drawable.Texture.Width)));
 
         var link = CAMetalDisplayLink.Alloc().Init(layer);
-        output.WriteLine($"link {link}, latency {link.PreferredFrameLatency}, paused {link.Paused}, range {link.PreferredFrameRateRange.Minimum} {link.PreferredFrameRateRange.Maximum} {link.PreferredFrameRateRange.Preferred}");
-        link.PreferredFrameRateRange = new CAFrameRateRange(30, 60, 60);
-        link.PreferredFrameLatency = 2;
-        output.WriteLine($"latency {link.PreferredFrameLatency}, range {link.PreferredFrameRateRange.Minimum} {link.PreferredFrameRateRange.Maximum} {link.PreferredFrameRateRange.Preferred}");
-
-        var frames = new List<string>();
-        var target = CAMetalDisplayLinkDelegate.New((sender, update) => frames.Add($"{sender == link} {update.TargetTimestamp:0.000} {update.TargetPresentationTimestamp:0.000} {update.Drawable.Texture.Width}x{update.Drawable.Texture.Height}"));
+        link.PreferredFrameLatency = 1;
+        link.PreferredFrameRateRange = new CAFrameRateRange(30, 60, 50);
         link.Delegate = target;
-        output.WriteLine($"same delegate {link.Delegate == target}");
-        var runLoop = ((delegate* unmanaged<nint, nint, nint>)ObjC.MsgSend)(ObjC.Class("NSRunLoop"u8), ObjC.Selector("currentRunLoop"u8));
-        link.AddToRunLoop(runLoop, "kCFRunLoopDefaultMode");
+        link.AddToRunLoop(((delegate* unmanaged<nint, nint, nint>)ObjC.MsgSend)(ObjC.Class("NSRunLoop"u8), ObjC.Selector("currentRunLoop"u8)), "kCFRunLoopDefaultMode");
         CFRunLoopRunInMode(((NSString)"kCFRunLoopDefaultMode").Handle, 1, 0);
-        output.WriteLine($"{frames.Count} frames: {string.Join(" | ", frames.Take(5))}");
+
+        Assert.Equal(1, link.PreferredFrameLatency);
+        Assert.Equal(new CAFrameRateRange(30, 60, 50), link.PreferredFrameRateRange);
+        Assert.Equal(target, link.Delegate);
+        Assert.NotEmpty(frames);
+        Assert.All(frames, f =>
+        {
+            Assert.Equal(link, f.Link);
+            Assert.True(f.Presentation > f.Target);
+            Assert.Equal(64u, f.Width);
+        });
+
         link.Invalidate();
         link.Release();
         target.Release();
