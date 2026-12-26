@@ -4,6 +4,12 @@ name: Benchmark
 
 on:
   workflow_dispatch:
+    inputs:
+      registrar:
+        description: "Registrar of the applications. 'default' leaves the choice to the SDK"
+        type: choice
+        options: [dynamic, default]
+        default: dynamic
   push:
     branches: [main]
     paths:
@@ -18,9 +24,13 @@ concurrency:
   group: benchmark-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  REGISTRAR: ${{ inputs.registrar != 'default' && '-p:Registrar=dynamic' || '' }}
+
 jobs:
   console:
     name: Console
+    if: inputs.registrar != 'default'
     runs-on: macos-latest
     timeout-minutes: 30
     steps:
@@ -87,9 +97,10 @@ jobs:
         run: dotnet workload install macos ios ${{ matrix.workloads }}
       - name: Build the native reference
         run: bash Benchmarks/Native/build.sh
-      # The workloads are newer than the Xcode of the image, so its version is not checked and the registrar is dynamic.
+      # The workloads are newer than the Xcode of the image, so its version is not checked and the registrar is dynamic
+      # unless the run asks for the default one.
       - name: Build the macOS application
-        run: dotnet build Benchmarks/Mac/Mac.csproj -c Release -p:DotNet=${{ matrix.dotnet }} -p:ValidateXcodeVersion=false -p:Registrar=dynamic
+        run: dotnet build Benchmarks/Mac/Mac.csproj -c Release -p:DotNet=${{ matrix.dotnet }} -p:ValidateXcodeVersion=false $REGISTRAR
       - name: Run the macOS application
         run: |
           set -euo pipefail
@@ -127,7 +138,7 @@ jobs:
           path: ${{ runner.temp }}/results
       - name: Build the iOS application
         if: always()
-        run: dotnet build Benchmarks/iOS/iOS.csproj -c Release -p:DotNet=${{ matrix.dotnet }} -p:ValidateXcodeVersion=false -p:EnableCodeSigning=false -p:Registrar=dynamic
+        run: dotnet build Benchmarks/iOS/iOS.csproj -c Release -p:DotNet=${{ matrix.dotnet }} -p:ValidateXcodeVersion=false -p:EnableCodeSigning=false $REGISTRAR
       - name: Pack the iOS application
         if: always()
         run: |
