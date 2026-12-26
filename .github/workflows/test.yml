@@ -61,6 +61,6 @@ jobs:
           name: executed
           path: executed-macos.json
       - name: Repeat with the validation of Metal, which ends the process if something is misused
-        run: dotnet test Tests/Metal.Tests --no-build --logger "console;verbosity=detailed"
+        run: dotnet test Tests/Metal.Tests --no-build --logger "console;verbosity=detailed" --filter FullyQualifiedName!~PropertyTests
         env:
           MTL_DEBUG_LAYER: 1

@@ -30,7 +30,8 @@ public class PropertyTests(ITestOutputHelper output)
     /// to, and writes back what can be written, which is not a null object: Metal rejects some. A wrong
     /// selector or signature ends the process. The properties that this version of the system does not
     /// have are left out, and so are the ones that the driver declares and then rejects, as the virtual
-    /// machines of the CI do.
+    /// machines of the CI do. It does not run with the validation of Metal, which ends the process when
+    /// an object is not configured for what somebody asks.
     /// </summary>
     [Fact]
     public void EveryPropertyCanBeReadAndWritten()

@@ -791,17 +791,6 @@
       "-init",
       "-name"
     ],
-    "MTLArgument": [
-      "+alloc",
-      "-access",
-      "-arrayLength",
-      "-bufferPointerType",
-      "-index",
-      "-init",
-      "-isActive",
-      "-name",
-      "-type"
-    ],
     "MTLArgumentDescriptor": [
       "+alloc",
       "-access",
@@ -861,6 +850,14 @@
       "-init",
       "-url"
     ],
+    "MTLBinding": [
+      "-access",
+      "-index",
+      "-isArgument",
+      "-isUsed",
+      "-name",
+      "-type"
+    ],
     "MTLBlitPassDescriptor": [
       "+alloc",
       "-init",
@@ -885,6 +882,13 @@
       "-gpuAddress",
       "-length",
       "-remoteStorageBuffer"
+    ],
+    "MTLBufferBinding": [
+      "-bufferAlignment",
+      "-bufferDataSize",
+      "-bufferDataType",
+      "-bufferPointerType",
+      "-bufferStructType"
     ],
     "MTLBufferLayoutDescriptor": [
       "+alloc",
@@ -1140,7 +1144,6 @@
       "-newLogStateWithDescriptor:error:",
       "-newRenderPipelineStateWithDescriptor:error:",
       "-newRenderPipelineStateWithDescriptor:options:reflection:error:",
-      "-newResidencySetWithDescriptor:error:",
       "-newSamplerStateWithDescriptor:",
       "-newSharedEvent",
       "-newTextureWithDescriptor:",
@@ -2017,17 +2020,9 @@
       "-setSignaledValue:",
       "-signaledValue"
     ],
-    "MTLSharedEventHandle": [
-      "+alloc",
-      "-init"
-    ],
     "MTLSharedEventListener": [
       "+alloc",
       "-dispatchQueue",
-      "-init"
-    ],
-    "MTLSharedTextureHandle": [
-      "+alloc",
       "-init"
     ],
     "MTLStageInputOutputDescriptor": [
@@ -2155,6 +2150,12 @@
       "-textureType",
       "-usage",
       "-width"
+    ],
+    "MTLTextureBinding": [
+      "-arrayLength",
+      "-isDepthTexture",
+      "-textureDataType",
+      "-textureType"
     ],
     "MTLTextureDescriptor": [
       "+alloc",
@@ -2313,25 +2314,11 @@
       "-init",
       "-setFunctionCount:"
     ],
-    "NSArray": [
-      "+alloc",
-      "-count",
-      "-init",
-      "-objectEnumerator"
-    ],
     "NSDictionary": [
-      "+alloc",
-      "+dictionaryWithObject:forKey:",
-      "-count",
-      "-init"
+      "+dictionaryWithObject:forKey:"
     ],
     "NSError": [
-      "+alloc",
-      "-code",
-      "-domain",
-      "-init",
-      "-localizedDescription",
-      "-userInfo"
+      "-localizedDescription"
     ],
     "NSObject": [
       "-description",
@@ -2341,24 +2328,11 @@
       "+processInfo",
       "-operatingSystemVersion"
     ],
-    "NSSet": [
-      "+alloc",
-      "-count",
-      "-init",
-      "-objectEnumerator"
-    ],
     "NSString": [
-      "+alloc",
       "-cStringUsingEncoding:",
       "-caseInsensitiveCompare:",
-      "-init",
       "-length",
       "-rangeOfString:options:"
-    ],
-    "NSURL": [
-      "+alloc",
-      "-fileSystemRepresentation",
-      "-init"
     ]
   },
   "functions": [

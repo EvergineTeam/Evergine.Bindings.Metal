@@ -16,10 +16,10 @@ Written by `dotnet run --project MetalGen` from the inventories of this folder: 
 | | Apple | Both | Only .NET for iOS and macOS | Only this binding | Neither | .NET for iOS and macOS | This binding | Executed |
 |---|---|---|---|---|---|---|---|---|
 | CAMetalLayer and CAMetalDisplayLink | 45 | 45 | 0 | 0 | 0 | 100.0 % | 100.0 % | 39 |
-| Metal | 1,904 | 1,862 | 0 | 42 | 0 | 97.8 % | 100.0 % | 1,092 |
+| Metal | 1,904 | 1,862 | 0 | 42 | 0 | 97.8 % | 100.0 % | 1,099 |
 | Metal 4 | 628 | 628 | 0 | 0 | 0 | 100.0 % | 100.0 % | 389 |
 | MetalFX | 391 | 391 | 0 | 0 | 0 | 100.0 % | 100.0 % | 108 |
-| **All the methods** | 2,968 | 2,926 | 0 | 42 | 0 | 98.6 % | 100.0 % | 1,628 |
+| **All the methods** | 2,968 | 2,926 | 0 | 42 | 0 | 98.6 % | 100.0 % | 1,635 |
 | C functions | 8 | 8 | 0 | 0 | 0 | 100.0 % | 100.0 % | 1 |
 | Constants | 35 | 30 | 0 | 5 | 0 | 85.7 % | 100.0 % | 33 |
 | Structs | 43 | 25 | 1 | 17 | 0 | 60.5 % | 97.7 % | - |
