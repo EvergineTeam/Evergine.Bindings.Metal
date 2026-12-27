@@ -1,0 +1,99 @@
+# Publishes the package, and follows the versions that Apple tags in apple/metal-cpp.
+#
+# A new version only goes to main and to nuget.org if the generator understands it and the tests
+# pass with it. They compare each signature with the SDK that Coverage describes, so the headers
+# of a beta stop here until that SDK is updated. The Binding Updater runs half an hour later and
+# prepares a pull request with what was left out.
+name: CD
+
+on:
+  schedule:
+    - cron: '30 1 1 * *' # Day 1 of each month at 01:30
+  workflow_dispatch:
+    inputs:
+      publish-only:
+        description: 'Publish main as it is, without looking for a new version of metal-cpp'
+        required: false
+        type: boolean
+        default: false
+      skip-assets-publishing:
+        description: 'Skip assets publishing'
+        required: false
+        type: boolean
+        default: false
+
+jobs:
+  resolve:
+    if: ${{ !inputs.publish-only }}
+    uses: EvergineTeam/Evergine.Bindings/.github/workflows/binding-resolve-upstream.yml@v1
+
+  try:
+    needs: resolve
+    if: needs.resolve.outputs.ref_moved == 'true'
+    runs-on: macos-latest
+    timeout-minutes: 30
+    outputs:
+      passed: ${{ steps.test.outcome == 'success' }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+      # The Python of the runner refuses to install the YAML reader that the next step needs.
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.x'
+      - uses: EvergineTeam/Evergine.Bindings/.github/actions/binding-fetch-upstream@v1
+      - name: Generate with the new version and test it
+        id: test
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          dotnet run --project MetalGen
+          dotnet test Tests/MetalGen.Tests
+          dotnet test Tests/Metal.Tests
+      - name: Say that it needs work
+        if: steps.test.outcome == 'failure'
+        run: echo "::warning::${{ needs.resolve.outputs.resolved_ref }} is out and this binding is not ready for it. Nothing has been published."
+
+  cd:
+    needs: [resolve, try]
+    if: ${{ !cancelled() && (inputs.publish-only || needs.try.outputs.passed == 'true') }}
+    uses: EvergineTeam/Evergine.Bindings/.github/workflows/binding-tracked-cd.yml@v1
+    with:
+      generator-project: "MetalGen/MetalGen.csproj"
+      generator-name: "MetalGen"
+      binding-project: "Evergine.Bindings.Metal/Evergine.Bindings.Metal.csproj"
+      target-framework: "net10.0"
+      dotnet-version: "10.x"
+      runtime-identifier: "linux-x64"
+      build-configuration: "Release"
+      revision: ${{ github.run_number }}
+      publish-only: ${{ inputs.publish-only || false }}
+      publish-enabled: ${{ !inputs.skip-assets-publishing }}
+      enable-email-notifications: true
+    secrets:
+      WAVE_SENDGRID_TOKEN: ${{ secrets.WAVE_SENDGRID_TOKEN }}
+      EVERGINE_EMAILREPORT_LIST: ${{ secrets.EVERGINE_EMAILREPORT_LIST }}
+      EVERGINE_EMAIL: ${{ secrets.EVERGINE_EMAIL }}
+
+  # nuget.org trusted publishing validates the workflow file the pushing job is defined in,
+  # and it has to belong to this repository, so the push cannot happen inside the reusable workflow.
+  publish:
+    needs: cd
+    if: ${{ !cancelled() && needs.cd.result == 'success' && needs.cd.outputs.publish == 'true' }}
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: nuget-packages
+          path: nupkgs
+      - uses: NuGet/login@v1
+        id: login
+        with:
+          user: ${{ vars.EVERGINE_NUGETORG_USER }}
+      - uses: EvergineTeam/Evergine.Bindings/.github/actions/nuget-publish@v1
+        with:
+          auth-token: ${{ steps.login.outputs.NUGET_API_KEY }}

@@ -1,6 +1,6 @@
 # Binding manifest — see https://github.com/EvergineTeam/Evergine.Bindings
 # Schema: https://github.com/EvergineTeam/Evergine.Bindings/blob/main/binding.schema.json
-toolbox: 1.37.0
+toolbox: 1.38.0
 
 package:
   id: Evergine.Bindings.Metal
@@ -17,11 +17,10 @@ upstream:
   version-from: git-tag
 
   release:
-    # Apple tags metal-cpp and never cuts a GitHub Release, and its tags name two systems
-    # (release/metal-cpp_macOS27.0.1_iOS27.0.1), so neither `stable` nor `tags` can order
-    # them. Moving to a newer one is a change by hand: set `current`, bring the headers and
-    # generate again. The generator fails if it finds something that it does not know.
-    track: pinned
+    # Apple tags each version of metal-cpp and never cuts a GitHub Release. It tags the headers
+    # of a beta like any other, in June: CD.yml does not publish what the tests refuse.
+    track: tags
+    tag-pattern: 'release/metal-cpp_macOS(\d+(?:\.\d+)*)_iOS(\d+(?:\.\d+)*)'
     current: release/metal-cpp_macOS27.0.1_iOS27.0.1
 
   sources:
@@ -41,12 +40,24 @@ upstream:
       remote-path: QuartzCore
       path: MetalGen/Headers/metal-cpp/QuartzCore
       format: c-header
+    - repo: apple/metal-cpp
+      remote-path: README.md
+      path: MetalGen/Headers/metal-cpp/README.md
+      format: other
 
 generator:
   project: MetalGen/MetalGen.csproj
   name: MetalGen
   output:
     - Evergine.Bindings.Metal/Generated
+    - Coverage/evergine.json
+    - Coverage/COVERAGE.md
 
 # NOTE — this package has no native libraries. Metal is part of the system, and the binding
 # sends its messages to the Objective-C runtime.
+
+# NOTE — the tests of the generator compare the headers with the SDK of Apple that
+# Coverage/sdk-macos.json and Coverage/sdk-ios.json describe. If they fail because something "is
+# not in any SDK", the headers are newer than those files, usually from a beta. Do not take it out
+# in MetalGen/Corrections.cs: open an issue asking a person to update them with inventory.yml, which
+# needs a Mac.

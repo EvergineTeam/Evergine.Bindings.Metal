@@ -1,14 +1,16 @@
 # Evergine.Bindings.Metal
 
 This repository contains low-level bindings for [Metal](https://developer.apple.com/metal/), Metal 4 and MetalFX, to be used in [Evergine](https://evergine.com/).
-They are generated from [metal-cpp](https://github.com/apple/metal-cpp), Apple's official C++ interface to Metal, at tag
-[`release/metal-cpp_macOS27.0.1_iOS27.0.1`](https://github.com/apple/metal-cpp/tree/release/metal-cpp_macOS27.0.1_iOS27.0.1).
+They are generated from [metal-cpp](https://github.com/apple/metal-cpp), Apple's official C++ interface to Metal, at the tag
+that [`binding.yml`](https://github.com/EvergineTeam/Evergine.Bindings.Metal/blob/main/binding.yml) records.
 
 [![CI](https://github.com/EvergineTeam/Evergine.Bindings.Metal/actions/workflows/CI.yml/badge.svg)](https://github.com/EvergineTeam/Evergine.Bindings.Metal/actions/workflows/CI.yml)
+[![CD](https://github.com/EvergineTeam/Evergine.Bindings.Metal/actions/workflows/CD.yml/badge.svg)](https://github.com/EvergineTeam/Evergine.Bindings.Metal/actions/workflows/CD.yml)
 [![Test](https://github.com/EvergineTeam/Evergine.Bindings.Metal/actions/workflows/test.yml/badge.svg)](https://github.com/EvergineTeam/Evergine.Bindings.Metal/actions/workflows/test.yml)
 [![Examples](https://github.com/EvergineTeam/Evergine.Bindings.Metal/actions/workflows/examples.yml/badge.svg)](https://github.com/EvergineTeam/Evergine.Bindings.Metal/actions/workflows/examples.yml)
+[![Nuget](https://img.shields.io/nuget/v/Evergine.Bindings.Metal?logo=nuget)](https://www.nuget.org/packages/Evergine.Bindings.Metal)
 
-**Experimental.** The package is not in nuget.org yet. [The overview](https://github.com/EvergineTeam/Evergine.Bindings.Metal/blob/main/OVERVIEW.md)
+[The overview](https://github.com/EvergineTeam/Evergine.Bindings.Metal/blob/main/OVERVIEW.md)
 sums up what it covers, what it costs and what has been tested.
 
 ## Purpose
@@ -106,6 +108,9 @@ Benchmarks/                    What a call costs, against .NET for iOS and macOS
 Examples/                      Console and iOS examples, which also check the memory
 Tests/                         Of the generator, in any system, and of the binding, in a Mac
 ```
+
+`CD.yml` looks for a new tag of metal-cpp each month. It publishes the binding for it only if the generator understands it and
+the tests pass, which compare its signatures with Apple's SDK.
 
 To generate it again, in any system: `dotnet run --project MetalGen`. Do not edit `Generated/`: correct the generator.
 
