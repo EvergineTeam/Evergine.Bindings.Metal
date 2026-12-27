@@ -3,3 +3,4 @@ MetalGen/Headers/metal-cpp/** -text linguist-vendored
 Evergine.Bindings.Metal/Generated/** text eol=lf linguist-generated
 Coverage/*.json text eol=lf linguist-generated
 Coverage/COVERAGE.md text eol=lf linguist-generated
+.github/workflows/*.lock.yml text eol=lf linguist-generated=true

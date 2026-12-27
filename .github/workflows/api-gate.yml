@@ -1,0 +1,14 @@
+# Says in each pull request what it does to the public API of the package. It never merges:
+# the agent that updates the binding also corrects the generator, and that needs a person.
+name: API Gate
+
+on:
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  api:
+    uses: EvergineTeam/Evergine.Bindings/.github/workflows/binding-api-gate.yml@v1
+    with:
+      binding-project: "Evergine.Bindings.Metal/Evergine.Bindings.Metal.csproj"
+      auto-merge: false
