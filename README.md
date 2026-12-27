@@ -1,16 +1,16 @@
-# Evergine.Bindings.Metal
+# Metal.NET
 
 This repository contains low-level bindings for [Metal](https://developer.apple.com/metal/), Metal 4 and MetalFX, to be used in [Evergine](https://evergine.com/).
 They are generated from [metal-cpp](https://github.com/apple/metal-cpp), Apple's official C++ interface to Metal, at the tag
-that [`binding.yml`](https://github.com/EvergineTeam/Evergine.Bindings.Metal/blob/main/binding.yml) records.
+that [`binding.yml`](https://github.com/EvergineTeam/Metal.NET/blob/main/binding.yml) records.
 
-[![CI](https://github.com/EvergineTeam/Evergine.Bindings.Metal/actions/workflows/CI.yml/badge.svg)](https://github.com/EvergineTeam/Evergine.Bindings.Metal/actions/workflows/CI.yml)
-[![CD](https://github.com/EvergineTeam/Evergine.Bindings.Metal/actions/workflows/CD.yml/badge.svg)](https://github.com/EvergineTeam/Evergine.Bindings.Metal/actions/workflows/CD.yml)
-[![Test](https://github.com/EvergineTeam/Evergine.Bindings.Metal/actions/workflows/test.yml/badge.svg)](https://github.com/EvergineTeam/Evergine.Bindings.Metal/actions/workflows/test.yml)
-[![Examples](https://github.com/EvergineTeam/Evergine.Bindings.Metal/actions/workflows/examples.yml/badge.svg)](https://github.com/EvergineTeam/Evergine.Bindings.Metal/actions/workflows/examples.yml)
+[![CI](https://github.com/EvergineTeam/Metal.NET/actions/workflows/CI.yml/badge.svg)](https://github.com/EvergineTeam/Metal.NET/actions/workflows/CI.yml)
+[![CD](https://github.com/EvergineTeam/Metal.NET/actions/workflows/CD.yml/badge.svg)](https://github.com/EvergineTeam/Metal.NET/actions/workflows/CD.yml)
+[![Test](https://github.com/EvergineTeam/Metal.NET/actions/workflows/test.yml/badge.svg)](https://github.com/EvergineTeam/Metal.NET/actions/workflows/test.yml)
+[![Examples](https://github.com/EvergineTeam/Metal.NET/actions/workflows/examples.yml/badge.svg)](https://github.com/EvergineTeam/Metal.NET/actions/workflows/examples.yml)
 [![Nuget](https://img.shields.io/nuget/v/Evergine.Bindings.Metal?logo=nuget)](https://www.nuget.org/packages/Evergine.Bindings.Metal)
 
-[The overview](https://github.com/EvergineTeam/Evergine.Bindings.Metal/blob/main/OVERVIEW.md)
+[The overview](https://github.com/EvergineTeam/Metal.NET/blob/main/OVERVIEW.md)
 sums up what it covers, what it costs and what has been tested.
 
 ## Purpose
@@ -26,10 +26,10 @@ signatures and selectors from its headers and writes C# that sends the same mess
 ## Features
 
 - **All the methods** of Metal, Metal 4, MetalFX, `CAMetalLayer` and `CAMetalDisplayLink` in the SDK 27.3: see
-  [the coverage](https://github.com/EvergineTeam/Evergine.Bindings.Metal/blob/main/Coverage/COVERAGE.md), which also says
+  [the coverage](https://github.com/EvergineTeam/Metal.NET/blob/main/Coverage/COVERAGE.md), which also says
   what has been executed and what has only been checked against the SDK.
 - **Speed close to C++**: a call takes, on average, between 7 and 18 times less than with the binding of .NET for iOS and
-  macOS. See [the results](https://github.com/EvergineTeam/Evergine.Bindings.Metal/blob/main/Benchmarks/RESULTS.md).
+  macOS. See [the results](https://github.com/EvergineTeam/Metal.NET/blob/main/Benchmarks/RESULTS.md).
 - **C# conventions**: properties, indexers, `out NSError`, spans in place of a pointer and a count, and `Action` in place
   of a block.
 
@@ -65,7 +65,7 @@ library.Release();
 device.Release();
 ```
 
-[`Examples/`](https://github.com/EvergineTeam/Evergine.Bindings.Metal/tree/main/Examples) has a triangle, the same with
+[`Examples/`](https://github.com/EvergineTeam/Metal.NET/tree/main/Examples) has a triangle, the same with
 Metal 4, a computation, and the window of an iPhone. In a Mac: `dotnet run --project Examples/Console`.
 
 ## Usage notes

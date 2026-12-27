@@ -9,7 +9,7 @@
 		<Authors>Evergine Team</Authors>
 		<Company>Plain Concepts</Company>
 		<Description>Low-level bindings for Metal used in Evergine</Description>
-		<RepositoryUrl>https://github.com/EvergineTeam/Evergine.Bindings.Metal</RepositoryUrl>
+		<RepositoryUrl>https://github.com/EvergineTeam/Metal.NET</RepositoryUrl>
 		<PackageLicenseExpression>MIT</PackageLicenseExpression>
 		<PackageTags>metal;metal4;metalfx;graphics;gpu;bindings;evergine</PackageTags>
 		<PackageIcon>icon.png</PackageIcon>
